@@ -6,6 +6,15 @@ All notable changes to terencewaters.com are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- "I want to be a guest on The Resonant Identity Podcast" as a bookable option in Book a Conversation, with a question asking what the guest would like to discuss. An entry link on /contact goes straight to the booking flow with the option pre-selected (#448).
+- `/api/tidycal-webhook` and `/api/lead-status`: TidyCal's booking webhook now updates the matching SharePoint lead, and the booking flow polls for it, so "I've Scheduled My Time" can't be clicked before scheduling is actually finished (#448).
+
+### Fixed
+
+- The Book a Conversation calendar now opens automatically once the lead is saved, instead of waiting for a click to load it, and "I've Scheduled My Time" stays disabled until the TidyCal booking is confirmed rather than being clickable the instant the calendar appears (#448).
+
 ## [2.4.4] - 2026-11-21
 
 A dev-tool security fix. Nothing on the live site changes. Tag: `v2_4_4.PROD`.

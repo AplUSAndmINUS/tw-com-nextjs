@@ -177,8 +177,12 @@ describe('step 3: contact, then /api/leads (mocked)', () => {
     expect(text()).toContain(CONTACT_STEP_TEXT.errors.consent);
   });
 
-  it('success: posts the lead, then shows the schedule step with TidyCal not yet loaded', async () => {
-    const fetchMock = vi.fn(async () => json(200, { success: true }));
+  it('success: posts the lead, then shows the schedule step with the calendar already open', async () => {
+    const fetchMock = vi.fn(async (url: string) =>
+      url.includes('/api/lead-status')
+        ? json(200, { confirmed: false })
+        : json(200, { success: true })
+    );
     vi.stubGlobal('fetch', fetchMock);
     await toStep3('help');
     fillContact();
@@ -200,7 +204,9 @@ describe('step 3: contact, then /api/leads (mocked)', () => {
       consent: true,
     });
     expect(text()).toContain(BOOKING_FLOW.schedule.title);
-    expect(flow.container.querySelector('iframe')).toBe(null);
+    expect(
+      flow.container.querySelector('iframe')?.getAttribute('src')
+    ).toContain(TIDYCAL_LINKS['30']);
   });
 
   it.each([
@@ -251,18 +257,19 @@ describe('step 3: contact, then /api/leads (mocked)', () => {
   });
 });
 
-describe('the TidyCal step (click to load, no live call)', () => {
-  beforeEach(async () => {
+describe('the TidyCal step (auto-opens, disabled until confirmed — #448)', () => {
+  it('builds the prefilled link for the chosen length, with the note capped at 500 characters', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(async () => json(200, {}))
+      vi.fn(async (url: string) =>
+        url.includes('/api/lead-status')
+          ? json(200, { confirmed: false })
+          : json(200, {})
+      )
     );
     await toStep3('help');
     fillContact();
     await consentAndSchedule();
-  });
-
-  it('builds the prefilled link for the chosen length, with the note capped at 500 characters', () => {
     const link = flow.container.querySelector<HTMLAnchorElement>(
       'a[target="_blank"][href*="tidycal"]'
     )!;
@@ -273,15 +280,57 @@ describe('the TidyCal step (click to load, no live call)', () => {
     expect(url.searchParams.get('notes')!.length).toBeLessThanOrEqual(500);
   });
 
-  it('loads the calendar frame only when asked', async () => {
-    expect(flow.container.querySelector('iframe')).toBe(null);
-    await flow.click(button(BOOKING_FLOW.schedule.load));
+  it('opens the calendar right away, with "I\'ve Scheduled My Time" disabled until /api/lead-status confirms', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) =>
+        url.includes('/api/lead-status')
+          ? json(200, { confirmed: false })
+          : json(200, {})
+      )
+    );
+    await toStep3('help');
+    fillContact();
+    await consentAndSchedule();
     expect(
       flow.container.querySelector('iframe')?.getAttribute('src')
     ).toContain(TIDYCAL_LINKS['30']);
+    expect(text()).toContain(BOOKING_FLOW.schedule.waiting);
+    expect(button(BOOKING_FLOW.schedule.done).hasAttribute('disabled')).toBe(
+      true
+    );
+  });
+
+  it('unlocks "I\'ve Scheduled My Time" once /api/lead-status reports confirmed', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) =>
+        url.includes('/api/lead-status')
+          ? json(200, { confirmed: true })
+          : json(200, {})
+      )
+    );
+    await toStep3('help');
+    fillContact();
+    await consentAndSchedule();
+    expect(text()).toContain(BOOKING_FLOW.schedule.confirmed);
+    expect(button(BOOKING_FLOW.schedule.done).hasAttribute('disabled')).toBe(
+      false
+    );
   });
 
   it('"I\'ve Scheduled My Time" clears the draft and says you\'re booked', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) =>
+        url.includes('/api/lead-status')
+          ? json(200, { confirmed: true })
+          : json(200, {})
+      )
+    );
+    await toStep3('help');
+    fillContact();
+    await consentAndSchedule();
     await flow.click(button(BOOKING_FLOW.schedule.done));
     expect(text()).toContain(BOOKING_FLOW.success.title);
     expect(localStorage.getItem(LOCAL_STORAGE_KEY)).toBe(null);
