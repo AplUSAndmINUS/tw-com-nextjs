@@ -13,7 +13,7 @@ tags:
   - 'writing process'
   - 'self-publishing'
   - 'Creative Truth'
-imageUrl: '/blog/how-ai-helped-me-build-the-rcf/images/from-ideas-to-impact.webp'
+imageUrl: '/blog/how-ai-helped-me-build-the-rcf/images/from-ideas-to-impact-wide.webp'
 imageAlt: 'Three panels titled From Ideas to Impact: a frustrated writer surrounded by notes, the same writer in a conversation with an AI assistant, and the finished copy of The Resonance Core Framework™ book.'
 featured: true
 seoTitle: 'How AI Helped Me Build The Resonance Core Framework™'
