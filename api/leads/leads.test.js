@@ -107,7 +107,9 @@ test('leads: a valid booking is written to the SharePoint list (200)', async () 
   try {
     await leads(context, post('198.51.100.1', validPayload()));
     assert.equal(context.res.status, 200);
-    assert.equal(JSON.parse(context.res.body).success, true);
+    const responseBody = JSON.parse(context.res.body);
+    assert.equal(responseBody.success, true);
+    assert.equal(responseBody.itemId, '7', 'the SharePoint item id for /api/lead-status to poll');
     assert.deepEqual(sentFields.ServicesSelected, ['Resonance Core Framework Coaching']);
     assert.equal(sentFields.ConsentGiven, true);
     assert.equal(sentFields.PreferredMeetingLength, '30');

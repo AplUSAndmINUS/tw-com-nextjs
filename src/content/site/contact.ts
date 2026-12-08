@@ -55,6 +55,16 @@ export const CONTACT = {
       "Tell me a little about what's on your mind, then pick a time that works. (No sales pitch. Just a conversation.)",
       'CREATIVE_BRIEF §7.5 (/conversation intro draft), without its opening "Let\'s talk."'
     ),
+    podcastGuestPrompt: draft(
+      'contact.conversation.podcastGuestPrompt',
+      'Pitching a guest spot on the show?',
+      'Podcast guest entry line, first person site; draft'
+    ),
+    podcastGuestLink: draft(
+      'contact.conversation.podcastGuestLink',
+      'I want to be a guest on The Resonant Identity Podcast',
+      'Podcast guest entry link label; draft'
+    ),
   },
 
   message: {

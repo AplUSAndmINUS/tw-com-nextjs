@@ -39,10 +39,21 @@ import styles from './BookingFlow.module.scss';
  *
  * The same three steps as the old modal stepper (services → your needs →
  * contact & schedule), the same questions, meeting lengths and consent, the
- * same POST to /api/leads and the same prefilled TidyCal page. What changed:
- * it sits inline or in the full-screen BookingModal (#278), uses the
- * design system, speaks in the first person where it has its own words, and
- * loads TidyCal only when asked (click to load; a new-tab link always works).
+ * same POST to /api/leads. What changed: it sits inline or in the
+ * full-screen BookingModal (#278), uses the design system, speaks in the
+ * first person where it has its own words, and auto-opens the prefilled
+ * TidyCal calendar as soon as the lead is saved (a new-tab link always
+ * works too).
+ *
+ * "I've Scheduled My Time" (#448) stays disabled until /api/lead-status
+ * reports that TidyCal's booking-confirmation webhook (api/tidycal-webhook)
+ * has recorded a booking for this lead, so it can't be clicked before the
+ * visitor actually finishes in the calendar. Polling is keyed by the
+ * SharePoint item ID /api/leads returns for this submission rather than by
+ * email, so the endpoint isn't a lookup anyone can run against an
+ * arbitrary address. A timeout unlocks the button anyway after
+ * LEAD_STATUS_TIMEOUT_MS, so a slow or missing webhook never traps a real
+ * booking.
  *
  * Accessibility: visible progress ("Step n of 3" + the step list with
  * aria-current), the step heading takes focus when the step changes, every
@@ -50,6 +61,11 @@ import styles from './BookingFlow.module.scss';
  */
 
 const STEPS: StepperStep[] = [1, 2, 3];
+
+/** How often to poll /api/lead-status while waiting on the schedule step. */
+const LEAD_STATUS_POLL_MS = 5000;
+/** Safety valve: unlock "I've Scheduled My Time" even if nothing confirms. */
+const LEAD_STATUS_TIMEOUT_MS = 3 * 60 * 1000;
 
 /** Errors from /api/leads, in words a visitor can act on. */
 async function leadErrorMessage(response: Response): Promise<string> {
@@ -78,12 +94,74 @@ export function BookingFlow() {
   const [step, setStep] = useState<StepperStep>(1);
   const [status, setStatus] = useState<SubmitStatus>('idle');
   const [tidyCalUrl, setTidyCalUrl] = useState('');
-  const [calendarLoaded, setCalendarLoaded] = useState(false);
+  const [bookingConfirmed, setBookingConfirmed] = useState(false);
+  const [leadItemId, setLeadItemId] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const { step1, step2, step3, setStep1, setStep2, setStep3, clearDraft } =
     useConsultationStorage();
+
+  // Pre-select a service from ?service=<key> (e.g. a "guest on the podcast"
+  // link from fluxline.pro or theresonantidentity.com), unless a draft is
+  // already in progress.
+  useEffect(() => {
+    if (step1.services.length > 0) return;
+    const requested = new URLSearchParams(window.location.search).get(
+      'service'
+    );
+    if (requested && SERVICE_OPTIONS.some((o) => o.key === requested)) {
+      setStep1({ services: [requested as ServiceKey] });
+    }
+    // Only ever runs once, on mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Poll for TidyCal's booking-confirmation webhook while the calendar is
+  // showing, so "I've Scheduled My Time" can't be clicked too early (#448).
+  // Keyed by the SharePoint item ID /api/leads returned for this exact
+  // submission, not by email — an email is guessable, so a polling
+  // endpoint keyed on it would let anyone learn whether an arbitrary
+  // address has a booking.
+  useEffect(() => {
+    if (status !== 'schedule' || bookingConfirmed) return;
+    if (!leadItemId) return;
+
+    let cancelled = false;
+    let timer: number | undefined;
+    const deadline = Date.now() + LEAD_STATUS_TIMEOUT_MS;
+
+    const poll = async () => {
+      if (cancelled) return;
+      try {
+        const response = await fetch(
+          `${getApiBaseUrl()}/api/lead-status?itemId=${encodeURIComponent(leadItemId)}`
+        );
+        if (response.ok) {
+          const data = await response.json().catch(() => ({}));
+          if (data && data.confirmed) {
+            if (!cancelled) setBookingConfirmed(true);
+            return;
+          }
+        }
+      } catch {
+        // Ignore — the timeout below is the real safety valve.
+      }
+      if (cancelled) return;
+      if (Date.now() >= deadline) {
+        setBookingConfirmed(true);
+      } else {
+        timer = window.setTimeout(poll, LEAD_STATUS_POLL_MS);
+      }
+    };
+
+    // Check right away — the visitor may finish before the first interval.
+    poll();
+    return () => {
+      cancelled = true;
+      if (timer !== undefined) window.clearTimeout(timer);
+    };
+  }, [status, bookingConfirmed, leadItemId]);
 
   // Move focus to the new step's heading (not on first render).
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -210,8 +288,10 @@ export function BookingFlow() {
         ),
       });
       if (response.ok) {
+        const data = await response.json().catch(() => ({}));
         fireEvent('consultation_step_completed', { step: 3 });
-        setCalendarLoaded(false);
+        setBookingConfirmed(false);
+        setLeadItemId(typeof data?.itemId === 'string' ? data.itemId : null);
         setStatus('schedule');
         return;
       }
@@ -265,25 +345,19 @@ export function BookingFlow() {
         <h3 ref={headingRef} tabIndex={-1} className={styles.title}>
           {BOOKING_FLOW.schedule.title}
         </h3>
-        {calendarLoaded ? (
-          <div className={styles.frameWrap}>
-            <iframe
-              src={tidyCalUrl}
-              title={BOOKING_FLOW.schedule.frameTitle}
-              allow='clipboard-write'
-              className={styles.frame}
-            />
-          </div>
-        ) : (
-          <div className={styles.placeholder}>
-            <p className={styles.text}>{BOOKING_FLOW.schedule.placeholder}</p>
-            <div className={styles.actions}>
-              <TwButton type='button' onClick={() => setCalendarLoaded(true)}>
-                {BOOKING_FLOW.schedule.load}
-              </TwButton>
-            </div>
-          </div>
-        )}
+        <div className={styles.frameWrap}>
+          <iframe
+            src={tidyCalUrl}
+            title={BOOKING_FLOW.schedule.frameTitle}
+            allow='clipboard-write'
+            className={styles.frame}
+          />
+        </div>
+        <p className={styles.text} role='status'>
+          {bookingConfirmed
+            ? BOOKING_FLOW.schedule.confirmed
+            : BOOKING_FLOW.schedule.waiting}
+        </p>
         <div className={styles.actionsSplit}>
           <TwButton
             variant='outline'
@@ -305,7 +379,11 @@ export function BookingFlow() {
               {BOOKING_FLOW.schedule.newTab}{' '}
               <span aria-hidden='true'>&#8599;</span>
             </a>
-            <TwButton type='button' onClick={finish}>
+            <TwButton
+              type='button'
+              onClick={finish}
+              disabled={!bookingConfirmed}
+            >
               {BOOKING_FLOW.schedule.done}{' '}
               <span aria-hidden='true'>&#8594;</span>
             </TwButton>

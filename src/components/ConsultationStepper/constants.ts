@@ -41,6 +41,13 @@ export const SERVICE_OPTIONS: ServiceOption[] = [
     icon: 'Heart28Filled',
   },
   {
+    key: 'podcast_guest',
+    label: 'I Want to Be a Guest on The Resonant Identity Podcast',
+    description:
+      "Pitch yourself as a guest and tell us what you'd like to discuss on the show.",
+    icon: 'Mic32Regular',
+  },
+  {
     key: 'help_me_choose',
     label: "I don't know / Help me choose",
     description:
@@ -327,6 +334,19 @@ export const QUESTION_SETS: Record<ServiceKey | 'generic', QuestionSet> = {
         label: 'How soon are you looking to start?',
         type: 'dropdown',
         options: TIMELINE_OPTIONS,
+        required: true,
+      },
+    ],
+  },
+  podcast_guest: {
+    serviceKey: 'podcast_guest',
+    questions: [
+      {
+        id: 'pg_topic',
+        label: 'What would you like to discuss on the show?',
+        type: 'textarea',
+        placeholder:
+          'Share your angle, expertise, or a story you want to tell — be as specific as you can.',
         required: true,
       },
     ],

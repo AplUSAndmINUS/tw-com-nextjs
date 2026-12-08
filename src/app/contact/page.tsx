@@ -5,6 +5,7 @@ import {
   getBreadcrumbSchema,
   getContactPageSchema,
 } from '@/utils/structuredData';
+import Link from 'next/link';
 import { Footer } from '@/components/Footer';
 import { SiteNav } from '@/components/SiteNav';
 import { BookingTrigger } from '@/components/BookingFlow';
@@ -116,6 +117,12 @@ export default function ContactPage() {
                   <a href={TIDYCAL_URL}>Book on TidyCal</a>
                 </p>
               </noscript>
+              <p className={styles.text}>
+                {CONTACT.conversation.podcastGuestPrompt}{' '}
+                <Link href='/book/?service=podcast_guest'>
+                  {CONTACT.conversation.podcastGuestLink}
+                </Link>
+              </p>
             </div>
           </div>
         </section>
