@@ -15,6 +15,10 @@ All notable changes to terencewaters.com are recorded here. The format follows
 
 - The Book a Conversation calendar now opens automatically once the lead is saved, instead of waiting for a click to load it, and "I've Scheduled My Time" stays disabled until the TidyCal booking is confirmed rather than being clickable the instant the calendar appears (#448).
 
+### Security
+
+- `/api/lead-status` now checks booking status by the opaque SharePoint item ID returned when the lead was saved, instead of by email address, so the endpoint can no longer be used to look up whether an arbitrary email has a booking (#448).
+
 ## [2.4.4] - 2026-11-21
 
 A dev-tool security fix. Nothing on the live site changes. Tag: `v2_4_4.PROD`.

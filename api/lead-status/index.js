@@ -18,8 +18,14 @@
  * - LEAD_STATUS_RATE_LIMIT_WINDOW_MS     — Rate-limit window in ms (default: 300000)
  * - LEAD_STATUS_RATE_LIMIT_MAX_REQUESTS  — Max requests per IP per window (default: 60)
  *
- * GET /api/lead-status?email=<email>
+ * GET /api/lead-status?itemId=<SharePoint list item id>
  * Response: { confirmed: boolean }
+ *
+ * Polling is keyed by the opaque SharePoint item ID /api/leads returns on
+ * creation, not by email — an email address is guessable/known ahead of
+ * time, and a polling endpoint keyed on it would let anyone learn whether
+ * an arbitrary address has a booking. The item ID is returned only to the
+ * browser that submitted that exact lead.
  *
  * Security: only ever returns a boolean — never booking or contact details —
  * and applies the same origin allowlisting and rate-limiting shape as /api/leads.
@@ -43,7 +49,9 @@ const leadStatusRateLimitStore = new Map();
 
 const newRequestId = () => crypto.randomBytes(8).toString('hex');
 
-const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+// SharePoint list item IDs are short decimal strings in practice, but this
+// also guards against anything unsafe reaching a Graph URL path segment.
+const isValidItemId = (itemId) => /^[A-Za-z0-9_-]{1,64}$/.test(itemId);
 
 const normalizeOrigin = (origin) =>
   String(origin || '')
@@ -159,30 +167,29 @@ async function getGraphToken(tenantId, clientId, clientSecret, log) {
 }
 
 /**
- * Looks up the most recent lead for the given email and reports whether
- * TidyCal's webhook has recorded a booking ID against it.
+ * Looks up the lead by its SharePoint item ID and reports whether TidyCal's
+ * webhook has recorded a booking ID against it. A missing item (wrong ID,
+ * or not found) reports unconfirmed rather than erroring.
  */
-async function isBookingConfirmed(token, siteId, listId, email, log) {
-  const safeEmail = email.replace(/'/g, "''");
-  const filter = encodeURIComponent(`fields/Email eq '${safeEmail}'`);
+async function isBookingConfirmed(token, siteId, listId, itemId, log) {
   const expand = encodeURIComponent('fields($select=TidyCalBookingID)');
   const path =
-    `https://graph.microsoft.com/v1.0/sites/${siteId}/lists/${listId}/items` +
-    `?$filter=${filter}&$orderby=createdDateTime desc&$top=1&$expand=${expand}`;
+    `https://graph.microsoft.com/v1.0/sites/${siteId}/lists/${listId}/items/${encodeURIComponent(itemId)}` +
+    `?$expand=${expand}`;
 
   const { statusCode, text: responseBody } = await request(path, {
     method: 'GET',
     headers: { Authorization: `Bearer ${token}` },
-    label: 'Graph list item search',
+    label: 'Graph list item lookup',
     log,
   });
 
+  if (statusCode === 404) return false;
   if (statusCode !== 200) {
-    throw new Error(`SharePoint search failed (HTTP ${statusCode})`);
+    throw new Error(`SharePoint lookup failed (HTTP ${statusCode})`);
   }
 
-  const result = JSON.parse(responseBody);
-  const item = (result.value || [])[0];
+  const item = JSON.parse(responseBody);
   return Boolean(item && item.fields && item.fields.TidyCalBookingID);
 }
 
@@ -243,13 +250,13 @@ module.exports = async function (context, req) {
     return;
   }
 
-  const email = (req.query && req.query.email) || '';
-  if (!email || !isValidEmail(email)) {
+  const itemId = (req.query && req.query.itemId) || '';
+  if (!itemId || !isValidItemId(itemId)) {
     context.res = {
       status: 400,
       headers: corsHeaders,
       body: JSON.stringify({
-        error: 'A valid email query parameter is required.',
+        error: 'A valid itemId query parameter is required.',
         requestId,
       }),
     };
@@ -274,7 +281,7 @@ module.exports = async function (context, req) {
 
   try {
     const token = await getGraphToken(tenantId, clientId, clientSecret, log);
-    const confirmed = await isBookingConfirmed(token, siteId, listId, email, log);
+    const confirmed = await isBookingConfirmed(token, siteId, listId, itemId, log);
     context.res = {
       status: 200,
       headers: corsHeaders,
@@ -296,6 +303,6 @@ module.exports = async function (context, req) {
   }
 };
 
-module.exports.isValidEmail = isValidEmail;
+module.exports.isValidItemId = isValidItemId;
 module.exports.normalizeOrigin = normalizeOrigin;
 module.exports.isAllowedOrigin = isAllowedOrigin;

@@ -174,9 +174,14 @@ function extractBookingDetails(payload) {
   };
 }
 
-// Normalize request bodies across Azure Functions runtimes that may or may
-// not pre-parse JSON (mirrors api/leads/index.js's parseJsonBody).
+// Signature verification needs the exact bytes TidyCal signed, not a
+// re-stringified copy of the parsed body (whitespace/key-order could
+// differ). The classic Node.js Functions runtime exposes those original
+// bytes as `req.rawBody` even though it also pre-parses JSON into
+// `req.body` — fall back to the other shapes only for runtimes that don't
+// provide it.
 async function readRawBody(req) {
+  if (typeof req.rawBody === 'string') return req.rawBody;
   return typeof req.body === 'string' ? req.body : ((await req.text?.()) ?? '');
 }
 
@@ -313,10 +318,18 @@ module.exports = async function (context, req) {
     };
   } catch (error) {
     logError(`SharePoint update failed — ${error.message}`);
+    // Both are 5xx, so TidyCal retries delivery either way; the update is
+    // idempotent. 504 specifically for a timeout, per CLAUDE.md §19, so a
+    // slow Graph call is distinguishable from a real application failure.
     if (isTimeoutError(error)) {
       logError(`timed out calling ${error.label} after ${error.timeoutMs} ms`);
+      context.res = {
+        status: 504,
+        headers: CORS_HEADERS,
+        body: JSON.stringify({ error: 'Timed out updating lead record. Will retry.' }),
+      };
+      return;
     }
-    // 500 so TidyCal retries delivery; the update is idempotent.
     context.res = {
       status: 500,
       headers: CORS_HEADERS,

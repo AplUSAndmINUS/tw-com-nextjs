@@ -181,7 +181,7 @@ describe('step 3: contact, then /api/leads (mocked)', () => {
     const fetchMock = vi.fn(async (url: string) =>
       url.includes('/api/lead-status')
         ? json(200, { confirmed: false })
-        : json(200, { success: true })
+        : json(200, { success: true, itemId: 'item-1' })
     );
     vi.stubGlobal('fetch', fetchMock);
     await toStep3('help');
@@ -207,6 +207,10 @@ describe('step 3: contact, then /api/leads (mocked)', () => {
     expect(
       flow.container.querySelector('iframe')?.getAttribute('src')
     ).toContain(TIDYCAL_LINKS['30']);
+    // Polls by the opaque item id /api/leads returned, not by email (#448).
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.stringContaining('/api/lead-status?itemId=item-1')
+    );
   });
 
   it.each([
@@ -264,7 +268,7 @@ describe('the TidyCal step (auto-opens, disabled until confirmed — #448)', () 
       vi.fn(async (url: string) =>
         url.includes('/api/lead-status')
           ? json(200, { confirmed: false })
-          : json(200, {})
+          : json(200, { itemId: 'item-1' })
       )
     );
     await toStep3('help');
@@ -286,7 +290,7 @@ describe('the TidyCal step (auto-opens, disabled until confirmed — #448)', () 
       vi.fn(async (url: string) =>
         url.includes('/api/lead-status')
           ? json(200, { confirmed: false })
-          : json(200, {})
+          : json(200, { itemId: 'item-1' })
       )
     );
     await toStep3('help');
@@ -307,7 +311,7 @@ describe('the TidyCal step (auto-opens, disabled until confirmed — #448)', () 
       vi.fn(async (url: string) =>
         url.includes('/api/lead-status')
           ? json(200, { confirmed: true })
-          : json(200, {})
+          : json(200, { itemId: 'item-1' })
       )
     );
     await toStep3('help');
@@ -325,7 +329,7 @@ describe('the TidyCal step (auto-opens, disabled until confirmed — #448)', () 
       vi.fn(async (url: string) =>
         url.includes('/api/lead-status')
           ? json(200, { confirmed: true })
-          : json(200, {})
+          : json(200, { itemId: 'item-1' })
       )
     );
     await toStep3('help');

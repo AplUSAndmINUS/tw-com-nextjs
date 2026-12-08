@@ -53,11 +53,16 @@ function createContext() {
   return { log, logs, res: undefined };
 }
 
+// Mirrors the real Azure Functions runtime: Content-Type: application/json
+// pre-parses `body` into an object *and* exposes the original bytes as
+// `rawBody` — this is what signature verification must read from (#448).
 function post(body, headers = {}) {
+  const rawBody = typeof body === 'string' ? body : JSON.stringify(body);
   return {
     method: 'POST',
     headers: { ...headers },
-    body: typeof body === 'string' ? body : JSON.stringify(body),
+    rawBody,
+    body: JSON.parse(rawBody),
   };
 }
 
@@ -136,6 +141,35 @@ test('tidycal-webhook: a matched lead is updated with the booking ID (200)', asy
     const body = JSON.parse(context.res.body);
     assert.equal(body.matched, true);
     assert.equal(patchedFields.TidyCalBookingID, '456');
+  } finally {
+    graph.restore();
+    restoreEnv();
+  }
+});
+
+test('tidycal-webhook: a SharePoint update that never answers surfaces as 504 (CLAUDE.md §19)', async () => {
+  const restoreEnv = withEnv(GRAPH_ENV);
+  const graph = stubGraph((url, opts) => {
+    if (opts.method === 'GET') {
+      return Promise.resolve(
+        new Response(JSON.stringify({ value: [{ id: '7', webUrl: 'https://sp/item/7' }] }), {
+          status: 200,
+        })
+      );
+    }
+    return new Promise((_resolve, reject) => {
+      opts.signal.addEventListener('abort', () => {
+        const err = new Error('This operation was aborted');
+        err.name = 'AbortError';
+        reject(err);
+      });
+    });
+  });
+  const context = createContext();
+  try {
+    await webhook(context, post(bookingPayload()));
+    assert.equal(context.res.status, 504);
+    assert.match(JSON.parse(context.res.body).error, /timed out/i);
   } finally {
     graph.restore();
     restoreEnv();

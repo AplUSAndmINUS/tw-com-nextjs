@@ -689,6 +689,10 @@ module.exports = async function (context, req) {
         success: true,
         requestId,
         itemUrl: created.webUrl || null,
+        // The booking UI polls /api/lead-status by this opaque item ID
+        // rather than by email, so a visitor can't learn another email
+        // address's booking status by guessing it (#448).
+        itemId: created.id || null,
       }),
     };
     return;

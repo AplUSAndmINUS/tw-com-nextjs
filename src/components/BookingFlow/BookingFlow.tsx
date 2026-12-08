@@ -47,10 +47,13 @@ import styles from './BookingFlow.module.scss';
  *
  * "I've Scheduled My Time" (#448) stays disabled until /api/lead-status
  * reports that TidyCal's booking-confirmation webhook (api/tidycal-webhook)
- * has recorded a booking for this email, so it can't be clicked before the
- * visitor actually finishes in the calendar. A timeout unlocks it anyway
- * after LEAD_STATUS_TIMEOUT_MS, so a slow or missing webhook never traps a
- * real booking.
+ * has recorded a booking for this lead, so it can't be clicked before the
+ * visitor actually finishes in the calendar. Polling is keyed by the
+ * SharePoint item ID /api/leads returns for this submission rather than by
+ * email, so the endpoint isn't a lookup anyone can run against an
+ * arbitrary address. A timeout unlocks the button anyway after
+ * LEAD_STATUS_TIMEOUT_MS, so a slow or missing webhook never traps a real
+ * booking.
  *
  * Accessibility: visible progress ("Step n of 3" + the step list with
  * aria-current), the step heading takes focus when the step changes, every
@@ -92,6 +95,7 @@ export function BookingFlow() {
   const [status, setStatus] = useState<SubmitStatus>('idle');
   const [tidyCalUrl, setTidyCalUrl] = useState('');
   const [bookingConfirmed, setBookingConfirmed] = useState(false);
+  const [leadItemId, setLeadItemId] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -115,10 +119,13 @@ export function BookingFlow() {
 
   // Poll for TidyCal's booking-confirmation webhook while the calendar is
   // showing, so "I've Scheduled My Time" can't be clicked too early (#448).
+  // Keyed by the SharePoint item ID /api/leads returned for this exact
+  // submission, not by email — an email is guessable, so a polling
+  // endpoint keyed on it would let anyone learn whether an arbitrary
+  // address has a booking.
   useEffect(() => {
     if (status !== 'schedule' || bookingConfirmed) return;
-    const email = step3.email;
-    if (!email) return;
+    if (!leadItemId) return;
 
     let cancelled = false;
     let timer: number | undefined;
@@ -128,7 +135,7 @@ export function BookingFlow() {
       if (cancelled) return;
       try {
         const response = await fetch(
-          `${getApiBaseUrl()}/api/lead-status?email=${encodeURIComponent(email)}`
+          `${getApiBaseUrl()}/api/lead-status?itemId=${encodeURIComponent(leadItemId)}`
         );
         if (response.ok) {
           const data = await response.json().catch(() => ({}));
@@ -154,7 +161,7 @@ export function BookingFlow() {
       cancelled = true;
       if (timer !== undefined) window.clearTimeout(timer);
     };
-  }, [status, bookingConfirmed, step3.email]);
+  }, [status, bookingConfirmed, leadItemId]);
 
   // Move focus to the new step's heading (not on first render).
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -281,8 +288,10 @@ export function BookingFlow() {
         ),
       });
       if (response.ok) {
+        const data = await response.json().catch(() => ({}));
         fireEvent('consultation_step_completed', { step: 3 });
         setBookingConfirmed(false);
+        setLeadItemId(typeof data?.itemId === 'string' ? data.itemId : null);
         setStatus('schedule');
         return;
       }
