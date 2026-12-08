@@ -117,7 +117,8 @@ describe('/contact voice', () => {
     const hrefs = Array.from(main.querySelectorAll('a'))
       .map((a) => a.getAttribute('href') ?? '')
       .filter((h) => h.startsWith('/') && !h.startsWith('//'));
-    for (const h of hrefs) expect(h.split('#')[0].endsWith('/'), h).toBe(true);
+    for (const h of hrefs)
+      expect(h.split('#')[0].split('?')[0].endsWith('/'), h).toBe(true);
   });
 
   it('keeps the intro in the homepage contact section’s own words', () => {
