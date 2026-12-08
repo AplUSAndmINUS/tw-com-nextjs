@@ -217,7 +217,7 @@ _**Together.**_
 
 - [Book a conversation!](/book)
 - [More about The Resonance Core Framework](https://fluxline.pro/resonance-core-framework)
-- [Preorder the book!](https://store.fluxline.pro/deals)
+- [Preorder the book!](https://store.fluxline.pro/book)
 - [Listen to The Resonant Identity Podcast](https://theresonantidentity.com/start-here)
 
 _Header image created with Microsoft Copilot._
