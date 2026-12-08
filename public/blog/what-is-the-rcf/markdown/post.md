@@ -12,7 +12,7 @@ tags:
   - 'self-action'
   - 'Data-Driven Decision-Making'
   - 'book series'
-imageUrl: '/blog/what-is-the-rcf/images/rcf-identity-alignment-action-resonance.jpg'
+imageUrl: '/blog/what-is-the-rcf/images/rcf-identity-alignment-action-resonance-wide.jpg'
 imageAlt: 'A hiker stands on a mountain summit at sunrise beside a DRIVE diagram, over the line Identity, Alignment, Action, Resonance.'
 featured: true
 seoTitle: 'What Is The Resonance Core Framework™? | Terence Waters'
