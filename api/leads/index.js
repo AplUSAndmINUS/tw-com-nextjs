@@ -50,6 +50,7 @@ const SERVICE_LABELS = {
   graphic_design: 'Graphic Design',
   web_development: 'Web Development',
   resonance_coaching: 'Resonance Core Framework Coaching',
+  podcast_guest: 'Podcast Guest Pitch — The Resonant Identity',
   help_me_choose: "I don't know",
 };
 
@@ -688,6 +689,10 @@ module.exports = async function (context, req) {
         success: true,
         requestId,
         itemUrl: created.webUrl || null,
+        // The booking UI polls /api/lead-status by this opaque item ID
+        // rather than by email, so a visitor can't learn another email
+        // address's booking status by guessing it (#448).
+        itemId: created.id || null,
       }),
     };
     return;

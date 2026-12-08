@@ -188,15 +188,15 @@ export const BOOKING_FLOW = {
       "Pick a time. I'll see your note before we talk.",
       brief
     ),
-    placeholder: draft(
-      'booking.schedule.placeholder',
-      'The calendar comes from TidyCal. It loads when you ask for it, so nothing from TidyCal runs on this page until then.',
-      'Click-to-load placeholder (DESIGN_BRIEF §11 embed pattern); draft'
+    waiting: draft(
+      'booking.schedule.waiting',
+      'Pick a time below. This unlocks once you have scheduled.',
+      'Auto-open calendar, disable-until-confirmed copy (#448); draft'
     ),
-    load: draft(
-      'booking.schedule.load',
-      'Load the calendar',
-      'Click-to-load button; draft'
+    confirmed: draft(
+      'booking.schedule.confirmed',
+      "You're on the calendar — go ahead and confirm below.",
+      'Auto-open calendar, disable-until-confirmed copy (#448); draft'
     ),
     newTab: existing('booking.schedule.newTab', 'Open in New Tab', stepper),
     frameTitle: existing(

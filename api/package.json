@@ -4,7 +4,7 @@
   "description": "Azure Functions for TW.com",
   "scripts": {
     "start": "func start",
-    "test": "node --test httpClient.test.js handlers.test.js newsletterRateLimit.test.js unsubscribe/unsubscribe.test.js leads/leads.test.js instagram/instagram.test.js youtube/youtube.test.js"
+    "test": "node --test httpClient.test.js handlers.test.js newsletterRateLimit.test.js unsubscribe/unsubscribe.test.js leads/leads.test.js instagram/instagram.test.js youtube/youtube.test.js lead-status/lead-status.test.js tidycal-webhook/tidycal-webhook.test.js"
   },
   "dependencies": {},
   "devDependencies": {},
