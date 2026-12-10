@@ -316,7 +316,10 @@ test('unsubscribe answers 500 when SharePoint rejects the update', async () => {
  * Stubs fetch for the subscribe path: an Entra token, a lookup that returns
  * `items`, a 200 PATCH and a 201 POST. Records every Graph call.
  */
-function stubSubscribeGraph(items) {
+function stubSubscribeGraph(
+  items,
+  { getStatus = 200, patchStatus = 200 } = {}
+) {
   const original = globalThis.fetch;
   const calls = [];
 
@@ -333,8 +336,8 @@ function stubSubscribeGraph(items) {
 
     const method = opts.method || 'GET';
     calls.push({ method, url: target, body: opts.body });
-    if (method === 'GET') return reply(200, { value: items });
-    if (method === 'PATCH') return reply(200, {});
+    if (method === 'GET') return reply(getStatus, { value: items });
+    if (method === 'PATCH') return reply(patchStatus, {});
     return reply(201, { id: '42' });
   };
 
@@ -391,6 +394,99 @@ test('subscribe does nothing when the reader is already subscribed', async () =>
     assert.equal(res.status, 200);
     assert.equal(
       graph.calls.some((c) => c.method === 'POST' || c.method === 'PATCH'),
+      false
+    );
+  } finally {
+    graph.restore();
+    restoreEnv();
+  }
+});
+
+test('subscribe reactivates lowercase and duplicate unsubscribed rows only', async () => {
+  const restoreEnv = withEnv(SHAREPOINT_ENV);
+  const graph = stubSubscribeGraph([
+    { id: '1', fields: { Status: ' unsubscribed ' } },
+    { id: '2', fields: {} },
+    { id: '3', fields: { Status: 'Unsubscribed' } },
+  ]);
+
+  try {
+    const res = await subscribe(
+      createContext(),
+      newsletterRequest('203.0.113.32')
+    );
+
+    assert.equal(res.status, 200);
+    const patched = graph.calls
+      .filter((c) => c.method === 'PATCH')
+      .map((c) => c.url.split('/items/')[1].split('/')[0]);
+    assert.deepEqual(patched, ['1', '3']);
+    assert.equal(
+      graph.calls.some((c) => c.method === 'POST'),
+      false
+    );
+  } finally {
+    graph.restore();
+    restoreEnv();
+  }
+});
+
+test('subscribe answers 500 when the list lookup fails', async () => {
+  const restoreEnv = withEnv(SHAREPOINT_ENV);
+  const graph = stubSubscribeGraph([], { getStatus: 500 });
+
+  try {
+    const res = await subscribe(
+      createContext(),
+      newsletterRequest('203.0.113.33')
+    );
+
+    assert.equal(res.status, 500);
+    assert.equal(
+      graph.calls.some((c) => c.method === 'POST'),
+      false
+    );
+  } finally {
+    graph.restore();
+    restoreEnv();
+  }
+});
+
+test('subscribe answers 500 when reactivating the row fails', async () => {
+  const restoreEnv = withEnv(SHAREPOINT_ENV);
+  const graph = stubSubscribeGraph(
+    [{ id: '7', fields: { Status: 'Unsubscribed' } }],
+    { patchStatus: 400 }
+  );
+
+  try {
+    const res = await subscribe(
+      createContext(),
+      newsletterRequest('203.0.113.34')
+    );
+
+    assert.equal(res.status, 500);
+  } finally {
+    graph.restore();
+    restoreEnv();
+  }
+});
+
+test('unsubscribe skips a hand-typed lowercase "unsubscribed" row', async () => {
+  const restoreEnv = withEnv(SHAREPOINT_ENV);
+  const graph = stubUnsubscribeGraph([
+    { id: '7', fields: { Status: 'unsubscribed' } },
+  ]);
+
+  try {
+    const res = await unsubscribe(
+      createContext(),
+      newsletterRequest('203.0.113.35')
+    );
+
+    assert.equal(res.status, 200);
+    assert.equal(
+      graph.calls.some((c) => c.method === 'PATCH'),
       false
     );
   } finally {
