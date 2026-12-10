@@ -187,6 +187,131 @@ test('unsubscribe returns 504 when the upstream never responds', async () => {
   }
 });
 
+/**
+ * Stubs fetch for the unsubscribe path: an Entra token, a list lookup that
+ * returns `items`, and a PATCH that answers `patchStatus`. Records every
+ * Graph call so a test can assert what was (and was not) sent.
+ */
+function stubUnsubscribeGraph(items, patchStatus = 200) {
+  const original = globalThis.fetch;
+  const calls = [];
+
+  globalThis.fetch = (url, opts = {}) => {
+    const target = String(url);
+    const reply = (status, body) =>
+      Promise.resolve({
+        status,
+        headers: new Headers(),
+        text: async () => JSON.stringify(body),
+      });
+
+    if (isEntraTokenUrl(target)) {
+      return reply(200, { access_token: 'token' });
+    }
+
+    const method = opts.method || 'GET';
+    calls.push({ method, url: target, body: opts.body });
+    if (method === 'GET') return reply(200, { value: items });
+    return reply(patchStatus, {});
+  };
+
+  return {
+    calls,
+    restore: () => {
+      globalThis.fetch = original;
+    },
+  };
+}
+
+test('unsubscribe marks the row Unsubscribed with a timestamp and never deletes it', async () => {
+  const restoreEnv = withEnv(SHAREPOINT_ENV);
+  const graph = stubUnsubscribeGraph([{ id: '7', fields: {} }]);
+
+  try {
+    const res = await unsubscribe(
+      createContext(),
+      newsletterRequest('203.0.113.20')
+    );
+
+    assert.equal(res.status, 200);
+    assert.equal(
+      graph.calls.some((c) => c.method === 'DELETE'),
+      false
+    );
+    const patch = graph.calls.find((c) => c.method === 'PATCH');
+    assert.ok(patch.url.endsWith('/items/7/fields'));
+    const sent = JSON.parse(patch.body);
+    assert.equal(sent.Status, 'Unsubscribed');
+    assert.equal(Number.isNaN(Date.parse(sent.UnsubscribedAt)), false);
+  } finally {
+    graph.restore();
+    restoreEnv();
+  }
+});
+
+test('unsubscribe marks every duplicate row and skips one already unsubscribed', async () => {
+  const restoreEnv = withEnv(SHAREPOINT_ENV);
+  const graph = stubUnsubscribeGraph([
+    { id: '1', fields: {} },
+    { id: '2', fields: { Status: 'Unsubscribed' } },
+    { id: '3', fields: {} },
+  ]);
+
+  try {
+    const res = await unsubscribe(
+      createContext(),
+      newsletterRequest('203.0.113.21')
+    );
+
+    assert.equal(res.status, 200);
+    const patched = graph.calls
+      .filter((c) => c.method === 'PATCH')
+      .map((c) => c.url.split('/items/')[1].split('/')[0]);
+    assert.deepEqual(patched, ['1', '3']);
+  } finally {
+    graph.restore();
+    restoreEnv();
+  }
+});
+
+test('unsubscribe still answers 200 when the email is not on the list', async () => {
+  const restoreEnv = withEnv(SHAREPOINT_ENV);
+  const graph = stubUnsubscribeGraph([]);
+
+  try {
+    const res = await unsubscribe(
+      createContext(),
+      newsletterRequest('203.0.113.22')
+    );
+
+    assert.equal(res.status, 200);
+    assert.equal(
+      graph.calls.some((c) => c.method === 'PATCH'),
+      false
+    );
+  } finally {
+    graph.restore();
+    restoreEnv();
+  }
+});
+
+test('unsubscribe answers 500 when SharePoint rejects the update', async () => {
+  const restoreEnv = withEnv(SHAREPOINT_ENV);
+  const graph = stubUnsubscribeGraph([{ id: '7', fields: {} }], 400);
+
+  try {
+    const res = await unsubscribe(
+      createContext(),
+      newsletterRequest('203.0.113.23')
+    );
+
+    assert.equal(res.status, 500);
+  } finally {
+    graph.restore();
+    restoreEnv();
+  }
+});
+
 test('contact returns 504 when SMTP2Go never responds', async () => {
   const restoreEnv = withEnv(CONTACT_ENV);
   const upstream = stubHangingUpstream();
@@ -374,13 +499,14 @@ test('contact does not retry the SMTP2Go send, so a slow upstream cannot double-
   }
 });
 
-test('unsubscribe reports success when the delete 404s after a retried timeout', async () => {
+test('unsubscribe retries a timed-out PATCH safely and reports success', async () => {
   const restoreEnv = withEnv(SHAREPOINT_ENV);
   const original = globalThis.fetch;
   const context = createContext();
-  let deletes = 0;
+  const bodies = [];
+  let patches = 0;
 
-  globalThis.fetch = (url, opts) => {
+  globalThis.fetch = (url, opts = {}) => {
     const target = String(url);
 
     if (target.includes('login.microsoftonline.com')) {
@@ -395,14 +521,15 @@ test('unsubscribe reports success when the delete 404s after a retried timeout',
       return Promise.resolve({
         status: 200,
         headers: new Headers(),
-        text: async () => JSON.stringify({ value: [{ id: '7' }] }),
+        text: async () => JSON.stringify({ value: [{ id: '7', fields: {} }] }),
       });
     }
 
-    deletes += 1;
+    patches += 1;
+    bodies.push(opts.body);
 
-    // First DELETE lands but stalls; the retry finds the item already gone.
-    if (deletes === 1) {
+    // First PATCH lands but stalls; the retry writes the same values again.
+    if (patches === 1) {
       return new Promise((_resolve, reject) => {
         opts.signal.addEventListener('abort', () => {
           const err = new Error('This operation was aborted');
@@ -413,10 +540,9 @@ test('unsubscribe reports success when the delete 404s after a retried timeout',
     }
 
     return Promise.resolve({
-      status: 404,
+      status: 200,
       headers: new Headers(),
-      text: async () =>
-        JSON.stringify({ error: { message: 'Item not found' } }),
+      text: async () => '{}',
     });
   };
 
@@ -424,15 +550,12 @@ test('unsubscribe reports success when the delete 404s after a retried timeout',
     const res = await unsubscribe(context, newsletterRequest('203.0.113.8'));
 
     assert.equal(
-      deletes,
+      patches,
       2,
-      'the delete is idempotent, so retrying it is fine'
+      'the PATCH is idempotent (same values), so retrying it is fine'
     );
-    assert.equal(
-      res.status,
-      200,
-      'the reader is unsubscribed — a 404 on the retry must not report failure'
-    );
+    assert.equal(bodies[0], bodies[1], 'a retry must send the same timestamp');
+    assert.equal(res.status, 200);
   } finally {
     globalThis.fetch = original;
     restoreEnv();
@@ -661,16 +784,16 @@ test('unsubscribe still returns 200 when the upstream answers', async () => {
       };
     }
 
-    // The lookup returns one matching item; the delete then returns 204.
+    // The lookup returns one matching item; the PATCH then returns 200.
     if (target.includes('$filter=')) {
       return {
         status: 200,
         headers: new Headers(),
-        text: async () => JSON.stringify({ value: [{ id: '7' }] }),
+        text: async () => JSON.stringify({ value: [{ id: '7', fields: {} }] }),
       };
     }
 
-    return { status: 204, headers: new Headers(), text: async () => '' };
+    return { status: 200, headers: new Headers(), text: async () => '{}' };
   };
 
   try {

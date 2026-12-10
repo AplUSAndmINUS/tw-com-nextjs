@@ -553,7 +553,7 @@ The newsletter system connects front-end forms to a SharePoint Online list via M
 ### Architecture
 
 - `api/subscribe/index.js` — adds an email entry to the SharePoint list
-- `api/unsubscribe/index.js` — finds and deletes the matching entry from the SharePoint list
+- `api/unsubscribe/index.js` — finds the matching entries and marks them `Status` = `Unsubscribed` with `UnsubscribedAt` (rows are kept, never deleted; Fluxline Books reads these columns)
 - Both functions authenticate via Entra ID client credentials (never expose credentials to the browser)
 - SharePoint field names are configurable via environment variables to handle renamed built-in columns
 
@@ -612,7 +612,7 @@ The `NewsletterDrawer` uses Framer Motion `AnimatePresence` + `useSlideInOut` (d
 | File                                                         | Role                                       |
 | ------------------------------------------------------------ | ------------------------------------------ |
 | `api/subscribe/index.js`                                     | Azure Function — subscribe                 |
-| `api/unsubscribe/index.js`                                   | Azure Function — unsubscribe               |
+| `api/unsubscribe/index.js`                                   | Azure Function — unsubscribe (marks the row) |
 | `api/health/index.js`                                        | Azure Function — anonymous health check for Graph + SharePoint |
 | `api/httpClient.js`                                          | Shared fetch client — timeout + backoff    |
 | `api/newsletterRateLimit.js`                                 | Server-side rate limiting (3/hour per IP)  |
@@ -723,9 +723,9 @@ The script **lists its test files explicitly**. That is deliberate, and both obv
 - Do not set a `Content-Length` header; `fetch` derives it from the body.
 - Map `isTimeoutError(err)` to **504 Gateway Timeout**, not 500, so a slow upstream is distinguishable from a real failure.
 - Pass `maxRetries: 0` when an outer layer already retries, so attempts don't multiply.
-- **Never retry a non-idempotent write.** A timeout is exactly the case where the upstream most likely _did_ apply the write and was merely slow to say so, so a retry duplicates it — silently, since the caller still sees a success. Every write on this path passes `maxRetries: 0` and surfaces 504 instead: `subscribe`'s and `leads`' list-item creates, `contact`'s SMTP2Go send, and `leads`' queue enqueue. Retries are for reads, token calls, and deletes.
+- **Never retry a non-idempotent write.** A timeout is exactly the case where the upstream most likely _did_ apply the write and was merely slow to say so, so a retry duplicates it — silently, since the caller still sees a success. Every write on this path passes `maxRetries: 0` and surfaces 504 instead: `subscribe`'s and `leads`' list-item creates, `contact`'s SMTP2Go send, and `leads`' queue enqueue. Retries are for reads, token calls, and idempotent updates.
 - "Write" includes **spending a single-use resource**, not just creating a row. `contact`'s reCAPTCHA verify passes `maxRetries: 0` because the token is one-shot: retrying a token Google already consumed returns `timeout-or-duplicate`, which would surface as the user's captcha failing rather than the upstream timeout it really is.
-- A retryable DELETE must treat **404 as success** (see `unsubscribe`): a retry after a delete that actually landed sees 404, and calling that a failure reports 500 for completed work.
+- A retried write must be idempotent: compute any timestamp once and send the same body on every attempt (see `unsubscribe`, which PATCHes fixed `Status`/`UnsubscribedAt` values).
 - Don't flatten a timeout into a domain-level failure result. `verifyRecaptcha` rethrows `HttpTimeoutError` rather than folding it into `{ success: false }`, so a Google outage reports 504 instead of telling the user their captcha failed.
 
 ---

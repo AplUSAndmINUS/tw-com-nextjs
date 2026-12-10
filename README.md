@@ -60,6 +60,8 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
    - `SHAREPOINT_EMAIL_FIELD` — Internal field name for the email column (default: `Title` - Change in local.settings.json if different)
    - `SHAREPOINT_PLATFORM_FIELD` — Internal field name for the lead platform column (leave empty to skip)
    - `SHAREPOINT_TIMESTAMP_FIELD` — Internal field name for the timestamp column (leave empty to skip)
+   - `SHAREPOINT_STATUS_FIELD` — Internal name of the Status column the unsubscribe function sets (default: `Status`)
+   - `SHAREPOINT_UNSUBSCRIBED_AT_FIELD` — Internal name of the Date and Time column set on unsubscribe (default: `UnsubscribedAt`)
    - `ALLOWED_ORIGIN_EXTRA` — One additional CORS-allowed origin, e.g. `http://localhost:3000` for local dev or an Azure SWA preview URL
 
 3. Start Azure Functions:
@@ -104,7 +106,7 @@ The `/api/subscribe` and `/api/unsubscribe` Azure Functions handle newsletter si
 ### How it works
 
 1. Both functions authenticate against Microsoft Entra ID using client credentials to obtain a Graph API access token.
-2. Subscribers are written to / deleted from a SharePoint Online list via the Microsoft Graph API.
+2. Subscribers are written to a SharePoint Online list via the Microsoft Graph API. Unsubscribing keeps the row and sets `Status` = `Unsubscribed` and `UnsubscribedAt`; the list needs a `Status` column (text or Choice) and an `UnsubscribedAt` Date and Time column.
 3. The SharePoint **Email** column is a display-renamed `Title` built-in — set `SHAREPOINT_EMAIL_FIELD=Title` in application settings.
 4. Platform and timestamp columns are optional; leave `SHAREPOINT_PLATFORM_FIELD` or `SHAREPOINT_TIMESTAMP_FIELD` empty to skip those fields.
 5. **CORS** is restricted to `terencewaters.com` and its subdomains. Set `ALLOWED_ORIGIN_EXTRA` to permit one additional origin (e.g. `http://localhost:3000` locally or an Azure SWA preview URL).
