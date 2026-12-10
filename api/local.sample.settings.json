@@ -22,6 +22,8 @@
     "SHAREPOINT_EMAIL_FIELD": "Title",
     "SHAREPOINT_PLATFORM_FIELD": "field_1",
     "SHAREPOINT_TIMESTAMP_FIELD": "Timestamp",
+    "SHAREPOINT_STATUS_FIELD": "Status",
+    "SHAREPOINT_UNSUBSCRIBED_AT_FIELD": "UnsubscribedAt",
     "ALLOWED_ORIGIN_EXTRA": "http://localhost:3000",
     "LEADS_LIST_ID": "leads-list-id-placeholder",
     "AZURE_QUEUE_CONNECTION_STRING": "azure-queue-connection-string-placeholder",
