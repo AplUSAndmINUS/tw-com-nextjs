@@ -327,7 +327,12 @@ module.exports = async function (context, req) {
     const unsubscribedAt = new Date().toISOString();
     const statusField = process.env.SHAREPOINT_STATUS_FIELD || 'Status';
     for (const item of items) {
-      if (item.fields?.[statusField] === UNSUBSCRIBED) continue;
+      if (
+        String(item.fields?.[statusField] ?? '')
+          .trim()
+          .toLowerCase() === UNSUBSCRIBED.toLowerCase()
+      )
+        continue;
       await markUnsubscribedInSharePoint(
         accessToken,
         siteId,

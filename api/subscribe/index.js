@@ -459,12 +459,20 @@ module.exports = async function (context, req) {
       // Already on the list. A returning subscriber who unsubscribed earlier
       // is reactivated (the unsubscribe keeps the row); nothing new is created.
       const statusField = process.env.SHAREPOINT_STATUS_FIELD || 'Status';
+      let reactivated = 0;
       for (const item of existing) {
-        if (item.fields?.[statusField] !== 'Unsubscribed') continue;
+        // Case-insensitive, like Fluxline Books, so a hand-typed value counts.
+        const status = String(item.fields?.[statusField] ?? '')
+          .trim()
+          .toLowerCase();
+        if (status !== 'unsubscribed') continue;
         await reactivateRow(accessToken, siteId, listId, item.id, log);
+        reactivated += 1;
       }
       context.log(
-        `Newsletter subscription already exists for: ${trimmedEmail}`
+        reactivated > 0
+          ? `Newsletter subscription reactivated (${reactivated} row${reactivated === 1 ? '' : 's'}) for: ${trimmedEmail}`
+          : `Newsletter subscription already exists for: ${trimmedEmail}`
       );
     } else {
       await addEmailToSharePoint(
