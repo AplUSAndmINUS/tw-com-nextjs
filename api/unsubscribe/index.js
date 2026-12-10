@@ -2,8 +2,10 @@
  * Azure Function: api/unsubscribe
  *
  * Unsubscribes an email address from "The Resonant Identity" email newsletter
- * by finding and deleting the matching entry in the SharePoint Online Email
- * Distribution List via the Microsoft Graph API.
+ * by marking the matching entry in the SharePoint Online Email Distribution
+ * List via the Microsoft Graph API: Status = 'Unsubscribed' and UnsubscribedAt
+ * = the time of the request. The row is kept, not deleted, so the opt-out stays
+ * on record and Fluxline Books can read it.
  *
  * Environment variables required:
  *   ENTRAID_SP_APP_REGISTRATION_CLIENT_ID  — Entra ID App Registration Client ID
@@ -11,6 +13,10 @@
  *   ENTRAID_TENANT_ID                      — Azure/Entra tenant ID
  *   SHAREPOINT_SITE_ID                     — SharePoint site ID
  *   SHAREPOINT_LIST_ID                     — SharePoint list ID for the Email Distribution List
+ *
+ * Optional:
+ *   SHAREPOINT_STATUS_FIELD                — Status column internal name (default 'Status')
+ *   SHAREPOINT_UNSUBSCRIBED_AT_FIELD       — Date and Time column internal name (default 'UnsubscribedAt')
  *
  * Request body:
  *   { "email": "user@example.com" }
@@ -25,7 +31,7 @@
 
 'use strict';
 
-const { request, requestJson, isTimeoutError } = require('../httpClient');
+const { requestJson, isTimeoutError } = require('../httpClient');
 const {
   getClientIp,
   takeNewsletterRateLimitToken,
@@ -57,6 +63,7 @@ function getCorsHeaders(origin) {
 }
 
 const GRAPH_BASE_URL = 'https://graph.microsoft.com/v1.0';
+const UNSUBSCRIBED = 'Unsubscribed';
 
 /**
  * Validates an email address format.
@@ -123,13 +130,13 @@ async function getAccessToken(tenantId, clientId, clientSecret, log) {
 }
 
 /**
- * Searches the SharePoint list for an item matching the given email.
+ * Searches the SharePoint list for items matching the given email.
  * @param {string} accessToken
  * @param {string} siteId
  * @param {string} listId
  * @param {string} email
  * @param {(msg: string) => void} [log]
- * @returns {Promise<string|null>} item ID or null if not found
+ * @returns {Promise<Array<{ id: string, fields?: object }>>} matching items (empty if none)
  */
 async function findEmailInSharePoint(accessToken, siteId, listId, email, log) {
   const emailField = process.env.SHAREPOINT_EMAIL_FIELD || 'Title';
@@ -163,51 +170,54 @@ async function findEmailInSharePoint(accessToken, siteId, listId, email, log) {
     );
   }
 
-  const items = result.body.value || [];
-  if (items.length === 0) {
-    return null;
-  }
-
-  return items[0].id;
+  return result.body.value || [];
 }
 
 /**
- * Deletes a SharePoint list item by ID.
+ * Marks a SharePoint list item as unsubscribed. The same payload is sent on
+ * every attempt, so a retry after a timeout that actually landed rewrites the
+ * same values and cannot duplicate or corrupt anything.
  * @param {string} accessToken
  * @param {string} siteId
  * @param {string} listId
  * @param {string} itemId
+ * @param {string} unsubscribedAt ISO timestamp, computed once per request
  * @param {(msg: string) => void} [log]
  * @returns {Promise<void>}
  */
-async function deleteEmailFromSharePoint(
+async function markUnsubscribedInSharePoint(
   accessToken,
   siteId,
   listId,
   itemId,
+  unsubscribedAt,
   log
 ) {
-  // A successful DELETE returns 204 with no body, so use request() rather than
-  // requestJson() — there is nothing to parse.
-  const result = await request(
-    `${GRAPH_BASE_URL}/sites/${siteId}/lists/${listId}/items/${itemId}`,
+  const statusField = process.env.SHAREPOINT_STATUS_FIELD || 'Status';
+  const unsubscribedAtField =
+    process.env.SHAREPOINT_UNSUBSCRIBED_AT_FIELD || 'UnsubscribedAt';
+
+  const result = await requestJson(
+    `${GRAPH_BASE_URL}/sites/${siteId}/lists/${listId}/items/${itemId}/fields`,
     {
-      method: 'DELETE',
+      method: 'PATCH',
       headers: {
         Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
       },
-      label: 'Graph list item delete',
+      body: JSON.stringify({
+        [statusField]: UNSUBSCRIBED,
+        [unsubscribedAtField]: unsubscribedAt,
+      }),
+      label: 'Graph list item update',
       log,
     }
   );
 
-  // 404 counts as success: the item is gone, which is all this function
-  // promises. That also makes the DELETE safe to retry — a retry after a
-  // timeout that actually landed sees 404 on the second attempt, and treating
-  // it as a failure would report 500 for a completed unsubscribe.
-  if (result.statusCode !== 204 && result.statusCode !== 404) {
+  if (result.statusCode !== 200) {
+    const detail = result.body?.error?.message || JSON.stringify(result.body);
     throw new Error(
-      `Failed to delete item from SharePoint: HTTP ${result.statusCode}`
+      `Failed to mark item unsubscribed in SharePoint: HTTP ${result.statusCode} — ${detail}`
     );
   }
 }
@@ -299,7 +309,7 @@ module.exports = async function (context, req) {
       clientSecret,
       log
     );
-    const itemId = await findEmailInSharePoint(
+    const items = await findEmailInSharePoint(
       accessToken,
       siteId,
       listId,
@@ -307,17 +317,26 @@ module.exports = async function (context, req) {
       log
     );
 
-    if (!itemId) {
+    if (items.length === 0) {
       // Per AC 4d: log warning but still return success to user
       console.warn(`No email found in distribution list: ${trimmedEmail}`);
-      return {
-        status: 200,
-        headers: corsHeaders,
-        body: JSON.stringify({ message: 'Unsubscribed successfully' }),
-      };
     }
 
-    await deleteEmailFromSharePoint(accessToken, siteId, listId, itemId, log);
+    // Mark every matching row (duplicates are possible). A row that is
+    // already unsubscribed keeps its original timestamp.
+    const unsubscribedAt = new Date().toISOString();
+    const statusField = process.env.SHAREPOINT_STATUS_FIELD || 'Status';
+    for (const item of items) {
+      if (item.fields?.[statusField] === UNSUBSCRIBED) continue;
+      await markUnsubscribedInSharePoint(
+        accessToken,
+        siteId,
+        listId,
+        item.id,
+        unsubscribedAt,
+        log
+      );
+    }
     context.log(`Newsletter unsubscription completed for: ${trimmedEmail}`);
 
     return {
