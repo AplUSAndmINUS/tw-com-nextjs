@@ -312,6 +312,93 @@ test('unsubscribe answers 500 when SharePoint rejects the update', async () => {
   }
 });
 
+/**
+ * Stubs fetch for the subscribe path: an Entra token, a lookup that returns
+ * `items`, a 200 PATCH and a 201 POST. Records every Graph call.
+ */
+function stubSubscribeGraph(items) {
+  const original = globalThis.fetch;
+  const calls = [];
+
+  globalThis.fetch = (url, opts = {}) => {
+    const target = String(url);
+    const reply = (status, body) =>
+      Promise.resolve({
+        status,
+        headers: new Headers(),
+        text: async () => JSON.stringify(body),
+      });
+
+    if (isEntraTokenUrl(target)) return reply(200, { access_token: 'token' });
+
+    const method = opts.method || 'GET';
+    calls.push({ method, url: target, body: opts.body });
+    if (method === 'GET') return reply(200, { value: items });
+    if (method === 'PATCH') return reply(200, {});
+    return reply(201, { id: '42' });
+  };
+
+  return {
+    calls,
+    restore: () => {
+      globalThis.fetch = original;
+    },
+  };
+}
+
+test('subscribe reactivates a returning subscriber instead of adding a second row', async () => {
+  const restoreEnv = withEnv(SHAREPOINT_ENV);
+  const graph = stubSubscribeGraph([
+    {
+      id: '7',
+      fields: { Status: 'Unsubscribed', UnsubscribedAt: '2026-12-01' },
+    },
+  ]);
+
+  try {
+    const res = await subscribe(
+      createContext(),
+      newsletterRequest('203.0.113.30')
+    );
+
+    assert.equal(res.status, 200);
+    assert.equal(
+      graph.calls.some((c) => c.method === 'POST'),
+      false
+    );
+    const patch = graph.calls.find((c) => c.method === 'PATCH');
+    assert.ok(patch.url.endsWith('/items/7/fields'));
+    assert.deepEqual(JSON.parse(patch.body), {
+      Status: null,
+      UnsubscribedAt: null,
+    });
+  } finally {
+    graph.restore();
+    restoreEnv();
+  }
+});
+
+test('subscribe does nothing when the reader is already subscribed', async () => {
+  const restoreEnv = withEnv(SHAREPOINT_ENV);
+  const graph = stubSubscribeGraph([{ id: '7', fields: {} }]);
+
+  try {
+    const res = await subscribe(
+      createContext(),
+      newsletterRequest('203.0.113.31')
+    );
+
+    assert.equal(res.status, 200);
+    assert.equal(
+      graph.calls.some((c) => c.method === 'POST' || c.method === 'PATCH'),
+      false
+    );
+  } finally {
+    graph.restore();
+    restoreEnv();
+  }
+});
+
 test('contact returns 504 when SMTP2Go never responds', async () => {
   const restoreEnv = withEnv(CONTACT_ENV);
   const upstream = stubHangingUpstream();
@@ -430,6 +517,15 @@ test('subscribe does not retry the list-item POST, so a slow Graph cannot double
         status: 200,
         headers: new Headers(),
         text: async () => JSON.stringify({ access_token: 'token' }),
+      });
+    }
+
+    // The exists-check finds nobody, so the handler goes on to create.
+    if ((opts.method || 'GET') === 'GET') {
+      return Promise.resolve({
+        status: 200,
+        headers: new Headers(),
+        text: async () => JSON.stringify({ value: [] }),
       });
     }
 
@@ -748,14 +844,21 @@ test('subscribe still returns 200 when the upstream answers', async () => {
   const original = globalThis.fetch;
   const context = createContext();
 
-  globalThis.fetch = async (url) => ({
-    status: String(url).includes('login.microsoftonline.com') ? 200 : 201,
-    headers: new Headers(),
-    text: async () =>
-      String(url).includes('login.microsoftonline.com')
-        ? JSON.stringify({ access_token: 'token' })
-        : JSON.stringify({ id: '42' }),
-  });
+  globalThis.fetch = async (url, opts = {}) => {
+    const target = String(url);
+    const reply = (status, body) => ({
+      status,
+      headers: new Headers(),
+      text: async () => JSON.stringify(body),
+    });
+
+    if (target.includes('login.microsoftonline.com')) {
+      return reply(200, { access_token: 'token' });
+    }
+    // Exists-check: nobody on the list yet, so the handler creates the row.
+    if ((opts.method || 'GET') === 'GET') return reply(200, { value: [] });
+    return reply(201, { id: '42' });
+  };
 
   try {
     const res = await subscribe(context, newsletterRequest('203.0.113.4'));
