@@ -552,7 +552,7 @@ The newsletter system connects front-end forms to a SharePoint Online list via M
 
 ### Architecture
 
-- `api/subscribe/index.js` — adds an email entry to the SharePoint list
+- `api/subscribe/index.js` — adds an email entry to the SharePoint list; if the email is already on the list it adds nothing, and clears `Status`/`UnsubscribedAt` on a row that was unsubscribed (a returning subscriber)
 - `api/unsubscribe/index.js` — finds the matching entries and marks them `Status` = `Unsubscribed` with `UnsubscribedAt` (rows are kept, never deleted; Fluxline Books reads these columns)
 - Both functions authenticate via Entra ID client credentials (never expose credentials to the browser)
 - SharePoint field names are configurable via environment variables to handle renamed built-in columns

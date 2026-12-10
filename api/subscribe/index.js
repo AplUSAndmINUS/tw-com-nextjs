@@ -26,6 +26,7 @@
 'use strict';
 
 const { requestJson, isTimeoutError } = require('../httpClient');
+const { escapeODataString } = require('../unsubscribe');
 const {
   getClientIp,
   takeNewsletterRateLimitToken,
@@ -96,7 +97,10 @@ async function verifyRecaptcha(token, secretKey, expectedAction, log) {
   const result = await requestJson(RECAPTCHA_VERIFY_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({ secret: secretKey, response: token }).toString(),
+    body: new URLSearchParams({
+      secret: secretKey,
+      response: token,
+    }).toString(),
     maxRetries: 0,
     label: 'reCAPTCHA verify',
     log,
@@ -167,12 +171,87 @@ async function getAccessToken(tenantId, clientId, clientSecret, log) {
 }
 
 /**
+ * Finds the list rows already holding this email, with their fields, so a
+ * returning subscriber is reactivated instead of getting a second row.
+ * @param {string} accessToken
+ * @param {string} siteId
+ * @param {string} listId
+ * @param {string} email
+ * @param {(msg: string) => void} [log]
+ * @returns {Promise<Array<{ id: string, fields?: object }>>}
+ */
+async function findExistingRows(accessToken, siteId, listId, email, log) {
+  const emailField = process.env.SHAREPOINT_EMAIL_FIELD || 'Email';
+  const encodedFilter = encodeURIComponent(
+    `fields/${emailField} eq '${escapeODataString(email)}'`
+  );
+
+  const result = await requestJson(
+    `${GRAPH_BASE_URL}/sites/${siteId}/lists/${listId}/items?$filter=${encodedFilter}&$expand=fields`,
+    {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
+        Prefer: 'HonorNonIndexedQueriesWarningMayFailRandomly',
+      },
+      label: 'Graph list item lookup',
+      log,
+    }
+  );
+
+  if (result.statusCode !== 200) {
+    const detail = result.body?.error?.message || JSON.stringify(result.body);
+    throw new Error(
+      `Failed to query SharePoint: HTTP ${result.statusCode} — ${detail}`
+    );
+  }
+
+  return result.body.value || [];
+}
+
+/**
+ * Clears the unsubscribe on a row: Status and UnsubscribedAt are blanked, and
+ * a blank Status means subscribed. The body is fixed, so the shared client's
+ * retry rewrites the same values and is safe.
+ */
+async function reactivateRow(accessToken, siteId, listId, itemId, log) {
+  const statusField = process.env.SHAREPOINT_STATUS_FIELD || 'Status';
+  const unsubscribedAtField =
+    process.env.SHAREPOINT_UNSUBSCRIBED_AT_FIELD || 'UnsubscribedAt';
+
+  const result = await requestJson(
+    `${GRAPH_BASE_URL}/sites/${siteId}/lists/${listId}/items/${itemId}/fields`,
+    {
+      method: 'PATCH',
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        [statusField]: null,
+        [unsubscribedAtField]: null,
+      }),
+      label: 'Graph list item update',
+      log,
+    }
+  );
+
+  if (result.statusCode !== 200) {
+    const detail = result.body?.error?.message || JSON.stringify(result.body);
+    throw new Error(
+      `Failed to reactivate item in SharePoint: HTTP ${result.statusCode} — ${detail}`
+    );
+  }
+}
+
+/**
  * Adds a new item to the SharePoint Email Distribution List.
  *
  * Note: the email value is sent as a JSON field in the POST body, not
  * embedded in an OData $filter string, so no OData string escaping is
- * required here. See api/unsubscribe/index.js for the escapeODataString
- * helper that protects the filter-based lookup in the unsubscribe path.
+ * required here. The filter-based lookup (findExistingRows) escapes the email
+ * with escapeODataString from api/unsubscribe/index.js.
  *
  * @param {string} accessToken
  * @param {string} siteId
@@ -198,9 +277,10 @@ async function addEmailToSharePoint(accessToken, siteId, listId, email, log) {
 
   // maxRetries: 0 — this POST creates a list row and Graph offers no
   // idempotency key. A timeout is precisely the case where Graph most likely
-  // *did* commit the write and was merely slow to say so, and there is no
-  // exists-check on this path, so a retry would silently subscribe the reader
-  // twice. Failing loudly (504) beats a duplicate the user cannot see.
+  // *did* commit the write and was merely slow to say so, so a retry would
+  // silently subscribe the reader twice. The exists-check in the handler only
+  // guards a *later* request. Failing loudly (504) beats a duplicate the user
+  // cannot see.
   const result = await requestJson(
     `${GRAPH_BASE_URL}/sites/${siteId}/lists/${listId}/items`,
     {
@@ -325,7 +405,10 @@ module.exports = async function (context, req) {
         };
       }
 
-      context.log.error('Newsletter subscribe: reCAPTCHA verification error:', err);
+      context.log.error(
+        'Newsletter subscribe: reCAPTCHA verification error:',
+        err
+      );
       return {
         status: 500,
         headers: corsHeaders,
@@ -364,9 +447,35 @@ module.exports = async function (context, req) {
       clientSecret,
       log
     );
-    await addEmailToSharePoint(accessToken, siteId, listId, trimmedEmail, log);
+    const existing = await findExistingRows(
+      accessToken,
+      siteId,
+      listId,
+      trimmedEmail,
+      log
+    );
 
-    context.log(`Newsletter subscription added for: ${trimmedEmail}`);
+    if (existing.length > 0) {
+      // Already on the list. A returning subscriber who unsubscribed earlier
+      // is reactivated (the unsubscribe keeps the row); nothing new is created.
+      const statusField = process.env.SHAREPOINT_STATUS_FIELD || 'Status';
+      for (const item of existing) {
+        if (item.fields?.[statusField] !== 'Unsubscribed') continue;
+        await reactivateRow(accessToken, siteId, listId, item.id, log);
+      }
+      context.log(
+        `Newsletter subscription already exists for: ${trimmedEmail}`
+      );
+    } else {
+      await addEmailToSharePoint(
+        accessToken,
+        siteId,
+        listId,
+        trimmedEmail,
+        log
+      );
+      context.log(`Newsletter subscription added for: ${trimmedEmail}`);
+    }
 
     return {
       status: 200,
