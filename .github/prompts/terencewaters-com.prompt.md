@@ -3,6 +3,8 @@ mode: agent
 description: TerenceWaters.com voice and congruence pass (copy and links only). Applies the owner's decisions, holds the open items, opens a PR to develop.
 ---
 
+> **Superseded 2026-12-11:** the book date is now "Volume 1, The Self and Inner Alignment, releases December 21, 2026. Volumes 2 and 3 follow through 2027." Follow `.github/rcf-voice-core.md`, not the Q1 2027 wording below.
+
 # terencewaters.com: voice and congruence pass
 
 Repo: `AplUSAndmINUS/tw-com-nextjs`. Find where each string lives (component, MDX, JSON, CMS fixture). If a string lives only in a live system and not in the repo, **do not guess**: list it under "Questions for the owner" with the exact current text and the replacement.

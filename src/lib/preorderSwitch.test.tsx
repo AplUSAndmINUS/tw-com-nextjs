@@ -31,7 +31,7 @@ describe('RCF_PREORDERS_OPEN (#273)', () => {
     expect(html).not.toContain('Pre-order the Book');
     expect(html).not.toContain('store.fluxline.pro/book');
     const description = getRcfBookSchema().description;
-    expect(description).toMatch(/Targeted for Q1 2027\.$/);
+    expect(description).toMatch(/Volume 1 releases December 21, 2026\.$/);
     expect(description).not.toMatch(/pre-?order/i);
   });
 
@@ -41,7 +41,7 @@ describe('RCF_PREORDERS_OPEN (#273)', () => {
     expect(html).toContain('Pre-order the Book');
     expect(html).toContain('https://store.fluxline.pro/book');
     expect(getRcfBookSchema().description).toMatch(
-      /Targeted for Q1 2027, with pre-orders open on the Fluxline Store\.$/
+      /Volume 1 releases December 21, 2026, with pre-orders open on the Fluxline Store\.$/
     );
   });
 });
@@ -63,14 +63,14 @@ describe('RCF_PREORDERS_OPEN on /about-me (#288)', () => {
     expect(html).not.toContain('Pre-orders open');
     expect(html).not.toMatch(/pre-orders open/i);
     expect(html).not.toContain('store.fluxline.pro/book');
-    expect(html).toContain('release targeted for Q1 2027');
+    expect(html).toContain('Volume 1 releases December 21, 2026');
   });
 
   it('on: the quick link, badge and author fact come back', async () => {
     const html = await aboutMeHtml(true);
     expect(html).toContain('Pre-order my book!');
     expect(html).toContain('Pre-orders open');
-    expect(html).toContain('pre-orders open; release targeted for Q1 2027');
+    expect(html).toContain('pre-orders open; Volume 1 releases December 21, 2026');
     expect(html).toContain('https://store.fluxline.pro/book');
   });
 });

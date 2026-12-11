@@ -88,6 +88,6 @@ The Human Element isn't the soft part of a system. It's the starting point.
 
 This post expands on ideas from Season 2, Episode 1 of [The Resonant Identity](https://theresonantidentity.com/library/tri-023-the-human-element/): *The Outward Reach: The Human Element and Somatic Discipline*. The episode includes a 7-day practice you can start this week.
 
-The Resonance Core Framework™ is a practical system for making change that holds, built on alignment rather than force. The book is targeted for Q1 2027, and you'll hear about it at [theresonantidentity.com](https://theresonantidentity.com) first.
+The Resonance Core Framework™ is a practical system for making change that holds, built on alignment rather than force. Volume 1 of the book releases December 21, 2026, and you'll hear about it at [theresonantidentity.com](https://theresonantidentity.com) first.
 
 **Explore related ideas:** [Behavioral Gravity](/blog/behavioral-gravity) · [The DII Protocol](/blog/dii-protocol)

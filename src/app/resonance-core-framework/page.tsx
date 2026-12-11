@@ -33,8 +33,8 @@ import { SiteNav } from '@/components/SiteNav';
 
 const TITLE = 'The Resonance Core Framework™ Book by Terence Waters';
 const DESCRIPTION = RCF_PREORDERS_OPEN
-  ? 'The Resonance Core Framework™, a 31-chapter book and identity system by Terence Waters. Targeted for Q1 2027, with pre-orders open on the Fluxline Store.'
-  : 'The Resonance Core Framework™, a 31-chapter book and identity system by Terence Waters. Targeted for Q1 2027.';
+  ? 'The Resonance Core Framework™, a 31-chapter book and identity system by Terence Waters. Volume 1 releases December 21, 2026, with pre-orders open on the Fluxline Store.'
+  : 'The Resonance Core Framework™, a 31-chapter book and identity system by Terence Waters. Volume 1 releases December 21, 2026.';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -118,8 +118,8 @@ export default function ResonanceCoreFrameworkPage() {
           title='The Resonance Core Framework™'
           body={
             RCF_PREORDERS_OPEN
-              ? 'A practical identity system for making change that holds, built on alignment rather than force. The book is targeted for Q1 2027, and pre-orders are open on the Fluxline Store.'
-              : 'A practical identity system for making change that holds, built on alignment rather than force. The book is targeted for Q1 2027.'
+              ? 'A practical identity system for making change that holds, built on alignment rather than force. Volume 1 of the book releases December 21, 2026, and pre-orders are open on the Fluxline Store.'
+              : 'A practical identity system for making change that holds, built on alignment rather than force. Volume 1 of the book releases December 21, 2026, with Volumes 2 and 3 following through 2027.'
           }
           primaryCta={
             RCF_PREORDERS_OPEN
@@ -251,7 +251,7 @@ export default function ResonanceCoreFrameworkPage() {
               </TwReveal>
               <TwReveal>
                 <TwSectionHeading
-                  kicker='Targeted for Q1 2027'
+                  kicker='Volume 1 releases December 21, 2026'
                   title='The Book'
                 />
                 <dl className={styles.bookFacts}>

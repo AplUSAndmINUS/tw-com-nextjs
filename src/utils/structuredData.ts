@@ -380,7 +380,7 @@ export function getRcfBookSchema() {
       name: 'Fluxline Resonance Group, LLC',
       url: 'https://www.fluxline.pro',
     },
-    description: `A 31-chapter book and identity system exploring Behavioral Gravity, Identity Coherence, the Window of Choice, and The Decision Integrity Index (The DII): a structured approach to alignment between who you are and how you live. Targeted for Q1 2027${RCF_PREORDERS_OPEN ? ', with pre-orders open on the Fluxline Store' : ''}.`,
+    description: `A 31-chapter book and identity system exploring Behavioral Gravity, Identity Coherence, the Window of Choice, and The Decision Integrity Index (The DII): a structured approach to alignment between who you are and how you live. Volume 1 releases December 21, 2026${RCF_PREORDERS_OPEN ? ', with pre-orders open on the Fluxline Store' : ''}.`,
     genre: 'Self-improvement, Identity Psychology, Personal Development',
     keywords: [
       'Resonance Core Framework',
@@ -397,7 +397,7 @@ export function getRcfBookSchema() {
       'decision-making framework',
     ],
     inLanguage: 'en',
-    // Add datePublished once the book is out (targeted for Q1 2027).
+    // Add datePublished once the book is out (Volume 1 releases December 21, 2026).
     // Add 'https://schema.org/EBook' and 'https://schema.org/AudiobookFormat'
     // once those editions are confirmed.
     bookFormat: 'https://schema.org/Hardcover',
