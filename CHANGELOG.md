@@ -6,6 +6,10 @@ All notable changes to terencewaters.com are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Book release copy on terencewaters.com now reads "Volume 1, The Self and Inner Alignment, releases December 21, 2026. Volumes 2 and 3 follow through 2027." in place of "targeted for Q1 2027", and the book is described as 31 chapters in three parts, released as a three-volume set (#389).
+
 ### Added
 
 - "I want to be a guest on The Resonant Identity Podcast" as a bookable option in Book a Conversation, with a question asking what the guest would like to discuss. An entry link on /contact goes straight to the booking flow with the option pre-selected (#448).
