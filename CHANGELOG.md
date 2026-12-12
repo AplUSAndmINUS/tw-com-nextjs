@@ -8,6 +8,7 @@ All notable changes to terencewaters.com are recorded here. The format follows
 
 ### Changed
 
+- Book formats and prices on terencewaters.com: the Volume 1 eBook is $19.99 at pre-order (was $34.99), with the Kindle edition ($12.99), color softcover, color hardcover and the January 4, 2027 audiobook listed, a Kindle link on /about-me and /resonance-core-framework, a live Content Hub Books card, and per-edition offers in the book's structured data and `llms.txt` (#399).
 - Book release copy on terencewaters.com now reads "The Resonance Core Framework: Volume 1 • Part I: The Self — Inner Alignment releases December 21, 2026. Volumes 2 and 3 follow through 2027." in place of "targeted for Q1 2027", and the book is described as 31 chapters in three parts, released as a three-volume set (#389, #393).
 
 ### Added
