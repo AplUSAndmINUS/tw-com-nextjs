@@ -19,6 +19,7 @@ import { Footer } from '@/components/Footer';
 import {
   FLUXLINE_RCF_URL,
   RCF_BOOK,
+  RCF_KINDLE_HREF,
   RCF_CANONICAL_PARAGRAPH,
   RCF_CONCEPTS,
   RCF_NOTIFY_HREF,
@@ -288,7 +289,14 @@ export default function ResonanceCoreFrameworkPage() {
                   )}
                   <div>
                     <dt>Formats</dt>
-                    <dd>{RCF_BOOK.formats.join(', ')}</dd>
+                    <dd>
+                      {RCF_BOOK.formats.join(', ')}
+                      {' · '}
+                      <a href={RCF_KINDLE_HREF} target='_blank' rel='noopener'>
+                        Buy on Kindle
+                        <NewTabHint />
+                      </a>
+                    </dd>
                   </div>
                 </dl>
                 <p className={styles.prose}>

@@ -39,6 +39,7 @@ import type { IconProps } from '@/components/icons';
 import { getAllContent } from '@/lib/content';
 import {
   RCF_BOOK,
+  RCF_KINDLE_HREF,
   RCF_BOOK_BLURB,
   RCF_PATH,
   RCF_PREORDER_HREF,
@@ -406,7 +407,17 @@ export default async function AboutMePage() {
                     </p>
                     <ul className={styles.factList}>
                       <li>{RCF_STRUCTURE}</li>
-                      <li>{RCF_BOOK.formats.join(' · ')}</li>
+                      <li>
+                        {RCF_BOOK.formats.join(' · ')}
+                        {' · '}
+                        <a
+                          href={RCF_KINDLE_HREF}
+                          target='_blank'
+                          rel='noopener'
+                        >
+                          Buy on Kindle
+                        </a>
+                      </li>
                       <li>Published by {RCF_BOOK.publisher}</li>
                     </ul>
                     <div className={styles.featureActions}>
