@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { JSDOM } from 'jsdom';
 import { FooterContent } from './FooterContent';
@@ -118,5 +118,28 @@ describe('showNewsletter (#315)', () => {
     ).window.document;
     expect(doc.querySelector('input[type="email"]')).toBeNull();
     expect(doc.body.textContent).not.toContain('Get new writing in your inbox');
+  });
+});
+
+describe('Ecosystem search link (#391)', () => {
+  const hrefs = () =>
+    Array.from(renderFooter().querySelectorAll('a')).map((a) =>
+      a.getAttribute('href')
+    );
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it('links to fluxline.pro/search/ on DEV and TEST', () => {
+    for (const env of ['dev', 'test']) {
+      vi.stubEnv('NEXT_PUBLIC_ENVIRONMENT', env);
+      expect(hrefs()).toContain('https://www.fluxline.pro/search/');
+    }
+  });
+
+  it('stays off PROD until fluxline.pro ships the page there', () => {
+    vi.stubEnv('NEXT_PUBLIC_ENVIRONMENT', 'prod');
+    expect(hrefs()).not.toContain('https://www.fluxline.pro/search/');
   });
 });

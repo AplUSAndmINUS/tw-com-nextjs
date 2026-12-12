@@ -180,7 +180,7 @@ function isPublishable(item: ContentItem): boolean {
  *  1. public/{type}/{slug}/markdown/post.md (or .mdx)
  *  2. Fallback to old structure for backwards compatibility
  */
-function resolveContentFile(type: string, slug: string): string | null {
+export function resolveContentFile(type: string, slug: string): string | null {
   const dir = path.join(CONTENT_DIR, type);
 
   // New structure: public/{type}/{slug}/markdown/post.md

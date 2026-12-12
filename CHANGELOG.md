@@ -12,6 +12,7 @@ All notable changes to terencewaters.com are recorded here. The format follows
 
 ### Added
 
+- `/search-index.json`, written at build time in the ecosystem search contract v2 format (blog posts, portfolio items and the Resonance Core Framework page), validated so a bad index fails the build, and a "Search all sites" footer link to fluxline.pro/search/ on DEV and TEST (#391).
 - "I want to be a guest on The Resonant Identity Podcast" as a bookable option in Book a Conversation, with a question asking what the guest would like to discuss. An entry link on /contact goes straight to the booking flow with the option pre-selected (#448).
 - `/api/tidycal-webhook` and `/api/lead-status`: TidyCal's booking webhook now updates the matching SharePoint lead, and the booking flow polls for it, so "I've Scheduled My Time" can't be clicked before scheduling is actually finished (#448).
 

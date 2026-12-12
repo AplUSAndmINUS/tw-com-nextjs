@@ -10,9 +10,10 @@
     "verify:fonts": "tsx scripts/verify-fonts.ts",
     "verify:ads-txt": "node scripts/verify-ads-txt.js",
     "verify:no-faker": "node scripts/verify-no-faker.js",
-    "prebuild": "yarn verify:fonts && yarn verify:ads-txt",
+    "generate:search-index": "tsx scripts/generate-search-index.ts",
+    "prebuild": "yarn verify:fonts && yarn verify:ads-txt && yarn generate:search-index",
     "postbuild": "yarn verify:no-faker",
-    "predev": "yarn verify:fonts",
+    "predev": "yarn verify:fonts && yarn generate:search-index",
     "test": "vitest run",
     "test:watch": "vitest"
   },
