@@ -1,6 +1,6 @@
 ---
 title: 'Why I Wrote The Resonance Core Framework™'
-excerpt: 'Terence Waters on the decade of applied work in systems design, identity coaching, and somatic practice that led to The Resonance Core Framework™, targeted for Q1 2027.'
+excerpt: 'Terence Waters on the decade of applied work in systems design, identity coaching, and somatic practice that led to The Resonance Core Framework™. Volume 1 releases December 21, 2026.'
 author: 'Terence Waters'
 publishedDate: '2026-09-23'
 date: '2026-09-23'
@@ -11,13 +11,13 @@ tags:
   - 'author'
   - 'identity alignment'
 seoTitle: 'Why I Wrote The Resonance Core Framework™'
-seoDescription: 'Terence Waters on the decade of work in systems design, identity coaching, and somatic practice behind The Resonance Core Framework™, targeted for Q1 2027.'
+seoDescription: 'Terence Waters on the decade of work in systems design, identity coaching, and somatic practice behind The Resonance Core Framework™. Volume 1 releases December 21, 2026.'
 seoKeywords:
   - 'Terence Waters author'
   - 'Resonance Core Framework book'
   - 'why I wrote the Resonance Core Framework'
   - 'Terence Waters'
-structuredSummary: 'Terence Waters explains why he wrote The Resonance Core Framework™: after leaving his job to build Fluxline, he found that most self-help says what to do but not how. He built and tested the framework in his own life through daily journaling, decision tracking, and alignment scorecards. The book is targeted for Q1 2027 through Fluxline Resonance Group.'
+structuredSummary: 'Terence Waters explains why he wrote The Resonance Core Framework™: after leaving his job to build Fluxline, he found that most self-help says what to do but not how. He built and tested the framework in his own life through daily journaling, decision tracking, and alignment scorecards. The book is released as a three-volume set, with Volume 1 on December 21, 2026, through Fluxline Resonance Group.'
 ---
 
 This framework didn't begin as a business initiative. It began as a necessity.

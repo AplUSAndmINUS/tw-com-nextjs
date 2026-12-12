@@ -36,12 +36,12 @@ export const RCF_PREORDERS_OPEN: boolean = true;
 export const RCF_PREORDER_HREF = 'https://store.fluxline.pro/book';
 
 /**
- * The expected release, in the store's own words (owner, 2026-11-12). Used
+ * The expected release, for the pre-order bar (owner, 2026-12-11; the store's bar must match). Used
  * only by the site-wide pre-order bar, which mirrors the store's bar; other
- * copy keeps "targeted for Q1 2027".
+ * copy uses the Volume 1 release line.
  */
 export const RCF_EXPECTED_RELEASE =
-  'late February to mid-March 2027 (subject to change)';
+  'Volume 1 on December 21, 2026';
 
 /** Where every "Be notified at launch" CTA points: the launch sign-up on the RCF page. */
 export const RCF_NOTIFY_HREF =
@@ -50,7 +50,7 @@ export const RCF_NOTIFY_HREF =
 export const RCF_BOOK = {
   title: 'The Resonance Core Framework™',
   publisher: 'Fluxline Resonance Group',
-  publicationDate: 'Targeted for Q1 2027',
+  publicationDate: 'Volume 1: December 21, 2026; Volumes 2 and 3 through 2027',
   preorders: 'Open on the Fluxline Store (eBook $34.99 at pre-order)',
   formats: ['Hardcover', 'eBook', 'Audiobook'],
   structure:
@@ -58,12 +58,12 @@ export const RCF_BOOK = {
 };
 
 /**
- * Canonical RCF paragraph, TW variant ("written by…", targeted for Q1 2027).
+ * Canonical RCF paragraph, TW variant ("written by…", Volume 1 releases December 21, 2026).
  * It opens the Overview on /resonance-core-framework, so it points to the Core
  * Concepts section instead of naming concepts before they are glossed.
  */
 export const RCF_CANONICAL_PARAGRAPH =
-  'The Resonance Core Framework™ is a structured identity system built on the principle that sustainable change requires alignment, not force. Written by Terence Waters and developed through Fluxline Resonance Group, the RCF maps three dimensions of identity (inner signal, outward expression, and systemic impact) and provides named conceptual tools, each defined in one sentence under Core Concepts below. It is the foundation of The Resonant Identity podcast and of the book, targeted for Q1 2027.';
+  'The Resonance Core Framework™ is a structured identity system built on the principle that sustainable change requires alignment, not force. Written by Terence Waters and developed through Fluxline Resonance Group, the RCF maps three dimensions of identity (inner signal, outward expression, and systemic impact) and provides named conceptual tools, each defined in one sentence under Core Concepts below. It is the foundation of The Resonant Identity podcast and of the book, whose Volume 1 releases December 21, 2026.';
 
 /**
  * Homepage book section body (TW-1.3). Kept to about three lines on purpose:
