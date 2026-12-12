@@ -82,7 +82,7 @@ export const HOME = {
     ),
     preorderBody: existing(
       'home.hook.preorderBody',
-      'Release is targeted for Q1 2027.',
+      'Volume 1, The Self and Inner Alignment, releases December 21, 2026. Volumes 2 and 3 follow through 2027.',
       'Home pre-order callout'
     ),
     preview: existing(
