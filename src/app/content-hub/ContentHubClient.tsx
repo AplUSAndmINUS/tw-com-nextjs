@@ -17,7 +17,13 @@ import {
   ArrowRightIcon,
 } from '@/components/icons';
 import styles from './ContentHubClient.module.scss';
-import { RCF_PREORDERS_OPEN, RCF_PREORDER_HREF } from '@/lib/rcf';
+import {
+  RCF_AUDIOBOOK_DATE_LABEL,
+  RCF_KINDLE_HREF,
+  RCF_PREORDERS_OPEN,
+  RCF_PREORDER_HREF,
+  RCF_PRICES,
+} from '@/lib/rcf';
 
 type Drawer = 'podcasts' | 'books' | null;
 
@@ -66,6 +72,7 @@ const NAV_CARDS = [
 ] as const;
 
 const TRI_URL = 'https://theresonantidentity.com';
+const BOOKS_CHIP = RCF_PREORDERS_OPEN ? 'Pre-order' : 'Coming Soon';
 const FLUXLINE_BOOKS = 'https://www.fluxline.pro/books';
 
 /**
@@ -76,7 +83,7 @@ const FLUXLINE_BOOKS = 'https://www.fluxline.pro/books';
  *
  *   - Podcasts    — plays the most recent episode in the persistent mini-player
  *                   without leaving the site, or jumps to The Resonant Identity.
- *   - Books       — coming soon, with a link to Fluxline.pro.
+ *   - Books       — pre-order or coming soon (following RCF_PREORDERS_OPEN), with links to the Fluxline Store and Kindle.
  *
  * Case studies are not part of this site (owner, 2026-11-19).
  */
@@ -133,7 +140,7 @@ export default function ContentHubClient({
           </Link>
         ))}
 
-        {/* Books — Coming Soon */}
+        {/* Books — pre-order (chip follows RCF_PREORDERS_OPEN) */}
         <button
           type='button'
           className={`${styles.card} ${styles.cardButton}`}
@@ -142,7 +149,7 @@ export default function ContentHubClient({
         >
           <span className={styles.badge}>
             <TwChip variant='teal' size='sm'>
-              Coming Soon
+              {BOOKS_CHIP}
             </TwChip>
           </span>
           <BookIcon size={40} className={styles.icon} />
@@ -226,7 +233,7 @@ export default function ContentHubClient({
         open={drawer === 'books'}
         onClose={() => setDrawer(null)}
         title='The Resonance Core Framework™'
-        chipLabel='Coming Soon'
+        chipLabel={BOOKS_CHIP}
       >
         <p className={styles.drawerBody}>
           A practical guide to rebuilding your internal systems with intention.
@@ -236,13 +243,19 @@ export default function ContentHubClient({
         <p className={styles.drawerBody}>
           {RCF_PREORDERS_OPEN ? (
             <>
-              The full launch is coming soon on Fluxline.pro, and pre-orders for
-              the digital editions are open on the{' '}
+              Volume 1 releases December 21, 2026. The eBook is $
+              {RCF_PRICES.ebook} at pre-order on the{' '}
               <a href={RCF_PREORDER_HREF} target='_blank' rel='noopener'>
                 Fluxline Store
                 <NewTabHint />
               </a>
-              .
+              , and the{' '}
+              <a href={RCF_KINDLE_HREF} target='_blank' rel='noopener'>
+                Kindle edition
+                <NewTabHint />
+              </a>{' '}
+              is ${RCF_PRICES.kindle}. The audiobook follows on{' '}
+              {RCF_AUDIOBOOK_DATE_LABEL}.
             </>
           ) : (
             <>

@@ -70,7 +70,63 @@ describe('RCF_PREORDERS_OPEN on /about-me (#288)', () => {
     const html = await aboutMeHtml(true);
     expect(html).toContain('Pre-order my book!');
     expect(html).toContain('Pre-orders open');
-    expect(html).toContain('pre-orders open; Volume 1 releases December 21, 2026');
+    expect(html).toContain(
+      'pre-orders open; Volume 1 releases December 21, 2026'
+    );
     expect(html).toContain('https://store.fluxline.pro/book');
+  });
+});
+
+describe('book formats and prices (#399)', () => {
+  it('states the current prices and links in the RCF data and the book schema', async () => {
+    const { RCF_BOOK, RCF_KINDLE_HREF } = await import('@/lib/rcf');
+    const { getRcfBookSchema } = await import('@/utils/structuredData');
+    expect(RCF_BOOK.preorders).toContain('$19.99');
+    expect(RCF_BOOK.preorders).not.toContain('34.99');
+    expect(RCF_BOOK.formats).toEqual(
+      expect.arrayContaining(['Color softcover', 'Color hardcover'])
+    );
+    expect(RCF_KINDLE_HREF).toBe('https://www.amazon.com/dp/B0HVDX7BK4');
+
+    const editions = getRcfBookSchema().workExample;
+    const price = (format: string, name: string) =>
+      editions.find((e) => e.bookFormat === format && e.name.includes(name))
+        ?.offers.price;
+    expect(price('https://schema.org/EBook', 'eBook')).toBe('19.99');
+    expect(price('https://schema.org/EBook', 'Kindle')).toBe('12.99');
+    expect(price('https://schema.org/Paperback', 'softcover')).toBe('89.99');
+    expect(price('https://schema.org/Hardcover', 'hardcover')).toBe('109.99');
+    expect(price('https://schema.org/AudiobookFormat', 'Audiobook')).toBe(
+      '24.99'
+    );
+  });
+
+  async function availability(open: boolean, now: string) {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(now));
+    const { getRcfBookSchema } = await withSwitch(open);
+    const byName = (n: string) =>
+      getRcfBookSchema().workExample.find((e) => e.name.includes(n))!.offers;
+    return { kindle: byName('Kindle'), audio: byName('Audiobook') };
+  }
+
+  afterEach(() => vi.useRealTimers());
+
+  it('switch on: every edition is a pre-order', async () => {
+    const { kindle, audio } = await availability(true, '2026-12-15');
+    expect(kindle.availability).toBe('https://schema.org/PreOrder');
+    expect(audio.availability).toBe('https://schema.org/PreOrder');
+    expect(audio.availabilityStarts).toBe('2027-01-04');
+  });
+
+  it('switch off before Jan 4: books in stock, audiobook still a pre-order', async () => {
+    const { kindle, audio } = await availability(false, '2026-12-22');
+    expect(kindle.availability).toBe('https://schema.org/InStock');
+    expect(audio.availability).toBe('https://schema.org/PreOrder');
+  });
+
+  it('switch off after Jan 4: the audiobook is in stock too', async () => {
+    const { audio } = await availability(false, '2027-01-05');
+    expect(audio.availability).toBe('https://schema.org/InStock');
   });
 });

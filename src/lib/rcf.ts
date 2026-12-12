@@ -35,13 +35,31 @@ export const RCF_PREORDERS_OPEN: boolean = true;
 /** Fluxline Store page for the book (shown only while RCF_PREORDERS_OPEN). */
 export const RCF_PREORDER_HREF = 'https://store.fluxline.pro/book';
 
+/** Volume 1 prices in USD; the one place to change them. */
+export const RCF_PRICES = {
+  ebook: '19.99',
+  kindle: '12.99',
+  colorSoftcover: '89.99',
+  colorHardcover: '109.99',
+  audiobook: '24.99',
+} as const;
+
+/** Volume 1 audiobook release (ISO date) and its display form. */
+export const RCF_AUDIOBOOK_DATE = '2027-01-04';
+export const RCF_AUDIOBOOK_DATE_LABEL = 'January 4, 2027';
+
+/** Kindle edition of Volume 1 on Amazon ($12.99). */
+export const RCF_KINDLE_HREF = 'https://www.amazon.com/dp/B0HVDX7BK4';
+
+/** Color softcover and color hardcover on Amazon (IngramSpark). */
+export const RCF_PRINT_HREF = 'https://www.amazon.com/dp/B0HVGN29FL';
+
 /**
  * The expected release, for the pre-order bar (owner, 2026-12-11; the store's bar must match). Used
  * only by the site-wide pre-order bar, which mirrors the store's bar; other
  * copy uses the Volume 1 release line.
  */
-export const RCF_EXPECTED_RELEASE =
-  'Volume 1 on December 21, 2026';
+export const RCF_EXPECTED_RELEASE = 'Volume 1 on December 21, 2026';
 
 /** Where every "Be notified at launch" CTA points: the launch sign-up on the RCF page. */
 export const RCF_NOTIFY_HREF =
@@ -51,8 +69,14 @@ export const RCF_BOOK = {
   title: 'The Resonance Core Framework™',
   publisher: 'Fluxline Resonance Group',
   publicationDate: 'Volume 1: December 21, 2026; Volumes 2 and 3 through 2027',
-  preorders: 'Open on the Fluxline Store (eBook $34.99 at pre-order)',
-  formats: ['Hardcover', 'eBook', 'Audiobook'],
+  preorders:
+    'Open on the Fluxline Store (eBook $' + RCF_PRICES.ebook + ' at pre-order)',
+  formats: [
+    'eBook',
+    'Color softcover',
+    'Color hardcover',
+    `Audiobook (${RCF_AUDIOBOOK_DATE_LABEL})`,
+  ],
   structure:
     '31 chapters in three parts (The Self, The Outward Reach, and Systemic Architecture & Legacy)',
 };
