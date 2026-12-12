@@ -20,6 +20,10 @@ import {
   RCF_PREORDERS_OPEN,
   TRI_URL,
 } from '@/lib/rcf';
+import {
+  ECOSYSTEM_SEARCH_URL,
+  isEcosystemSearchLinkVisible,
+} from '@/lib/search/searchLink';
 import styles from './FooterContent.module.scss';
 
 const footerLinks = {
@@ -428,6 +432,13 @@ export function FooterContent({
           <ThemedLink href={FLUXLINE_URL} rel='me' variant='small' isFooter>
             Fluxline Resonance Group
           </ThemedLink>
+          {/* Search is hosted by fluxline.pro. Off PROD only until the page
+              ships there (#391). This block shows at every width. */}
+          {isEcosystemSearchLinkVisible() && (
+            <ThemedLink href={ECOSYSTEM_SEARCH_URL} variant='small' isFooter>
+              Search all sites
+            </ThemedLink>
+          )}
         </nav>
 
         {/* Bottom bar */}
