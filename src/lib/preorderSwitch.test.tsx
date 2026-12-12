@@ -81,7 +81,7 @@ describe('book formats and prices (#399)', () => {
   it('states the current prices and links in the RCF data and the book schema', async () => {
     const { RCF_BOOK, RCF_KINDLE_HREF } = await import('@/lib/rcf');
     const { getRcfBookSchema } = await import('@/utils/structuredData');
-    expect(RCF_BOOK.preorders).toContain('$19.99');
+    expect(RCF_BOOK.preorders).toContain('$14.99');
     expect(RCF_BOOK.preorders).not.toContain('34.99');
     expect(RCF_BOOK.formats).toEqual(
       expect.arrayContaining(['Color softcover', 'Color hardcover'])
@@ -92,7 +92,7 @@ describe('book formats and prices (#399)', () => {
     const price = (format: string, name: string) =>
       editions.find((e) => e.bookFormat === format && e.name.includes(name))
         ?.offers.price;
-    expect(price('https://schema.org/EBook', 'eBook')).toBe('19.99');
+    expect(price('https://schema.org/EBook', 'eBook')).toBe('14.99');
     expect(price('https://schema.org/EBook', 'Kindle')).toBe('12.99');
     expect(price('https://schema.org/Paperback', 'softcover')).toBe('89.99');
     expect(price('https://schema.org/Hardcover', 'hardcover')).toBe('109.99');
