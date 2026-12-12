@@ -8,7 +8,7 @@ All notable changes to terencewaters.com are recorded here. The format follows
 
 ### Changed
 
-- Book release copy on terencewaters.com now reads "Volume 1, The Self and Inner Alignment, releases December 21, 2026. Volumes 2 and 3 follow through 2027." in place of "targeted for Q1 2027", and the book is described as 31 chapters in three parts, released as a three-volume set (#389).
+- Book release copy on terencewaters.com now reads "The Resonance Core Framework: Volume 1 • Part I: The Self — Inner Alignment releases December 21, 2026. Volumes 2 and 3 follow through 2027." in place of "targeted for Q1 2027", and the book is described as 31 chapters in three parts, released as a three-volume set (#389, #393).
 
 ### Added
 

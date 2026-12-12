@@ -3,7 +3,7 @@ mode: agent
 description: TerenceWaters.com voice and congruence pass (copy and links only). Applies the owner's decisions, holds the open items, opens a PR to develop.
 ---
 
-> **Superseded 2026-12-11:** the book date is now "Volume 1, The Self and Inner Alignment, releases December 21, 2026. Volumes 2 and 3 follow through 2027." Follow `.github/rcf-voice-core.md`, not the Q1 2027 wording below.
+> **Superseded 2026-12-11:** the book date is now "The Resonance Core Framework: Volume 1 • Part I: The Self — Inner Alignment releases December 21, 2026. Volumes 2 and 3 follow through 2027." Follow `.github/rcf-voice-core.md`, not the Q1 2027 wording below.
 
 # terencewaters.com: voice and congruence pass
 
