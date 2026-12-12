@@ -37,7 +37,7 @@ export const RCF_PREORDER_HREF = 'https://store.fluxline.pro/book';
 
 /** Volume 1 prices in USD; the one place to change them. */
 export const RCF_PRICES = {
-  ebook: '19.99',
+  ebook: '14.99',
   kindle: '12.99',
   colorSoftcover: '89.99',
   colorHardcover: '109.99',
