@@ -42,6 +42,7 @@ TerenceWaters.com is Terence's personal site and the authorship reference for th
 - What is The Decision Integrity Index (The DII)? See [The Decision Integrity Index (The DII): Decision Integrity Built on Identity](https://terencewaters.com/blog/dii-protocol).
 - What is The Human Element, and why does it matter when building systems? See [The Human Element Is the Starting Point](https://terencewaters.com/blog/the-human-element-is-the-starting-point).
 - How is the book being built? See [Building a Book the Way I Build Systems](https://terencewaters.com/blog/building-a-book-the-way-i-build-systems).
+- Did Terence use AI to write the book, and how? See [How AI Helped Me Build The Resonance Core Framework™](https://terencewaters.com/blog/how-ai-helped-me-build-the-rcf).
 
 ## Related
 
