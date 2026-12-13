@@ -6,6 +6,10 @@ All notable changes to terencewaters.com are recorded here. The format follows
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-12-12
+
+Volume 1 book facts and pricing (eBook $14.99), the ecosystem search index, the podcast-guest booking option, and the TidyCal lead-status endpoints. Tag: `v2_5_0.PROD`.
+
 ### Changed
 
 - Book formats and prices on terencewaters.com: the Volume 1 eBook is $14.99 on the Fluxline Store (was $34.99; Kindle $12.99), with the Kindle edition ($12.99), color softcover, color hardcover and the January 4, 2027 audiobook listed, a Kindle link on /about-me and /resonance-core-framework, a live Content Hub Books card, and per-edition offers in the book's structured data and `llms.txt` (#399, #402).
