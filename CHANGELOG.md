@@ -6,6 +6,14 @@ All notable changes to terencewaters.com are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- A Support link in the footer, pointing to fluxline.pro/support.
+
+### Removed
+
+- `/dsm-preview` is a 404 in production builds; dev and test keep it.
+
 ## [2.5.0] - 2026-12-12
 
 Volume 1 book facts and pricing (eBook $14.99), the ecosystem search index, the podcast-guest booking option, and the TidyCal lead-status endpoints. Tag: `v2_5_0.PROD`.

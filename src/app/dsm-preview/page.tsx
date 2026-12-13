@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { getEnvironment } from '@/lib/environment';
 import DsmPreviewClient from './DsmPreviewClient';
 
 /**
@@ -16,5 +18,7 @@ export const metadata: Metadata = {
 };
 
 export default function DsmPreviewPage() {
+  // Dev and test builds only: the page is a 404 in production.
+  if (getEnvironment() === 'prod') notFound();
   return <DsmPreviewClient />;
 }
