@@ -65,12 +65,7 @@ _**This also doesn't make AI itself bad or 100% to be avoided either.**_
 
 Instead, I wish to paint a picture of how AI's usefulness pushes itself into a _tool_ to bolster people's ideas and creative output while also respecting others' rights to their IP, writing, and creativity.
 
-> And that, my dear reader, comes down to what I call _**Responsible and Ethical AI Usage**_,  
-> which I build as a prerequisite into my business at Fluxline Resonance Group, LLC.
-
-And hey, if this is too triggering to continue reading, feel free to navigate away and keep your Black-and-White Thinking view. I don't mind.
-
-But if you're reading into this and are genuinely curious about how people like me _**ethically and morally use AI**_, stay awhile and read on. Because I think you'll learn something that helped me understand its usefulness _as a fellow climate change aware, independent graphic artist, author, and researcher_.
+> And that, my dear reader, comes down to what I call _**Responsible and Ethical AI Usage**_, which I build as a prerequisite into my business at Fluxline Resonance Group, LLC.
 
 > And yes, I still believe data centers to be the root of evil in the USA.  
 > _**(Two viewpoints can be held at the same time sometimes.)**_
