@@ -1,6 +1,15 @@
 import { ContentItem, FAQItem } from '@/content/types';
 import { SOCIAL_URLS } from '@/lib/socials';
-import { RCF_CONCEPTS, RCF_PREORDERS_OPEN, rcfConceptHref } from '@/lib/rcf';
+import {
+  RCF_CONCEPTS,
+  RCF_AUDIOBOOK_DATE,
+  RCF_KINDLE_HREF,
+  RCF_PREORDERS_OPEN,
+  RCF_PREORDER_HREF,
+  RCF_PRICES,
+  RCF_PRINT_HREF,
+  rcfConceptHref,
+} from '@/lib/rcf';
 
 const SITE_URL = 'https://terencewaters.com';
 
@@ -357,6 +366,40 @@ export function getPortfolioSchema(portfolio: ContentItem, slug: string) {
 }
 
 /**
+ * One purchasable edition of the RCF book (Volume 1). Stays "PreOrder" while
+ * RCF_PREORDERS_OPEN is on; when the switch is turned off at release it flips
+ * to "InStock", except an edition whose start date is still in the future
+ * (checked at build time; this is a static export).
+ */
+function rcfEdition(
+  bookFormat: string,
+  name: string,
+  url: string,
+  price: string,
+  availabilityStarts?: string
+) {
+  const notYetAvailable =
+    availabilityStarts !== undefined &&
+    new Date(availabilityStarts) > new Date();
+  return {
+    '@type': 'Book',
+    name: `The Resonance Core Framework™ (${name})`,
+    bookFormat,
+    offers: {
+      '@type': 'Offer',
+      url,
+      price,
+      priceCurrency: 'USD',
+      availability:
+        RCF_PREORDERS_OPEN || notYetAvailable
+          ? 'https://schema.org/PreOrder'
+          : 'https://schema.org/InStock',
+      ...(availabilityStarts ? { availabilityStarts } : {}),
+    },
+  };
+}
+
+/**
  * Book schema for the pre-publication RCF book (TW-4.2). Page-specific — the
  * Person entity it points at is declared site-wide, so this references it by
  * @id rather than repeating it.
@@ -380,7 +423,7 @@ export function getRcfBookSchema() {
       name: 'Fluxline Resonance Group, LLC',
       url: 'https://www.fluxline.pro',
     },
-    description: `A 31-chapter book and identity system exploring Behavioral Gravity, Identity Coherence, the Window of Choice, and The Decision Integrity Index (The DII): a structured approach to alignment between who you are and how you live. Targeted for Q1 2027${RCF_PREORDERS_OPEN ? ', with pre-orders open on the Fluxline Store' : ''}.`,
+    description: `A 31-chapter book and identity system exploring Behavioral Gravity, Identity Coherence, the Window of Choice, and The Decision Integrity Index (The DII): a structured approach to alignment between who you are and how you live. Volume 1 releases December 21, 2026${RCF_PREORDERS_OPEN ? ', with pre-orders open on the Fluxline Store' : ''}.`,
     genre: 'Self-improvement, Identity Psychology, Personal Development',
     keywords: [
       'Resonance Core Framework',
@@ -397,10 +440,40 @@ export function getRcfBookSchema() {
       'decision-making framework',
     ],
     inLanguage: 'en',
-    // Add datePublished once the book is out (targeted for Q1 2027).
-    // Add 'https://schema.org/EBook' and 'https://schema.org/AudiobookFormat'
-    // once those editions are confirmed.
-    bookFormat: 'https://schema.org/Hardcover',
+    // Add datePublished once the book is out (Volume 1 releases December 21, 2026).
+    workExample: [
+      rcfEdition(
+        'https://schema.org/EBook',
+        'eBook',
+        RCF_PREORDER_HREF,
+        RCF_PRICES.ebook
+      ),
+      rcfEdition(
+        'https://schema.org/EBook',
+        'Kindle',
+        RCF_KINDLE_HREF,
+        RCF_PRICES.kindle
+      ),
+      rcfEdition(
+        'https://schema.org/Paperback',
+        'Color softcover',
+        RCF_PRINT_HREF,
+        RCF_PRICES.colorSoftcover
+      ),
+      rcfEdition(
+        'https://schema.org/Hardcover',
+        'Color hardcover',
+        RCF_PRINT_HREF,
+        RCF_PRICES.colorHardcover
+      ),
+      rcfEdition(
+        'https://schema.org/AudiobookFormat',
+        'Audiobook',
+        RCF_PREORDER_HREF,
+        RCF_PRICES.audiobook,
+        RCF_AUDIOBOOK_DATE
+      ),
+    ],
   };
 }
 

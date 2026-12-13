@@ -6,8 +6,18 @@ All notable changes to terencewaters.com are recorded here. The format follows
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-12-12
+
+Volume 1 book facts and pricing (eBook $14.99), the ecosystem search index, the podcast-guest booking option, and the TidyCal lead-status endpoints. Tag: `v2_5_0.PROD`.
+
+### Changed
+
+- Book formats and prices on terencewaters.com: the Volume 1 eBook is $14.99 on the Fluxline Store (was $34.99; Kindle $12.99), with the Kindle edition ($12.99), color softcover, color hardcover and the January 4, 2027 audiobook listed, a Kindle link on /about-me and /resonance-core-framework, a live Content Hub Books card, and per-edition offers in the book's structured data and `llms.txt` (#399, #402).
+- Book release copy on terencewaters.com now reads "The Resonance Core Framework: Volume 1 • Part I: The Self — Inner Alignment releases December 21, 2026. Volumes 2 and 3 follow through 2027." in place of "targeted for Q1 2027", and the book is described as 31 chapters in three parts, released as a three-volume set (#389, #393).
+
 ### Added
 
+- `/search-index.json`, written at build time in the ecosystem search contract v2 format (blog posts, portfolio items and the Resonance Core Framework page), validated so a bad index fails the build, and a "Search all sites" footer link to fluxline.pro/search/ on DEV and TEST (#391).
 - "I want to be a guest on The Resonant Identity Podcast" as a bookable option in Book a Conversation, with a question asking what the guest would like to discuss. An entry link on /contact goes straight to the booking flow with the option pre-selected (#448).
 - `/api/tidycal-webhook` and `/api/lead-status`: TidyCal's booking webhook now updates the matching SharePoint lead, and the booking flow polls for it, so "I've Scheduled My Time" can't be clicked before scheduling is actually finished (#448).
 

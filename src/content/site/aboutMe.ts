@@ -131,8 +131,8 @@ export const ABOUT_ME = {
       draft(
         'aboutMe.fact.author',
         RCF_PREORDERS_OPEN
-          ? 'Author of The Resonance Core Framework™ (pre-orders open; release targeted for Q1 2027)'
-          : 'Author of The Resonance Core Framework™ (release targeted for Q1 2027)',
+          ? 'Author of The Resonance Core Framework™ (pre-orders open; Volume 1 releases December 21, 2026)'
+          : 'Author of The Resonance Core Framework™ (Volume 1 releases December 21, 2026)',
         'Fact sheet'
       ),
       draft(

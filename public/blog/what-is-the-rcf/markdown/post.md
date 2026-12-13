@@ -26,20 +26,20 @@ seoKeywords:
   - 'identity alignment framework'
   - 'Minimally Viable DRIVE'
   - 'Data-Driven Decision-Making'
-structuredSummary: 'Terence Waters explains The Resonance Core Framework™ (RCF), a framework drawn from his lived experience and grounded in neuroscience, psychology, philosophy, history, and biology. He calls it a self-action book: it asks readers to act on their identity through small actions called Minimally Viable DRIVEs (MVDs). The RCF spans three volumes. Volume 1 covers Part I, The Self (Inner Alignment), with the Core Values Embodied Awareness, Modular Precision, and Resilient Alignment, and the Part I Interlude on the Meta-Value Legacy Resonance. Volume 2, Part II: The Outward Reach, is targeted for the first half of 2027. Volume 3, Part III: Systemic Architecture & Legacy, is targeted for the second half of 2027.'
+structuredSummary: 'Terence Waters explains The Resonance Core Framework™ (RCF), a framework drawn from his lived experience and grounded in neuroscience, psychology, philosophy, history, and biology. He calls it a self-action book: it asks readers to act on their identity through small actions called Minimally Viable DRIVEs (MVDs). The RCF spans three volumes. Volume 1 covers Part I, The Self (Inner Alignment), with the Core Values Embodied Awareness, Modular Precision, and Resilient Alignment, and the Part I Interlude on the Meta-Value Legacy Resonance. Volumes 2 and 3 follow through 2027.'
 keyInsights:
   - 'The Resonance Core Framework™ grew out of patterns Terence noticed across his own life: humans are much more alike than different.'
   - 'The RCF is a self-action book. It asks you to act on your transformation, not just read about it.'
   - 'Change happens through small, identity-aligned actions called Minimally Viable DRIVEs (MVDs).'
   - 'The RCF stays neutral. You choose your goals, values, virtues, and stances, and only you can define your identity.'
-  - 'The framework unfolds across three volumes: The Self, The Outward Reach, and Systemic Architecture & Legacy.'
+  - 'The framework unfolds across three parts: The Self, The Outward Reach, and Systemic Architecture & Legacy, released as a three-volume set.'
 faq:
   - question: 'What is The Resonance Core Framework™?'
     answer: 'A framework of tools and blueprints for architecting the life you want, rooted in who you are, what you stand for, and why. It is written as a three-volume book series by Terence Waters.'
   - question: 'What makes the RCF a "self-action" book?'
     answer: 'It gives you challenges to make decisions and take actions that push you to transform, through small, identity-aligned steps called Minimally Viable DRIVEs (MVDs).'
   - question: 'How many volumes are there?'
-    answer: 'Three. Volume 1 covers Part I: The Self and the Part I Interlude: Legacy Resonance. Volume 2, Part II: The Outward Reach, is targeted for the first half of 2027. Volume 3, Part III: Systemic Architecture & Legacy, is targeted for the second half of 2027.'
+    answer: 'Three. Volume 1 covers Part I: The Self and the Part I Interlude: Legacy Resonance. Volumes 2 and 3 follow through 2027.'
   - question: 'Which Core Values does Part I teach?'
     answer: 'Embodied Awareness, Modular Precision, and Resilient Alignment.'
   - question: 'Where can I preorder the book?'
@@ -132,8 +132,8 @@ These are those Three Mythic Phases and Interlude:
 
 - Part I: The Self — Inner Alignment (Volume 1)
 - Part I Interlude: Legacy Resonance (Volume 1)
-- Part II: The Outward Reach — Resonance in Motion (Volume 2, targeted for the first half of 2027)
-- Part III: Systemic Architecture & Legacy (Volume 3, targeted for the last half of 2027)
+- Part II: The Outward Reach — Resonance in Motion (Volume 2, following in 2027)
+- Part III: Systemic Architecture & Legacy (Volume 3, following in 2027)
 
 And they unfold like this:
 

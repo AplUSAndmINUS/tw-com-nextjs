@@ -26,17 +26,17 @@ seoKeywords:
   - 'InDesign automation'
   - 'self-narrated audiobook'
   - 'book preorder'
-structuredSummary: 'Terence Waters is building The Resonance Core Framework™ in public. Each chapter passes through gates: manuscript, editorial checks, design, eBook, print and Kindle builds, the audiobook, and a release checklist. In October 2026 the pipeline began generating the InDesign print files for each chapter and workbook exercise alongside the eBook, removing months of manual layout. Pre-orders are open on the Fluxline Store, and the book is targeted for Q1 2027.'
+structuredSummary: 'Terence Waters is building The Resonance Core Framework™ in public. Each chapter passes through gates: manuscript, editorial checks, design, eBook, print and Kindle builds, the audiobook, and a release checklist. In October 2026 the pipeline began generating the InDesign print files for each chapter and workbook exercise alongside the eBook, removing months of manual layout. Pre-orders are open on the Fluxline Store, and Volume 1 of the book releases December 21, 2026.'
 generatedWithAI: true
 keyInsights:
-  - 'The Resonance Core Framework™ is a practical system for making change that holds, built on alignment rather than force. Pre-orders are open on the Fluxline Store, and the book is targeted for Q1 2027.'
+  - 'The Resonance Core Framework™ is a practical system for making change that holds, built on alignment rather than force. Pre-orders are open on the Fluxline Store, and Volume 1 of the book releases December 21, 2026.'
   - 'Each chapter passes through gates: manuscript, editorial checks, design, eBook, print and Kindle builds, the audiobook, and a release checklist.'
   - 'The print layout was the slowest gate. The system now generates the print files alongside the eBook, and I verify them, which saves months.'
   - 'AI drafts, builds and checks; it never decides. The book is AI-assisted, never written solely by AI, and fully human-reviewed.'
   - "Structure isn't the opposite of heart. Good structure is what lets you write with it."
 faq:
   - question: 'When can I pre-order the book?'
-    answer: "Now. Pre-orders are open on the Fluxline Store at store.fluxline.pro/book. The book is targeted for Q1 2027."
+    answer: "Now. Pre-orders are open on the Fluxline Store at store.fluxline.pro/book. Volume 1 of the book releases December 21, 2026, with Volumes 2 and 3 following through 2027."
   - question: 'Is AI writing the book?'
     answer: "No. Portions are AI-assisted, nothing is written solely by AI, and every line and figure is reviewed by me. The book's front matter says this too."
   - question: 'What did the system automate?'
@@ -51,7 +51,7 @@ faq:
 
 I've spent more than twenty years designing and architecting systems for other people. Websites, platforms, brands, the quiet infrastructure that makes a product feel effortless. This year I started building one for something much more personal: my own book.
 
-The book is _The Resonance Core Framework™_, a practical system for making change that holds, built on alignment rather than force. It has 31 chapters across three parts, a companion workbook, and an audiobook I'm narrating myself. It's targeted for Q1 2027, and **pre-orders are open on the [Fluxline Store](https://store.fluxline.pro/book)**.
+The book is _The Resonance Core Framework™_, a practical system for making change that holds, built on alignment rather than force. It has 31 chapters across three parts, a companion workbook, and an audiobook I'm narrating myself. It releases as a three-volume set: Volume 1 arrives December 21, 2026, and **pre-orders are open on the [Fluxline Store](https://store.fluxline.pro/book)**.
 
 _Updated November 20, 2026. I first wrote that pre-orders would open in early November. They opened on November 20._
 

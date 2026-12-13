@@ -20,6 +20,9 @@
 # production
 /build
 
+# generated at build by scripts/generate-search-index.ts
+/public/search-index.json
+
 # misc
 .DS_Store
 *.pem
