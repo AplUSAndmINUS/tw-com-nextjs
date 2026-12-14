@@ -16,7 +16,7 @@
  * so no link costs a redirect hop.
  */
 
-import { existing } from './copy';
+import { approved, existing } from './copy';
 import { BOOK_A_CONVERSATION } from './booking';
 
 export const ROUTES = {
@@ -54,7 +54,7 @@ export interface SiteNavLink {
    * Sub-pages, shown in a dropdown (desktop) or an expandable drawer in the
    * menu (phones and tablets). The link itself stays clickable.
    */
-  children?: { label: string; href: string; external?: boolean }[];
+  children?: { label: string; href: string; flyout?: string }[];
 }
 
 const navSrc = 'Existing nav label';
@@ -93,11 +93,18 @@ export const SITE_NAV_LINKS: SiteNavLink[] = [
       {
         label: existing('nav.work.podcast', 'Podcast', navSrc),
         href: ROUTES.triEpisodes,
-        external: true,
+        flyout: 'podcast',
       },
     ],
   },
 ];
+
+/** Pre-order button (owner, Dec 14): "Buy My Book", to the store's deals page. */
+export const SITE_NAV_BUY_BOOK = {
+  label: approved('nav.buyBook', 'Buy My Book', 'Owner, 2026-12-14'),
+  href: 'https://store.fluxline.pro/deals',
+  external: true,
+};
 
 /** The one persistent button in the nav (DESIGN_BRIEF §6.2–6.3). */
 export const SITE_NAV_CTA = BOOK_A_CONVERSATION;

@@ -12,8 +12,8 @@ All notable changes to terencewaters.com are recorded here. The format follows
 
 ### Changed
 
-- The nav is now About · Work, plus the Book a Conversation button (web alignment plan, Phase 1). Work is a menu (Blog, Portfolio, Books, GitHub, Videos, Podcast) that replaces the Content link; Podcast opens TheResonantIdentity.com in a new tab. The Book and Contact leave the bar (Books sits under Work; Contact stays in the footer).
-- `/content-hub` is retired with a 301 to `/blog/`. The footer, the 404 page, the home page's "Explore the full Content Hub" button and the Hero back arrow now go to `/blog/`, and the page leaves the sitemap and the Ko-Fi page list.
+- The nav is now About · Work, plus the Book a Conversation button (web alignment plan, Phase 1). Work is a menu (Blog, Portfolio, Books, GitHub, Videos, Podcast) that replaces the Content link; Podcast opens a right flyout (same panel as the home page's service drawer) with a button to TheResonantIdentity.com's episodes. A "Buy My Book" button beside Book a Conversation links to store.fluxline.pro/deals. The Book and Contact leave the bar (Books sits under Work; Contact stays in the footer).
+- `/content-hub` is retired with a 301 to `/blog/`. The footer, the 404 page, the home page button and the Hero back arrow now go to `/blog/`, and the 404 and home buttons read "Check out my blog", and the page leaves the sitemap and the Ko-Fi page list.
 
 ### Removed
 

@@ -10,8 +10,12 @@ import styles from './TwSiteNav.module.scss';
 export interface TwSiteNavChild {
   label: string;
   href: string;
-  /** Off-site target (a sister site): opens in a new tab, marked with an arrow. */
-  external?: boolean;
+  /**
+   * Opens a right-hand flyout instead of navigating (the site passes the
+   * flyout through `onFlyout`). `href` is where the flyout's own button goes
+   * and the no-JavaScript fallback is not needed: the item is a button.
+   */
+  flyout?: string;
 }
 
 export interface TwSiteNavLink {
@@ -48,6 +52,10 @@ export interface TwSiteNavProps {
   links: TwSiteNavLink[];
   /** The persistent main button ("Book a Conversation"). */
   cta: TwSiteNavCta;
+  /** Optional second button beside it ("Buy My Book"), shown in an outline style. */
+  extraCta?: TwSiteNavCta;
+  /** Called with a child's `flyout` id when its menu item is chosen. */
+  onFlyout?: (id: string) => void;
   /**
    * Returns the href of the link to mark as current for a pathname. Kept as a
    * prop so the nav stays content-agnostic (see activeNavHref in
@@ -74,10 +82,12 @@ function NavDropdown({
   link,
   on,
   pathname,
+  onFlyout,
 }: {
   link: TwSiteNavLink;
   on: boolean;
   pathname: string;
+  onFlyout?: (id: string) => void;
 }) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
@@ -179,18 +189,20 @@ function NavDropdown({
       </button>
       <ul id={menuId} className={styles.menu} hidden={!open}>
         {link.children!.map((child) => {
-          if (child.external) {
+          if (child.flyout) {
+            const id = child.flyout;
             return (
               <li key={child.href}>
-                <a
-                  href={child.href}
+                <button
+                  type='button'
                   className={styles.menuLink}
-                  target='_blank'
-                  rel='noopener noreferrer'
-                  onClick={close}
+                  onClick={() => {
+                    close();
+                    onFlyout?.(id);
+                  }}
                 >
-                  {child.label} <span aria-hidden='true'>&#8599;</span>
-                </a>
+                  {child.label} <span aria-hidden='true'>&#8250;</span>
+                </button>
               </li>
             );
           }
@@ -226,7 +238,14 @@ function NavDropdown({
  * providers.tsx (components/SkipLink) so it comes before the site-wide
  * pre-order bar in the tab order.
  */
-export function TwSiteNav({ brand, links, cta, activeHref }: TwSiteNavProps) {
+export function TwSiteNav({
+  brand,
+  links,
+  cta,
+  extraCta,
+  onFlyout,
+  activeHref,
+}: TwSiteNavProps) {
   const pathname = usePathname() ?? '/';
   const [menuOpen, setMenuOpen] = useState(false);
   // The menu goes inert when it closes, dropping focus inside it; focus goes
@@ -290,6 +309,7 @@ export function TwSiteNav({ brand, links, cta, activeHref }: TwSiteNavProps) {
                   link={link}
                   on={link.href === current}
                   pathname={pathname}
+                  onFlyout={onFlyout}
                 />
               ) : (
                 plainLink(link)
@@ -305,6 +325,19 @@ export function TwSiteNav({ brand, links, cta, activeHref }: TwSiteNavProps) {
 
           <div className={styles.actions}>
             <TwAppearancePanel />
+            {extraCta ? (
+              <TwButton
+                size='sm'
+                variant='outline'
+                href={extraCta.href}
+                className={styles.cta}
+                {...(extraCta.external
+                  ? { target: '_blank', rel: 'noopener noreferrer' }
+                  : {})}
+              >
+                {extraCta.label}
+              </TwButton>
+            ) : null}
             <TwButton
               size='sm'
               href={cta.href}
@@ -431,28 +464,30 @@ export function TwSiteNav({ brand, links, cta, activeHref }: TwSiteNavProps) {
                       hidden={!isOpen}
                     >
                       {link.children.map((child) =>
-                        child.external ? (
+                        child.flyout ? (
                           <li key={child.href}>
-                            <a
-                              href={child.href}
+                            <button
+                              type='button'
                               className={styles.drawerLink}
-                              target='_blank'
-                              rel='noopener noreferrer'
-                              onClick={() => setMenuOpen(false)}
+                              onClick={() => {
+                                setMenuOpen(false);
+                                onFlyout?.(child.flyout!);
+                              }}
                             >
-                              {child.label} <span aria-hidden='true'>&#8599;</span>
-                            </a>
+                              {child.label}{' '}
+                              <span aria-hidden='true'>&#8250;</span>
+                            </button>
                           </li>
                         ) : (
-                        <li key={child.href}>
-                          <Link
-                            href={child.href}
-                            className={styles.drawerLink}
-                            onClick={() => setMenuOpen(false)}
-                          >
-                            {child.label}
-                          </Link>
-                        </li>
+                          <li key={child.href}>
+                            <Link
+                              href={child.href}
+                              className={styles.drawerLink}
+                              onClick={() => setMenuOpen(false)}
+                            >
+                              {child.label}
+                            </Link>
+                          </li>
                         )
                       )}
                     </ul>
@@ -472,6 +507,22 @@ export function TwSiteNav({ brand, links, cta, activeHref }: TwSiteNavProps) {
               {cta.label}{' '}
               <span aria-hidden='true'>{cta.external ? '↗' : '→'}</span>
             </a>
+            {extraCta ? (
+              <a
+                href={extraCta.href}
+                className={styles.mobileMenuCta}
+                onClick={() => {
+                  setMenuOpen(false);
+                  burgerRef.current?.focus();
+                }}
+                {...(extraCta.external
+                  ? { target: '_blank', rel: 'noopener noreferrer' }
+                  : {})}
+              >
+                {extraCta.label}{' '}
+                <span aria-hidden='true'>{extraCta.external ? '↗' : '→'}</span>
+              </a>
+            ) : null}
           </nav>
         </div>
       </header>

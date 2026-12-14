@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   ROUTES,
+  SITE_NAV_BUY_BOOK,
   SITE_NAV_CTA,
   SITE_NAV_LINKS,
   activeNavHref,
@@ -14,18 +15,20 @@ describe('site navigation', () => {
     ]);
   });
 
-  it('lists the work pages under Work, with Podcast leaving for TheResonantIdentity.com', () => {
+  it('lists the work pages under Work, with Podcast opening a flyout into TheResonantIdentity.com', () => {
     const work = SITE_NAV_LINKS.find((l) => l.label === 'Work');
     expect(work?.href).toBe('/blog/');
     expect(
-      work?.children?.map((c) => `${c.label} ${c.href}${c.external ? ' (external)' : ''}`)
+      work?.children?.map(
+        (c) => `${c.label} ${c.href}${c.flyout ? ` (flyout: ${c.flyout})` : ''}`
+      )
     ).toEqual([
       'Blog /blog/',
       'Portfolio /portfolio/',
       'Books /resonance-core-framework/',
       'GitHub /github/',
       'Videos /videos/',
-      'Podcast https://www.theresonantidentity.com/episodes/ (external)',
+      'Podcast https://www.theresonantidentity.com/episodes/ (flyout: podcast)',
     ]);
   });
 
@@ -52,8 +55,10 @@ describe('site navigation', () => {
     expect(SITE_NAV_LINKS.some((l) => l.href.includes('about-me'))).toBe(false);
   });
 
-  it('has "Book a Conversation" as the one button', () => {
+  it('has "Book a Conversation" as the main button, plus "Buy My Book" to the store', () => {
     expect(SITE_NAV_CTA.label).toBe('Book a Conversation');
+    expect(SITE_NAV_BUY_BOOK.label).toBe('Buy My Book');
+    expect(SITE_NAV_BUY_BOOK.href).toBe('https://store.fluxline.pro/deals');
   });
 
   it('marks the current page, ignoring trailing slashes and hashes', () => {

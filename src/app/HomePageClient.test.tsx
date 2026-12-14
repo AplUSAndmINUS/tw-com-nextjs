@@ -121,7 +121,7 @@ describe('Home page (#285)', () => {
     expect(hub.querySelector('img[src="/a.jpg"]')).not.toBeNull();
     expect(
       Array.from(hub.querySelectorAll('a'))
-        .find((a) => text(a)?.startsWith("See what I've been building"))
+        .find((a) => text(a)?.startsWith('Check out my blog'))
         ?.getAttribute('href')
     ).toBe('/blog/');
   });

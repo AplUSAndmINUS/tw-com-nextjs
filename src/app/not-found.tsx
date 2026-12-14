@@ -37,7 +37,7 @@ export default function NotFound() {
                 Go to Home
               </TwButton>
               <TwButton href='/blog' size='lg' variant='outline'>
-                Browse Content Hub
+                Check out my blog
               </TwButton>
             </div>
           </div>
