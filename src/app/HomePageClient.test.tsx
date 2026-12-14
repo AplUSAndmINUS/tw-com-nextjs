@@ -112,7 +112,7 @@ describe('Home page (#285)', () => {
     // Exactly three cards: one link each to /blog/item-1..3.
     expect(
       new Set(
-        Array.from(hub.querySelectorAll('a[href^="/blog/"]')).map((a) =>
+        Array.from(hub.querySelectorAll('a[href^="/blog/item-"]')).map((a) =>
           a.getAttribute('href')
         )
       ).size
@@ -123,7 +123,7 @@ describe('Home page (#285)', () => {
       Array.from(hub.querySelectorAll('a'))
         .find((a) => text(a)?.startsWith("See what I've been building"))
         ?.getAttribute('href')
-    ).toBe('/content-hub/');
+    ).toBe('/blog/');
   });
 
   it("swaps the newsletter band for Let's talk, with booking in the dialog", () => {

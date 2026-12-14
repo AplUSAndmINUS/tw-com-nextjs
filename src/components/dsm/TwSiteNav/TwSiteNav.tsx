@@ -10,6 +10,8 @@ import styles from './TwSiteNav.module.scss';
 export interface TwSiteNavChild {
   label: string;
   href: string;
+  /** Off-site target (a sister site): opens in a new tab, marked with an arrow. */
+  external?: boolean;
 }
 
 export interface TwSiteNavLink {
@@ -177,6 +179,21 @@ function NavDropdown({
       </button>
       <ul id={menuId} className={styles.menu} hidden={!open}>
         {link.children!.map((child) => {
+          if (child.external) {
+            return (
+              <li key={child.href}>
+                <a
+                  href={child.href}
+                  className={styles.menuLink}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  onClick={close}
+                >
+                  {child.label} <span aria-hidden='true'>&#8599;</span>
+                </a>
+              </li>
+            );
+          }
           const current = normalize(pathname).startsWith(normalize(child.href));
           return (
             <li key={child.href}>
@@ -413,7 +430,20 @@ export function TwSiteNav({ brand, links, cta, activeHref }: TwSiteNavProps) {
                       className={styles.drawer}
                       hidden={!isOpen}
                     >
-                      {link.children.map((child) => (
+                      {link.children.map((child) =>
+                        child.external ? (
+                          <li key={child.href}>
+                            <a
+                              href={child.href}
+                              className={styles.drawerLink}
+                              target='_blank'
+                              rel='noopener noreferrer'
+                              onClick={() => setMenuOpen(false)}
+                            >
+                              {child.label} <span aria-hidden='true'>&#8599;</span>
+                            </a>
+                          </li>
+                        ) : (
                         <li key={child.href}>
                           <Link
                             href={child.href}
@@ -423,7 +453,8 @@ export function TwSiteNav({ brand, links, cta, activeHref }: TwSiteNavProps) {
                             {child.label}
                           </Link>
                         </li>
-                      ))}
+                        )
+                      )}
                     </ul>
                   </div>
                 );

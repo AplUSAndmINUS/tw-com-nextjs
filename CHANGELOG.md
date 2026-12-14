@@ -10,6 +10,11 @@ All notable changes to terencewaters.com are recorded here. The format follows
 
 - A Support link in the footer, pointing to fluxline.pro/support.
 
+### Changed
+
+- The nav is now About · Work, plus the Book a Conversation button (web alignment plan, Phase 1). Work is a menu (Blog, Portfolio, Books, GitHub, Videos, Podcast) that replaces the Content link; Podcast opens TheResonantIdentity.com in a new tab. The Book and Contact leave the bar (Books sits under Work; Contact stays in the footer).
+- `/content-hub` is retired with a 301 to `/blog/`. The footer, the 404 page, the home page's "Explore the full Content Hub" button and the Hero back arrow now go to `/blog/`, and the page leaves the sitemap and the Ko-Fi page list.
+
 ### Removed
 
 - `/dsm-preview` is a 404 in production builds; dev and test keep it.
