@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   ROUTES,
+  SITE_NAV_BUY_BOOK,
   SITE_NAV_CTA,
   SITE_NAV_LINKS,
   activeNavHref,
@@ -50,8 +51,10 @@ describe('site navigation', () => {
     expect(SITE_NAV_LINKS.some((l) => l.href.includes('about-me'))).toBe(false);
   });
 
-  it('has "Book a Conversation" as the one button', () => {
+  it('has "Book a Conversation" as the main button, plus "Buy My Book" to the store', () => {
     expect(SITE_NAV_CTA.label).toBe('Book a Conversation');
+    expect(SITE_NAV_BUY_BOOK.label).toBe('Buy My Book');
+    expect(SITE_NAV_BUY_BOOK.href).toBe('https://store.fluxline.pro/deals');
   });
 
   it('marks the current page, ignoring trailing slashes and hashes', () => {

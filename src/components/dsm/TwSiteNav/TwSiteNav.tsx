@@ -46,6 +46,8 @@ export interface TwSiteNavProps {
   links: TwSiteNavLink[];
   /** The persistent main button ("Book a Conversation"). */
   cta: TwSiteNavCta;
+  /** Optional second button beside it ("Buy My Book"), shown in an outline style. */
+  extraCta?: TwSiteNavCta;
   /**
    * Returns the href of the link to mark as current for a pathname. Kept as a
    * prop so the nav stays content-agnostic (see activeNavHref in
@@ -209,7 +211,13 @@ function NavDropdown({
  * providers.tsx (components/SkipLink) so it comes before the site-wide
  * pre-order bar in the tab order.
  */
-export function TwSiteNav({ brand, links, cta, activeHref }: TwSiteNavProps) {
+export function TwSiteNav({
+  brand,
+  links,
+  cta,
+  extraCta,
+  activeHref,
+}: TwSiteNavProps) {
   const pathname = usePathname() ?? '/';
   const [menuOpen, setMenuOpen] = useState(false);
   // The menu goes inert when it closes, dropping focus inside it; focus goes
@@ -288,6 +296,19 @@ export function TwSiteNav({ brand, links, cta, activeHref }: TwSiteNavProps) {
 
           <div className={styles.actions}>
             <TwAppearancePanel />
+            {extraCta ? (
+              <TwButton
+                size='sm'
+                variant='outline'
+                href={extraCta.href}
+                className={styles.cta}
+                {...(extraCta.external
+                  ? { target: '_blank', rel: 'noopener noreferrer' }
+                  : {})}
+              >
+                {extraCta.label}
+              </TwButton>
+            ) : null}
             <TwButton
               size='sm'
               href={cta.href}
@@ -441,6 +462,22 @@ export function TwSiteNav({ brand, links, cta, activeHref }: TwSiteNavProps) {
               {cta.label}{' '}
               <span aria-hidden='true'>{cta.external ? '↗' : '→'}</span>
             </a>
+            {extraCta ? (
+              <a
+                href={extraCta.href}
+                className={styles.mobileMenuCta}
+                onClick={() => {
+                  setMenuOpen(false);
+                  burgerRef.current?.focus();
+                }}
+                {...(extraCta.external
+                  ? { target: '_blank', rel: 'noopener noreferrer' }
+                  : {})}
+              >
+                {extraCta.label}{' '}
+                <span aria-hidden='true'>{extraCta.external ? '↗' : '→'}</span>
+              </a>
+            ) : null}
           </nav>
         </div>
       </header>

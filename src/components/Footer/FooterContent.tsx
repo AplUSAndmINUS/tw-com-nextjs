@@ -45,6 +45,7 @@ const footerLinks = {
     { href: '/about', label: 'About' },
     { href: '/contact/', label: 'Contact' },
     { href: '/contact/#newsletter', label: 'Newsletter' },
+    { href: 'https://www.fluxline.pro/support/', label: 'Support' },
   ],
 };
 

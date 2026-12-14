@@ -6,6 +6,16 @@ All notable changes to terencewaters.com are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- A Support link in the footer, pointing to fluxline.pro/support.
+- A "Buy My Book" button beside Book a Conversation in the nav (bar and phone menu), linking to store.fluxline.pro/deals.
+
+### Changed
+
+- The 404 and home page buttons that led to the Content Hub now read "Check out my blog" and go to `/blog/`.
+- The retired line "Modular by design. Resonant by nature." is removed from `.github/rcf-voice-core.md`.
+
 ## [2.5.0] - 2026-12-12
 
 Volume 1 book facts and pricing (eBook $14.99), the ecosystem search index, the podcast-guest booking option, and the TidyCal lead-status endpoints. Tag: `v2_5_0.PROD`.

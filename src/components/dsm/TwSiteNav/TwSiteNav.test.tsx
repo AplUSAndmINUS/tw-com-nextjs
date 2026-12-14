@@ -144,3 +144,28 @@ describe('TwSiteNav Content dropdown', () => {
     expect(link?.getAttribute('href')).toBe('/content-hub/');
   });
 });
+
+describe('TwSiteNav extra button', () => {
+  const doc = new JSDOM(
+    renderToStaticMarkup(
+      <TwSiteNav
+        brand='Terence Waters'
+        links={links}
+        cta={{ label: 'Book a Conversation', href: '/book/' }}
+        extraCta={{
+          label: 'Buy My Book',
+          href: 'https://store.example.com/deals',
+          external: true,
+        }}
+      />
+    )
+  ).window.document;
+
+  it('shows the extra button as an external link', () => {
+    const buy = Array.from(doc.querySelectorAll('a')).find((a) =>
+      a.textContent?.startsWith('Buy My Book')
+    );
+    expect(buy?.getAttribute('href')).toBe('https://store.example.com/deals');
+    expect(buy?.getAttribute('target')).toBe('_blank');
+  });
+});
