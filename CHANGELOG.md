@@ -9,11 +9,14 @@ All notable changes to terencewaters.com are recorded here. The format follows
 ### Added
 
 - A Support link in the footer, pointing to fluxline.pro/support.
+- A "Buy My Book" button beside Book a Conversation in the nav (bar and phone menu), linking to store.fluxline.pro/deals.
 
 ### Changed
 
 - The nav is now About · Work, plus the Book a Conversation button (web alignment plan, Phase 1). Work is a menu (Blog, Portfolio, Books, GitHub, Videos, Podcast) that replaces the Content link; Podcast opens a right flyout (same panel as the home page's service drawer) with a button to TheResonantIdentity.com's episodes. A "Buy My Book" button beside Book a Conversation links to store.fluxline.pro/deals. The Book and Contact leave the bar (Books sits under Work; Contact stays in the footer).
 - `/content-hub` is retired with a 301 to `/blog/`. The footer, the 404 page, the home page button and the Hero back arrow now go to `/blog/`, and the 404 and home buttons read "Check out my blog", and the page leaves the sitemap and the Ko-Fi page list.
+- The 404 and home page buttons that led to the Content Hub now read "Check out my blog" and go to `/blog/`.
+- The retired line "Modular by design. Resonant by nature." is removed from `.github/rcf-voice-core.md`.
 
 ### Removed
 
