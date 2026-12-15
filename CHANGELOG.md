@@ -8,6 +8,7 @@ All notable changes to terencewaters.com are recorded here. The format follows
 
 ### Added
 
+- Scroll reveal: content inside each section cascades in behind it (heading, copy, cards), sections that arrive together on a fast flick stagger top to bottom, and plain-div pages reveal their blocks as they scroll into view.
 - A Support link in the footer, pointing to fluxline.pro/support.
 - A "Buy My Book" button beside Book a Conversation in the nav (bar and phone menu), linking to store.fluxline.pro/deals.
 
