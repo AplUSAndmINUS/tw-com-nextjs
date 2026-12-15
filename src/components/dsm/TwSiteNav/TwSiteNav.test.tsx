@@ -145,12 +145,26 @@ describe('TwSiteNav Content dropdown', () => {
   });
 });
 
-describe('TwSiteNav extra button', () => {
+describe('TwSiteNav flyout items and the extra button', () => {
+  const flyoutLinks = [
+    {
+      label: 'Work',
+      href: '/blog/',
+      children: [
+        { label: 'Blog', href: '/blog/' },
+        {
+          label: 'Podcast',
+          href: 'https://example.com/episodes/',
+          flyout: 'podcast',
+        },
+      ],
+    },
+  ];
   const doc = new JSDOM(
     renderToStaticMarkup(
       <TwSiteNav
         brand='Terence Waters'
-        links={links}
+        links={flyoutLinks}
         cta={{ label: 'Book a Conversation', href: '/book/' }}
         extraCta={{
           label: 'Buy My Book',
@@ -161,9 +175,21 @@ describe('TwSiteNav extra button', () => {
     )
   ).window.document;
 
+  it('renders a flyout child as a button, not a link', () => {
+    const podcast = Array.from(doc.querySelectorAll('button')).find((b) =>
+      b.textContent?.startsWith('Podcast')
+    );
+    expect(podcast).toBeDefined();
+    expect(
+      Array.from(doc.querySelectorAll('a')).some((a) =>
+        a.textContent?.startsWith('Podcast')
+      )
+    ).toBe(false);
+  });
+
   it('shows the extra button as an external link', () => {
-    const buy = Array.from(doc.querySelectorAll('a')).find((a) =>
-      a.textContent?.startsWith('Buy My Book')
+    const buy = Array.from(doc.querySelectorAll('a')).find(
+      (a) => a.textContent?.startsWith('Buy My Book')
     );
     expect(buy?.getAttribute('href')).toBe('https://store.example.com/deals');
     expect(buy?.getAttribute('target')).toBe('_blank');

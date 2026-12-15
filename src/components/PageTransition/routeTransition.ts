@@ -25,6 +25,11 @@ export const ENTER_DURATION_MS = 650;
 export const ENTER_CLASS = 'tw-enter';
 export const SCROLL_CLASS = 'tw-sr';
 export const SCROLL_IN_CLASS = 'tw-sr-in';
+/** Content children of a scroll-revealed section; they cascade in after it. */
+export const SCROLL_KID_CLASS = 'tw-sr-kid';
+
+/** Most children cascaded per section; the rest appear with the section. */
+const MAX_CASCADE_KIDS = 8;
 
 /** Elements already animated by TwReveal; blocks containing them are left to it. */
 const OWN_REVEAL_SELECTOR = '.tw-rv, .tw-rv-left, .tw-stagger';
@@ -161,6 +166,24 @@ function outermostSubsections(block: HTMLElement): HTMLElement[] {
 }
 
 /**
+ * Reveal units inside a block that has no <section>/<article> children: the
+ * block's own children, found by descending through single-child wrappers.
+ * Keeps plain-div pages (book, videos) from showing one unanimated wall.
+ */
+function childUnits(block: HTMLElement): HTMLElement[] {
+  let container: Element = block;
+  for (let depth = 0; depth < 3; depth++) {
+    const kids = Array.from(container.children).filter(isContentBlock);
+    if (kids.length !== 1) break;
+    container = kids[0];
+  }
+  return Array.from(container.children).filter(
+    (el): el is HTMLElement =>
+      isContentBlock(el) && el.getBoundingClientRect().height > 0
+  );
+}
+
+/**
  * Stagger the blocks in view and scroll-reveal the ones below the fold.
  *
  * `stagger` is false on the first page load: those blocks have already been
@@ -197,7 +220,9 @@ export function animatePage(
       // A tall block that starts on screen can still have subsections below
       // the fold. Reveal those on scroll, unless TwReveal already does.
       if (!hasOwnReveal(block)) {
-        for (const sub of outermostSubsections(block)) {
+        const subs = outermostSubsections(block);
+        const units = subs.length > 0 ? subs : childUnits(block);
+        for (const sub of units) {
           if (isBelowFold(sub)) pending.push(sub);
         }
       }
@@ -206,7 +231,20 @@ export function animatePage(
     }
   }
 
-  for (const el of pending) el.classList.add(SCROLL_CLASS);
+  const cascaded: HTMLElement[] = [];
+  for (const el of pending) {
+    el.classList.add(SCROLL_CLASS);
+    // Heading, copy and cards inside the section rise one after another
+    // (the TheResonantIdentity.com rhythm) instead of the section arriving as
+    // one slab.
+    childUnits(el)
+      .slice(0, MAX_CASCADE_KIDS)
+      .forEach((kid, index) => {
+        kid.classList.add(SCROLL_KID_CLASS);
+        kid.style.setProperty('--tw-kid-i', String(index));
+        cascaded.push(kid);
+      });
+  }
 
   const reveal = (el: Element) => el.classList.add(SCROLL_IN_CLASS);
   let observer: IntersectionObserver | null = null;
@@ -220,12 +258,21 @@ export function animatePage(
       observer = new IntersectionObserver(
         (entries) => {
           observerAlive = true;
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              reveal(entry.target);
-              observer?.unobserve(entry.target);
-            }
-          }
+          // Everything that arrives in the same batch (a fast flick, or
+          // several short blocks entering together) cascades top to bottom
+          // instead of appearing at once.
+          const arriving = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort(
+              (a, b) =>
+                a.boundingClientRect.top - b.boundingClientRect.top
+            );
+          arriving.forEach((entry, index) => {
+            const el = entry.target as HTMLElement;
+            el.style.transitionDelay = `${Math.min(index * ENTER_STEP_MS, ENTER_MAX_DELAY_MS)}ms`;
+            reveal(el);
+            observer?.unobserve(el);
+          });
         },
         { threshold: 0.08, rootMargin: '0px 0px -6% 0px' }
       );
@@ -262,8 +309,13 @@ export function animatePage(
       el.classList.remove(ENTER_CLASS);
       el.style.removeProperty('--tw-enter-delay');
     }
+    for (const kid of cascaded) {
+      kid.classList.remove(SCROLL_KID_CLASS);
+      kid.style.removeProperty('--tw-kid-i');
+    }
     for (const el of pending) {
       el.classList.remove(SCROLL_CLASS, SCROLL_IN_CLASS);
+      el.style.removeProperty('transition-delay');
     }
   };
 }

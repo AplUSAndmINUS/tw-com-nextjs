@@ -1,6 +1,11 @@
 {
   "routes": [
     {
+      "route": "/content-hub*",
+      "redirect": "/blog/",
+      "statusCode": 301
+    },
+    {
       "route": "/api/*",
       "allowedRoles": ["anonymous"]
     }

@@ -10,6 +10,12 @@ import styles from './TwSiteNav.module.scss';
 export interface TwSiteNavChild {
   label: string;
   href: string;
+  /**
+   * Opens a right-hand flyout instead of navigating (the site passes the
+   * flyout through `onFlyout`). `href` is where the flyout's own button goes
+   * and the no-JavaScript fallback is not needed: the item is a button.
+   */
+  flyout?: string;
 }
 
 export interface TwSiteNavLink {
@@ -48,6 +54,8 @@ export interface TwSiteNavProps {
   cta: TwSiteNavCta;
   /** Optional second button beside it ("Buy My Book"), shown in an outline style. */
   extraCta?: TwSiteNavCta;
+  /** Called with a child's `flyout` id when its menu item is chosen. */
+  onFlyout?: (id: string) => void;
   /**
    * Returns the href of the link to mark as current for a pathname. Kept as a
    * prop so the nav stays content-agnostic (see activeNavHref in
@@ -74,10 +82,12 @@ function NavDropdown({
   link,
   on,
   pathname,
+  onFlyout,
 }: {
   link: TwSiteNavLink;
   on: boolean;
   pathname: string;
+  onFlyout?: (id: string) => void;
 }) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
@@ -179,6 +189,23 @@ function NavDropdown({
       </button>
       <ul id={menuId} className={styles.menu} hidden={!open}>
         {link.children!.map((child) => {
+          if (child.flyout) {
+            const id = child.flyout;
+            return (
+              <li key={child.href}>
+                <button
+                  type='button'
+                  className={styles.menuLink}
+                  onClick={() => {
+                    close();
+                    onFlyout?.(id);
+                  }}
+                >
+                  {child.label} <span aria-hidden='true'>&#8250;</span>
+                </button>
+              </li>
+            );
+          }
           const current = normalize(pathname).startsWith(normalize(child.href));
           return (
             <li key={child.href}>
@@ -216,6 +243,7 @@ export function TwSiteNav({
   links,
   cta,
   extraCta,
+  onFlyout,
   activeHref,
 }: TwSiteNavProps) {
   const pathname = usePathname() ?? '/';
@@ -281,6 +309,7 @@ export function TwSiteNav({
                   link={link}
                   on={link.href === current}
                   pathname={pathname}
+                  onFlyout={onFlyout}
                 />
               ) : (
                 plainLink(link)
@@ -434,17 +463,33 @@ export function TwSiteNav({
                       className={styles.drawer}
                       hidden={!isOpen}
                     >
-                      {link.children.map((child) => (
-                        <li key={child.href}>
-                          <Link
-                            href={child.href}
-                            className={styles.drawerLink}
-                            onClick={() => setMenuOpen(false)}
-                          >
-                            {child.label}
-                          </Link>
-                        </li>
-                      ))}
+                      {link.children.map((child) =>
+                        child.flyout ? (
+                          <li key={child.href}>
+                            <button
+                              type='button'
+                              className={styles.drawerLink}
+                              onClick={() => {
+                                setMenuOpen(false);
+                                onFlyout?.(child.flyout!);
+                              }}
+                            >
+                              {child.label}{' '}
+                              <span aria-hidden='true'>&#8250;</span>
+                            </button>
+                          </li>
+                        ) : (
+                          <li key={child.href}>
+                            <Link
+                              href={child.href}
+                              className={styles.drawerLink}
+                              onClick={() => setMenuOpen(false)}
+                            >
+                              {child.label}
+                            </Link>
+                          </li>
+                        )
+                      )}
                     </ul>
                   </div>
                 );

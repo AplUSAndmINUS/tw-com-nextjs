@@ -8,24 +8,27 @@ import {
 } from './navigation';
 
 describe('site navigation', () => {
-  it('is About · The Book · Content · Contact (Decision A: About is /about/)', () => {
+  it('is About · Work, plus the Book a Conversation button (About is /about/)', () => {
     expect(SITE_NAV_LINKS.map((l) => `${l.label} ${l.href}`)).toEqual([
       'About /about/',
-      'The Book /resonance-core-framework/',
-      'Content /content-hub/',
-      'Contact /contact/',
+      'Work /blog/',
     ]);
   });
 
-  it('lists the content pages under Content, with Content still a link', () => {
-    const content = SITE_NAV_LINKS.find((l) => l.label === 'Content');
-    expect(content?.href).toBe('/content-hub/');
-    expect(content?.children?.map((c) => c.label)).toEqual([
-      'Blog',
-      'Podcasts',
-      'Videos',
-      'Portfolio',
-      'GitHub',
+  it('lists the work pages under Work, with Podcast opening a flyout into TheResonantIdentity.com', () => {
+    const work = SITE_NAV_LINKS.find((l) => l.label === 'Work');
+    expect(work?.href).toBe('/blog/');
+    expect(
+      work?.children?.map(
+        (c) => `${c.label} ${c.href}${c.flyout ? ` (flyout: ${c.flyout})` : ''}`
+      )
+    ).toEqual([
+      'Blog /blog/',
+      'Portfolio /portfolio/',
+      'Books /resonance-core-framework/',
+      'GitHub /github/',
+      'Videos /videos/',
+      'Podcast https://www.theresonantidentity.com/episodes/ (flyout: podcast)',
     ]);
   });
 
@@ -35,8 +38,9 @@ describe('site navigation', () => {
     }
   });
 
-  it('sends Contact, the message form and the newsletter to /contact/ (#295)', () => {
-    expect(activeNavHref('/contact/')).toBe('/contact/');
+  it('sends the message form and the newsletter to /contact/ (#295), which the footer links', () => {
+    // Contact is no longer a nav link (web alignment plan); the footer keeps it.
+    expect(activeNavHref('/contact/')).toBeUndefined();
     expect(activeNavHref('/')).toBeUndefined();
     expect(ROUTES.contact).toBe('/contact/');
     expect(ROUTES.conversation).toBe('/contact/#conversation');
@@ -60,13 +64,11 @@ describe('site navigation', () => {
   it('marks the current page, ignoring trailing slashes and hashes', () => {
     expect(activeNavHref('/about/')).toBe('/about/');
     expect(activeNavHref('/about')).toBe('/about/');
-    expect(activeNavHref('/resonance-core-framework/#book')).toBe(
-      '/resonance-core-framework/'
-    );
     expect(activeNavHref('/')).toBeUndefined();
-    // Content sub-pages mark Content.
-    expect(activeNavHref('/blog/behavioral-gravity/')).toBe('/content-hub/');
-    expect(activeNavHref('/portfolio/')).toBe('/content-hub/');
+    // Work sub-pages (including Books) mark Work.
+    expect(activeNavHref('/resonance-core-framework/#book')).toBe('/blog/');
+    expect(activeNavHref('/blog/behavioral-gravity/')).toBe('/blog/');
+    expect(activeNavHref('/portfolio/')).toBe('/blog/');
     // /about-me is not /about.
     expect(activeNavHref('/about-me/')).toBeUndefined();
   });

@@ -469,3 +469,14 @@ a.drawerLink {
 
   @include focus-ring;
 }
+
+/* Menu items that open a flyout are buttons: reset them to read like links. */
+button.menuLink,
+button.drawerLink {
+  width: 100%;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  justify-content: space-between;
+}

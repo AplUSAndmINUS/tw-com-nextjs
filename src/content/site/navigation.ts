@@ -24,7 +24,9 @@ export const ROUTES = {
   about: '/about/',
   aboutMe: '/about-me/',
   book: '/resonance-core-framework/',
-  contentHub: '/content-hub/',
+  work: '/blog/',
+  tri: 'https://www.theresonantidentity.com/',
+  triEpisodes: 'https://www.theresonantidentity.com/episodes/',
   blog: '/blog/',
   podcasts: '/podcasts/',
   videos: '/videos/',
@@ -52,7 +54,7 @@ export interface SiteNavLink {
    * Sub-pages, shown in a dropdown (desktop) or an expandable drawer in the
    * menu (phones and tablets). The link itself stays clickable.
    */
-  children?: { label: string; href: string }[];
+  children?: { label: string; href: string; flyout?: string }[];
 }
 
 const navSrc = 'Existing nav label';
@@ -64,39 +66,37 @@ export const SITE_NAV_LINKS: SiteNavLink[] = [
     pinned: true,
   },
   {
-    label: existing('nav.book', 'The Book', 'Home book section kicker'),
-    href: ROUTES.book,
-  },
-  {
-    label: existing('nav.content', 'Content', navSrc),
-    href: ROUTES.contentHub,
-    // Owner, 2026-11-18: Content opens a list of the content pages; the
-    // Content link itself still goes to the Content Hub. Labels are the
-    // site's existing ones (navigation.config.ts).
+    label: existing('nav.work', 'Work', navSrc),
+    href: ROUTES.work,
+    // Web alignment plan (Phase 1): Work is a menu that replaces the
+    // /content-hub landing page. Podcast goes to TheResonantIdentity.com
+    // (the flyout into the sister site). The book sits under Books; Contact
+    // stays in the footer.
     children: [
+      { label: existing('nav.work.blog', 'Blog', navSrc), href: ROUTES.blog },
       {
-        label: existing('nav.content.blog', 'Blog', navSrc),
-        href: ROUTES.blog,
-      },
-      {
-        label: existing('nav.content.podcasts', 'Podcasts', navSrc),
-        href: ROUTES.podcasts,
-      },
-      {
-        label: existing('nav.content.videos', 'Videos', 'Footer link label'),
-        href: ROUTES.videos,
-      },
-      {
-        label: existing('nav.content.portfolio', 'Portfolio', navSrc),
+        label: existing('nav.work.portfolio', 'Portfolio', navSrc),
         href: ROUTES.portfolio,
       },
       {
-        label: existing('nav.content.github', 'GitHub', navSrc),
+        label: existing('nav.work.books', 'Books', navSrc),
+        href: ROUTES.book,
+      },
+      {
+        label: existing('nav.work.github', 'GitHub', navSrc),
         href: ROUTES.github,
+      },
+      {
+        label: existing('nav.work.videos', 'Videos', 'Footer link label'),
+        href: ROUTES.videos,
+      },
+      {
+        label: existing('nav.work.podcast', 'Podcast', navSrc),
+        href: ROUTES.triEpisodes,
+        flyout: 'podcast',
       },
     ],
   },
-  { label: existing('nav.contact', 'Contact', navSrc), href: ROUTES.contact },
 ];
 
 /** Pre-order button (owner, Dec 14): "Buy My Book", to the store's deals page. */
