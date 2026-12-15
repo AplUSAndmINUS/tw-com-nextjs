@@ -1,9 +1,12 @@
 'use client';
 
+import { useState } from 'react';
 import { TwSiteNav } from '@/components/dsm';
 import { useBookingModal } from '@/components/BookingFlow';
 import { PERSON_NAME } from '@/content/site/identity';
+import { PodcastFlyout } from './PodcastFlyout';
 import {
+  SITE_NAV_BUY_BOOK,
   SITE_NAV_CTA,
   SITE_NAV_LINKS,
   activeNavHref,
@@ -17,21 +20,30 @@ import {
  */
 export function SiteNav() {
   const booking = useBookingModal();
+  const [flyout, setFlyout] = useState<string | null>(null);
   return (
-    <TwSiteNav
-      brand={PERSON_NAME}
-      links={SITE_NAV_LINKS}
-      cta={{
-        ...SITE_NAV_CTA,
-        onClick: booking
-          ? (event) => {
-              event.preventDefault();
-              booking.open();
-            }
-          : undefined,
-      }}
-      activeHref={activeNavHref}
-    />
+    <>
+      <TwSiteNav
+        brand={PERSON_NAME}
+        links={SITE_NAV_LINKS}
+        cta={{
+          ...SITE_NAV_CTA,
+          onClick: booking
+            ? (event) => {
+                event.preventDefault();
+                booking.open();
+              }
+            : undefined,
+        }}
+        extraCta={SITE_NAV_BUY_BOOK}
+        onFlyout={setFlyout}
+        activeHref={activeNavHref}
+      />
+      <PodcastFlyout
+        open={flyout === 'podcast'}
+        onClose={() => setFlyout(null)}
+      />
+    </>
   );
 }
 

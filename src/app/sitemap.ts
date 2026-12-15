@@ -84,12 +84,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     // Priority 0.7 — Supporting pages
     {
-      url: `${SITE_URL}/content-hub`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.7,
-    },
-    {
       // Book a Conversation: opens the booking dialog on load.
       url: `${SITE_URL}/book`,
       lastModified: new Date(),

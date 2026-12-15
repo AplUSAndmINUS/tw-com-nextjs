@@ -45,7 +45,6 @@ const ALLOWED_PATHS = [
   '/about/',
   '/github/',
   '/videos/',
-  '/content-hub/',
 ];
 
 /** Pending requestAnimationFrame handle, used to coalesce rapid scroll/resize events. */

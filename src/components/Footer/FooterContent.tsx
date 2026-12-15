@@ -31,7 +31,6 @@ const footerLinks = {
     { href: '/blog', label: 'Blog' },
     { href: '/github', label: 'GitHub' },
     { href: '/videos', label: 'Videos' },
-    { href: '/content-hub', label: 'Content Hub' },
   ],
   work: [
     { href: '/podcasts/theresonantid', label: 'The Resonant Identity Podcast' },
@@ -45,6 +44,7 @@ const footerLinks = {
     { href: '/about', label: 'About' },
     { href: '/contact/', label: 'Contact' },
     { href: '/contact/#newsletter', label: 'Newsletter' },
+    { href: 'https://www.fluxline.pro/support/', label: 'Support' },
   ],
 };
 
