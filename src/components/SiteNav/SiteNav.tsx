@@ -4,6 +4,7 @@ import { TwSiteNav } from '@/components/dsm';
 import { useBookingModal } from '@/components/BookingFlow';
 import { PERSON_NAME } from '@/content/site/identity';
 import {
+  SITE_NAV_BUY_BOOK,
   SITE_NAV_CTA,
   SITE_NAV_LINKS,
   activeNavHref,
@@ -30,6 +31,7 @@ export function SiteNav() {
             }
           : undefined,
       }}
+      extraCta={SITE_NAV_BUY_BOOK}
       activeHref={activeNavHref}
     />
   );

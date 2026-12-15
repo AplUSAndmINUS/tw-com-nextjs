@@ -482,7 +482,7 @@ export default function HomePageClient({ content }: HomePageClientProps) {
             )}
 
             <div className={styles.hubCta}>
-              <TwButton variant='outline' href='/content-hub/'>
+              <TwButton variant='outline' href='/blog/'>
                 {HOME.contentHub.cta} <span aria-hidden='true'>&#8594;</span>
               </TwButton>
             </div>
