@@ -38,21 +38,29 @@ export const RCF_PREORDER_HREF = 'https://store.fluxline.pro/book';
 /** Volume 1 prices in USD; the one place to change them. */
 export const RCF_PRICES = {
   ebook: '14.99',
+  seriesEbook: '44.99',
+  epub: '19.99',
   kindle: '12.99',
   colorSoftcover: '89.99',
   colorHardcover: '109.99',
-  audiobook: '24.99',
+  audiobook: '29.99',
 } as const;
 
 /** Volume 1 audiobook release (ISO date) and its display form. */
-export const RCF_AUDIOBOOK_DATE = '2027-01-04';
-export const RCF_AUDIOBOOK_DATE_LABEL = 'January 4, 2027';
+export const RCF_AUDIOBOOK_DATE = '2026-12-21';
+export const RCF_AUDIOBOOK_DATE_LABEL = 'December 21, 2026';
 
 /** Kindle edition of Volume 1 on Amazon ($12.99). */
 export const RCF_KINDLE_HREF = 'https://www.amazon.com/dp/B0HVDX7BK4';
 
-/** Color softcover and color hardcover on Amazon (IngramSpark). */
+/** Color softcover on Amazon (IngramSpark). The color hardcover has its own Amazon listing, not yet linked here. */
 export const RCF_PRINT_HREF = 'https://www.amazon.com/dp/B0HVGN29FL';
+
+/** Barnes & Noble (book id 1152253593); the EAN picks the edition. */
+export const RCF_SOFTCOVER_BN_HREF =
+  'https://www.barnesandnoble.com/w/resonance-core-framework/1152253593?ean=9798994406304';
+export const RCF_HARDCOVER_BN_HREF =
+  'https://www.barnesandnoble.com/w/resonance-core-framework/1152253593?ean=9798994406311';
 
 /**
  * The expected release, for the pre-order bar (owner, 2026-12-11; the store's bar must match). Used
@@ -70,7 +78,15 @@ export const RCF_BOOK = {
   publisher: 'Fluxline Resonance Group',
   publicationDate: 'Volume 1: December 21, 2026; Volumes 2 and 3 through 2027',
   preorders:
-    'Open on the Fluxline Store (eBook $' + RCF_PRICES.ebook + ' at pre-order)',
+    'Open on the Fluxline Store (Volume 1 eBook $' +
+    RCF_PRICES.ebook +
+    ', Series eBook $' +
+    RCF_PRICES.seriesEbook +
+    '). Kindle $' +
+    RCF_PRICES.kindle +
+    '; EPUB $' +
+    RCF_PRICES.epub +
+    ' at Apple Books, Kobo, Nook and Google Play',
   formats: [
     'eBook',
     'Color softcover',
