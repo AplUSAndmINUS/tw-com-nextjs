@@ -97,7 +97,7 @@ describe('book formats and prices (#399)', () => {
     expect(price('https://schema.org/Paperback', 'softcover')).toBe('89.99');
     expect(price('https://schema.org/Hardcover', 'hardcover')).toBe('109.99');
     expect(price('https://schema.org/AudiobookFormat', 'Audiobook')).toBe(
-      '24.99'
+      '29.99'
     );
   });
 
@@ -116,17 +116,17 @@ describe('book formats and prices (#399)', () => {
     const { kindle, audio } = await availability(true, '2026-12-15');
     expect(kindle.availability).toBe('https://schema.org/PreOrder');
     expect(audio.availability).toBe('https://schema.org/PreOrder');
-    expect(audio.availabilityStarts).toBe('2027-01-04');
+    expect(audio.availabilityStarts).toBe('2026-12-21');
   });
 
-  it('switch off before Jan 4: books in stock, audiobook still a pre-order', async () => {
-    const { kindle, audio } = await availability(false, '2026-12-22');
+  it('switch off before Dec 21: books in stock, audiobook still a pre-order', async () => {
+    const { kindle, audio } = await availability(false, '2026-12-20');
     expect(kindle.availability).toBe('https://schema.org/InStock');
     expect(audio.availability).toBe('https://schema.org/PreOrder');
   });
 
-  it('switch off after Jan 4: the audiobook is in stock too', async () => {
-    const { audio } = await availability(false, '2027-01-05');
+  it('switch off from Dec 21: the audiobook is in stock too', async () => {
+    const { audio } = await availability(false, '2026-12-22');
     expect(audio.availability).toBe('https://schema.org/InStock');
   });
 });
