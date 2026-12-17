@@ -41,7 +41,7 @@ export interface HeroProps {
   showShadow?: boolean;
   /** Show back arrow icon next to title @default false */
   backArrow?: boolean;
-  /** Path for back arrow link @default '/content-hub' */
+  /** Path for back arrow link @default '/blog' */
   backArrowPath?: string;
   /** Filter controls to display below description */
   filters?: React.ReactNode;
@@ -76,7 +76,7 @@ export const Hero: React.FC<HeroProps> = ({
   showBorder = true,
   showShadow = false,
   backArrow = false,
-  backArrowPath = '/content-hub',
+  backArrowPath = '/blog',
   filters,
 }) => {
   const { theme, themeMode } = useAppTheme();

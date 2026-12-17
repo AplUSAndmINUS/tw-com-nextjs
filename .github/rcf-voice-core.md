@@ -44,7 +44,7 @@ Owner: Terence Waters, Fluxline Resonance Group, LLC. Audit date: 2026-10-11. Au
 - DRIVE (Directional, Repeatable, Identity-Aligned Virtuous Expressions).
 - Judgment Loop, Data Loop, Behavioral Gravity, Identity Coherence, Window of Choice, Distortion, Truth, the First Gate, Cues (a synonym for Signals), Guardrails.
 - The Decision Integrity Index (The DII), Self-State Integrity (SSI), Emotional Return on Investment (EROI), System Impact / Shadow Index (SI), Decision Alignment Score (DAS), Resonance Integrity Score (RIS), Threshold Integrity Score (TIS). Always 'The Decision Integrity Index' / 'The DII', capitalized 'The'; 'DII Protocol' is retired (owner, 2026-10-19).
-- Fluxline, "Structure the Shift", "Modular by design. Resonant by nature.", "Resonance, not force."
+- Fluxline, "Structure the Shift", "Resonance, not force."
 - Mission line approved for reuse: "Fluxline builds systems that work, brands that connect, and practices that last."
 - Fluxline Ecosystem: "a workflow of apps, services, and frameworks based off The Resonant Identity Podcast and The Resonance Core Framework™ to support human growth, transformation, and data-driven decision-making."
 

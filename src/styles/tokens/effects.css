@@ -273,6 +273,21 @@ html {
     transform 900ms var(--tw-motion-ease);
 }
 
+/* Content inside a scroll-revealed section cascades in behind it. */
+.tw-sr .tw-sr-kid {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.tw-sr.tw-sr-in .tw-sr-kid {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 700ms var(--tw-motion-ease),
+    transform 700ms var(--tw-motion-ease);
+  transition-delay: calc(120ms + var(--tw-kid-i, 0) * 80ms);
+}
+
 /* ===== Reduced motion — OS preference or in-app toggle ===== */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -292,7 +307,8 @@ html {
   .tw-stagger.in > *,
   .tw-route,
   .tw-enter,
-  .tw-sr {
+  .tw-sr,
+  .tw-sr .tw-sr-kid {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;
@@ -316,7 +332,7 @@ html {
   transform: none !important;
 }
 
-[data-tw-reduced-motion='true'] :is(.tw-route, .tw-enter, .tw-sr) {
+[data-tw-reduced-motion='true'] :is(.tw-route, .tw-enter, .tw-sr, .tw-sr .tw-sr-kid) {
   animation: none !important;
   transition: none !important;
   opacity: 1 !important;
@@ -329,7 +345,8 @@ html {
 @media print {
   .tw-route,
   .tw-enter,
-  .tw-sr {
+  .tw-sr,
+  .tw-sr .tw-sr-kid {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;

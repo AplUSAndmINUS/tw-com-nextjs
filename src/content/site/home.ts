@@ -216,17 +216,17 @@ export const HOME = {
   contentHub: {
     cta: approved(
       'home.contentHub.cta',
-      "See what I've been building",
-      'Owner, 2026-11-18 (home spec, #285)'
+      'Check out my blog',
+      'Owner, 2026-12-14 (replaces "See what I\'ve been building"; the Content Hub is retired)'
     ),
   },
 
   latest: {
     title: approved('home.latest.title', 'Latest', brief('Latest')),
-    hubLink: existing(
+    hubLink: approved(
       'home.latest.hubLink',
-      'Explore the full Content Hub',
-      'Existing home link label'
+      'Check out my blog',
+      'Owner, 2026-12-14 (replaces "Explore the full Content Hub")'
     ),
   },
 

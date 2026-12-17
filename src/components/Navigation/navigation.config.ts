@@ -17,11 +17,6 @@ export const navItems: NavItem[] = [
     description: 'Learn more about Terence Waters',
   },
   {
-    label: 'Content Hub',
-    path: '/content-hub',
-    description: 'All content in one place',
-  },
-  {
     label: 'Blog',
     path: '/blog',
     description: 'Thoughts on technology, creativity, and the human experience',
