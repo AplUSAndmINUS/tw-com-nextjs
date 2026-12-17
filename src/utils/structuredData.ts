@@ -7,6 +7,7 @@ import {
   RCF_PREORDERS_OPEN,
   RCF_PREORDER_HREF,
   RCF_PRICES,
+  RCF_HARDCOVER_BN_HREF,
   RCF_PRINT_HREF,
   rcfConceptHref,
 } from '@/lib/rcf';
@@ -463,7 +464,7 @@ export function getRcfBookSchema() {
       rcfEdition(
         'https://schema.org/Hardcover',
         'Color hardcover',
-        RCF_PRINT_HREF,
+        RCF_HARDCOVER_BN_HREF,
         RCF_PRICES.colorHardcover
       ),
       rcfEdition(
