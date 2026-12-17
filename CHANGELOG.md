@@ -6,6 +6,10 @@ All notable changes to terencewaters.com are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The site-wide book bar says "My book is out now!" and that Volume 1 is available on the Fluxline Store, instead of pre-order.
+
 ### Added
 
 - Scroll reveal: content inside each section cascades in behind it (heading, copy, cards), sections that arrive together on a fast flick stagger top to bottom, and plain-div pages reveal their blocks as they scroll into view.

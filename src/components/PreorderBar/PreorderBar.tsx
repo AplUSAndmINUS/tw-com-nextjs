@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { RCF_EXPECTED_RELEASE, RCF_PREORDER_HREF } from '@/lib/rcf';
+import { RCF_PREORDER_HREF } from '@/lib/rcf';
 import { NewTabHint } from '@/components/NewTabHint';
 import styles from './PreorderBar.module.scss';
 
@@ -51,7 +51,7 @@ export function PreorderBar({ belowFixedHeader = false }: PreorderBarProps) {
 
   return (
     <aside
-      aria-label='Book pre-order'
+      aria-label='Book out now'
       className={[styles.bar, belowFixedHeader && styles.belowFixedHeader]
         .filter(Boolean)
         .join(' ')}
@@ -59,12 +59,12 @@ export function PreorderBar({ belowFixedHeader = false }: PreorderBarProps) {
     >
       <p className={styles.inner}>
         <strong className={styles.label}>
-          Pre-order for my book is now open!
+          My book is out now!
         </strong>
         <span className={styles.dot} aria-hidden='true'>
           •
         </span>
-        <span>Expected release: {RCF_EXPECTED_RELEASE}</span>
+        <span>Volume 1 is available on the Fluxline Store</span>
         <a
           href={RCF_PREORDER_HREF}
           target='_blank'
