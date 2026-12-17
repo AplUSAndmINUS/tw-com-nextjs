@@ -6,6 +6,10 @@ All notable changes to terencewaters.com are recorded here. The format follows
 
 ## [Unreleased]
 
+## [2.5.1] - 2026-12-17
+
+Patch release: Buy My Book button, Work menu, footer Support link, scroll-reveal cascade and the Volume 1 audiobook date and price of December 21, 2026 at $29.99. Tag: `v2_5_1.PROD`.
+
 ### Added
 
 - Scroll reveal: content inside each section cascades in behind it (heading, copy, cards), sections that arrive together on a fast flick stagger top to bottom, and plain-div pages reveal their blocks as they scroll into view.
