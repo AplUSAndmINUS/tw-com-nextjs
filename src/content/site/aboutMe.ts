@@ -34,7 +34,7 @@ export const ABOUT_ME = {
     /** The gold pre-order row at the top of the link stack (owner, Checkpoint 4). */
     preorder: approved(
       'aboutMe.links.preorder',
-      'Pre-order my book!',
+      'Get my book!',
       'Owner, 2026-11-18 (Checkpoint 4)'
     ),
     fullStory: existing('aboutMe.links.fullStory', 'Read my full story', page),
@@ -131,7 +131,7 @@ export const ABOUT_ME = {
       draft(
         'aboutMe.fact.author',
         RCF_PREORDERS_OPEN
-          ? 'Author of The Resonance Core Framework™ (pre-orders open; Volume 1 releases December 21, 2026)'
+          ? 'Author of The Resonance Core Framework™ (Volume 1 is out now)'
           : 'Author of The Resonance Core Framework™ (Volume 1 releases December 21, 2026)',
         'Fact sheet'
       ),
@@ -199,8 +199,8 @@ export const ABOUT_ME = {
 
   book: {
     label: existing('aboutMe.book.label', 'The book', page),
-    badge: existing('aboutMe.book.badge', 'Pre-orders open', page),
-    preorder: existing('aboutMe.book.preorder', 'Pre-order the book', page),
+    badge: existing('aboutMe.book.badge', 'Out now', page),
+    preorder: existing('aboutMe.book.preorder', 'Get the book', page),
     explore: existing('aboutMe.book.explore', 'Explore the framework', page),
   },
 

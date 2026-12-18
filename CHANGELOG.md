@@ -6,6 +6,14 @@ All notable changes to terencewaters.com are recorded here. The format follows
 
 ## [Unreleased]
 
+## [2.5.2] - 2026-12-18
+
+Patch release: the remaining pre-order wording on the home, About, RCF page and footer now says Volume 1 is out now. Tag: `v2_5_2.PROD`.
+
+### Changed
+
+- Home, About, RCF page and footer copy say Volume 1 is out now and "Get the book" instead of pre-order wording, and the home callout reads "Out now".
+
 ## [2.5.1] - 2026-12-17
 
 Patch release: Buy My Book button, Work menu, footer Support link, scroll-reveal cascade and the Volume 1 audiobook date and price of December 21, 2026 at $29.99. Tag: `v2_5_1.PROD`.

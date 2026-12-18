@@ -54,7 +54,7 @@ describe('Home page (#285)', () => {
 
   it('gives the hero card the pre-order and full-story buttons', () => {
     const links = Array.from(render().querySelectorAll('#hero a'));
-    const preorder = links.find((a) => text(a) === 'Pre-order the book');
+    const preorder = links.find((a) => text(a) === 'Get the book');
     expect(preorder?.getAttribute('href')).toBe(RCF_PREORDER_HREF);
     expect(
       links.find((a) => text(a) === 'Read my full story')?.getAttribute('href')
@@ -74,7 +74,7 @@ describe('Home page (#285)', () => {
       "That's why I wrote The Resonance Core Framework™ to be a “self-action” book, not a “self no-help” one."
     );
     // The pre-order card is always shown.
-    expect(text(book)).toContain('Now open for pre-order');
+    expect(text(book)).toContain('Out now');
   });
 
   it('puts the old About paragraphs and the new blockquote before the timeline', () => {
