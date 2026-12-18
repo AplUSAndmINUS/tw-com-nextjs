@@ -32,7 +32,7 @@ describe('Footer "More from Terence Waters"', () => {
       ['The Resonant Identity', 'https://theresonantidentity.com/start-here'],
       // The store link shows only once pre-orders are announced (#273).
       ...(RCF_PREORDERS_OPEN
-        ? [['Pre-order the Book', 'https://store.fluxline.pro/book']]
+        ? [['Get the Book', 'https://store.fluxline.pro/book']]
         : []),
       ['Fluxline Resonance Group', 'https://www.fluxline.pro'],
     ]);
@@ -50,7 +50,7 @@ describe('Footer "More from Terence Waters"', () => {
     expect(rel('Fluxline Resonance Group')).toBe('me');
     // The store opens in a new tab (owner, 2026-11-19): noopener, and the
     // referrer kept so the store sees where visitors came from.
-    if (RCF_PREORDERS_OPEN) expect(rel('Pre-order the Book')).toBe('noopener');
+    if (RCF_PREORDERS_OPEN) expect(rel('Get the Book')).toBe('noopener');
   });
 
   it('styles the links like the other footer links (ThemedLink, Merriweather)', () => {

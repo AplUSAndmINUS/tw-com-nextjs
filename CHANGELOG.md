@@ -8,6 +8,7 @@ All notable changes to terencewaters.com are recorded here. The format follows
 
 ### Changed
 
+- Home, About, RCF page and footer copy say Volume 1 is out now and "Get the book" instead of pre-order wording, and the home callout reads "Out now".
 - The site-wide book bar says "My book is out now!" and that Volume 1 is available on the Fluxline Store, instead of pre-order.
 - `llms.txt` says Volume 1 is out now instead of pre-order or release-date wording.
 

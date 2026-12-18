@@ -169,7 +169,7 @@ export const SHIFTS: Shift[] = [
     story: [
       draft(
         'shifts.launch.story.1',
-        'I wrote a 1,200+ page manuscript in under two months. It became The Resonance Core Framework™, now open for pre-order.',
+        'I wrote a 1,200+ page manuscript in under two months. It became The Resonance Core Framework™, now out.',
         'CREATIVE_BRIEF §11 (book speed) + fact sheet'
       ),
       draft(

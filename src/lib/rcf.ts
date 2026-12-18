@@ -78,7 +78,7 @@ export const RCF_BOOK = {
   publisher: 'Fluxline Resonance Group',
   publicationDate: 'Volume 1: December 21, 2026; Volumes 2 and 3 through 2027',
   preorders:
-    'Open on the Fluxline Store (Volume 1 eBook $' +
+    'Available on the Fluxline Store (Volume 1 eBook $' +
     RCF_PRICES.ebook +
     ', Series eBook $' +
     RCF_PRICES.seriesEbook +
