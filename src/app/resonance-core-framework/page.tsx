@@ -34,7 +34,7 @@ import { SiteNav } from '@/components/SiteNav';
 
 const TITLE = 'The Resonance Core Framework™ Book by Terence Waters';
 const DESCRIPTION = RCF_PREORDERS_OPEN
-  ? 'The Resonance Core Framework™, a 31-chapter book and identity system by Terence Waters. Volume 1 releases December 21, 2026, with pre-orders open on the Fluxline Store.'
+  ? 'The Resonance Core Framework™, a 31-chapter book and identity system by Terence Waters. Volume 1 is out now on the Fluxline Store.'
   : 'The Resonance Core Framework™, a 31-chapter book and identity system by Terence Waters. Volume 1 releases December 21, 2026.';
 
 export const metadata: Metadata = {
@@ -119,13 +119,13 @@ export default function ResonanceCoreFrameworkPage() {
           title='The Resonance Core Framework™'
           body={
             RCF_PREORDERS_OPEN
-              ? 'A practical identity system for making change that holds, built on alignment rather than force. Volume 1 of the book releases December 21, 2026, and pre-orders are open on the Fluxline Store.'
+              ? 'A practical identity system for making change that holds, built on alignment rather than force. Volume 1 of the book is out now on the Fluxline Store.'
               : 'A practical identity system for making change that holds, built on alignment rather than force. Volume 1 of the book releases December 21, 2026, with Volumes 2 and 3 following through 2027.'
           }
           primaryCta={
             RCF_PREORDERS_OPEN
               ? {
-                  label: 'Pre-order the book',
+                  label: 'Get the book',
                   href: RCF_PREORDER_HREF,
                   variant: 'gold',
                   newTab: true,
@@ -252,7 +252,7 @@ export default function ResonanceCoreFrameworkPage() {
               </TwReveal>
               <TwReveal>
                 <TwSectionHeading
-                  kicker='Volume 1 releases December 21, 2026'
+                  kicker='Volume 1 is out now'
                   title='The Book'
                 />
                 <dl className={styles.bookFacts}>
@@ -274,7 +274,7 @@ export default function ResonanceCoreFrameworkPage() {
                   </div>
                   {RCF_PREORDERS_OPEN && (
                     <div>
-                      <dt>Pre-orders</dt>
+                      <dt>Get the book</dt>
                       <dd>
                         <a
                           href={RCF_PREORDER_HREF}
@@ -314,7 +314,7 @@ export default function ResonanceCoreFrameworkPage() {
                       target='_blank'
                       rel='noopener'
                     >
-                      Pre-order the Book ↗
+                      Get the Book ↗
                     </TwButton>
                   )}
                   <TwButton
