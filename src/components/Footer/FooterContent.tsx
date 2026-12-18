@@ -426,7 +426,7 @@ export function FooterContent({
               variant='small'
               isFooter
             >
-              Pre-order the Book
+              Get the Book
             </ThemedLink>
           )}
           <ThemedLink href={FLUXLINE_URL} rel='me' variant='small' isFooter>

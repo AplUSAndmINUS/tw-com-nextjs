@@ -34,8 +34,8 @@ export const HOME = {
     ),
     preorder: existing(
       'home.hero.preorder',
-      'Pre-order the book',
-      'Existing pre-order button label'
+      'Get the book',
+      'Existing book button label'
     ),
     readStory: existing(
       'home.hero.readStory',
@@ -72,17 +72,17 @@ export const HOME = {
     ),
     preorderLabel: existing(
       'home.hook.preorderLabel',
-      'Now open for pre-order',
+      'Out now',
       'Home pre-order callout'
     ),
     preorderHeading: existing(
       'home.hook.preorderHeading',
-      'Pre-order my book on the Fluxline Store.',
+      'Get my book on the Fluxline Store.',
       'Home pre-order callout'
     ),
     preorderBody: existing(
       'home.hook.preorderBody',
-      'The Resonance Core Framework: Volume 1 • Part I: The Self — Inner Alignment releases December 21, 2026. Volumes 2 and 3 follow through 2027.',
+      'The Resonance Core Framework: Volume 1 • Part I: The Self — Inner Alignment is out now. Volumes 2 and 3 follow through 2027.',
       'Home pre-order callout'
     ),
     preview: existing(
