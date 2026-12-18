@@ -53,8 +53,14 @@ export const RCF_AUDIOBOOK_DATE_LABEL = 'December 21, 2026';
 /** Kindle edition of Volume 1 on Amazon ($12.99). */
 export const RCF_KINDLE_HREF = 'https://www.amazon.com/dp/B0HVDX7BK4';
 
-/** Color softcover on Amazon (IngramSpark). The color hardcover has its own Amazon listing, not yet linked here. */
-export const RCF_PRINT_HREF = 'https://www.amazon.com/dp/B0HVGN29FL';
+/** Color softcover on Amazon (IngramSpark). */
+export const RCF_PRINT_HREF = 'https://www.amazon.com/dp/B0HVGC27ZY';
+
+/** Color hardcover on Amazon (IngramSpark). */
+export const RCF_HARDCOVER_HREF = 'https://www.amazon.com/dp/B0HVGN29FL';
+
+/** Volume 1 audiobook on Amazon. */
+export const RCF_AUDIOBOOK_AMAZON_HREF = 'https://www.amazon.com/dp/B0HWGKS154';
 
 /** Barnes & Noble (book id 1152253593); the EAN picks the edition. */
 export const RCF_SOFTCOVER_BN_HREF =

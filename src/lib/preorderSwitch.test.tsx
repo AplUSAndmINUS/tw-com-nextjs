@@ -87,6 +87,10 @@ describe('book formats and prices (#399)', () => {
       expect.arrayContaining(['Color softcover', 'Color hardcover'])
     );
     expect(RCF_KINDLE_HREF).toBe('https://www.amazon.com/dp/B0HVDX7BK4');
+    const rcf = await import('@/lib/rcf');
+    expect(rcf.RCF_PRINT_HREF).toBe('https://www.amazon.com/dp/B0HVGC27ZY');
+    expect(rcf.RCF_HARDCOVER_HREF).toBe('https://www.amazon.com/dp/B0HVGN29FL');
+    expect(rcf.RCF_AUDIOBOOK_AMAZON_HREF).toBe('https://www.amazon.com/dp/B0HWGKS154');
 
     const editions = getRcfBookSchema().workExample;
     const price = (format: string, name: string) =>
