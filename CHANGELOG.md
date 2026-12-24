@@ -6,9 +6,9 @@ All notable changes to terencewaters.com are recorded here. The format follows
 
 ## [Unreleased]
 
-## [2.5.2] - 2026-12-18
+## [2.6.0] - 2026-12-24
 
-Patch release: the remaining pre-order wording on the home, About, RCF page and footer now says Volume 1 is out now. Tag: `v2_5_2.PROD`.
+Minor release: the site says Volume 1 is out now, every Buy the Book button goes to the Fluxline Store, retailer and print links and prices are current, and llms.txt matches. Tag: `v2_6_0.PROD`.
 
 ### Changed
 
@@ -20,6 +20,19 @@ Patch release: the remaining pre-order wording on the home, About, RCF page and 
 - Blog posts, the RCF page and About Me fallback strings, and the RCF book data say Volume 1 was released December 21, 2026 (present tense) instead of pre-order or "releases" wording; `llms.txt` links the color hardcover to its Amazon listing. Post tags and keywords were left as they are.
 - The primary Volume 1 book call to action reads "Buy the Book Now" (home hero and callout, About Me link and book card, RCF page hero and button, footer, site-wide book bar, `llms.txt`). The book's structured data lists the editions as `InStock` (the audiobook once its December 21, 2026 start date passes), adds `datePublished`, and says Volume 1 is out now. Volumes 2 and 3 wording is unchanged.
 - Amazon links corrected: the color softcover now links to `/dp/B0HVGC27ZY` (the earlier link was the hardcover listing), the color hardcover schema offer links to its Amazon listing `/dp/B0HVGN29FL`, and the Volume 1 audiobook Amazon link is in the RCF data. `llms.txt` has the corrected softcover link.
+
+### Added
+
+### Changed
+
+### Removed
+
+## [2.5.2] - 2026-12-18
+
+Patch release: the remaining pre-order wording on the home, About, RCF page and footer now says Volume 1 is out now. Tag: `v2_5_2.PROD`.
+
+### Changed
+
 - Home, About, RCF page and footer copy say Volume 1 is out now and "Get the book" instead of pre-order wording, and the home callout reads "Out now".
 
 ## [2.5.1] - 2026-12-17
