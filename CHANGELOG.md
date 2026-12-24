@@ -8,6 +8,7 @@ All notable changes to terencewaters.com are recorded here. The format follows
 
 ### Changed
 
+- Every "Buy the Book" and "Buy My Book" button leads to the Fluxline Store's book page (`https://store.fluxline.pro/book`); the nav's "Buy My Book" button now uses the same `RCF_PREORDER_HREF` constant instead of the store's deals page. Volumes 2 and 3 are described as "Volume 2 will be available in summer 2027 and Volume 3 in winter 2027" in the home callout, RCF data, RCF page fallback, blog FAQs and `llms.txt`.
 - The Volume 1 black-and-white softcover is listed with its two sellers, each link with its own price: Amazon $34.99 (same listing page as the Kindle edition) and IngramSpark $29.99. Added to the RCF data, book structured data (two Paperback editions) and `llms.txt`.
 - Blog posts, the RCF page and About Me fallback strings, and the RCF book data say Volume 1 was released December 21, 2026 (present tense) instead of pre-order or "releases" wording; `llms.txt` links the color hardcover to its Amazon listing. Post tags and keywords were left as they are.
 - The primary Volume 1 book call to action reads "Buy the Book Now" (home hero and callout, About Me link and book card, RCF page hero and button, footer, site-wide book bar, `llms.txt`). The book's structured data lists the editions as `InStock` (the audiobook once its December 21, 2026 start date passes), adds `datePublished`, and says Volume 1 is out now. Volumes 2 and 3 wording is unchanged.

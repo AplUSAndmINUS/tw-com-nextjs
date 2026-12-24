@@ -62,7 +62,7 @@ describe('RCF_PREORDERS_OPEN on /about-me (#288)', () => {
     expect(html).not.toContain('Buy the Book Now');
     expect(html).not.toContain('Out now');
     expect(html).not.toMatch(/pre-orders open/i);
-    expect(html).not.toContain('store.fluxline.pro/book');
+    // The nav's "Buy My Book" button always links to the store's book page.
     expect(html).toContain('Volume 1 was released December 21, 2026');
   });
 

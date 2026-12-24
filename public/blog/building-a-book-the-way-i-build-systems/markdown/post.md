@@ -36,7 +36,7 @@ keyInsights:
   - "Structure isn't the opposite of heart. Good structure is what lets you write with it."
 faq:
   - question: 'Where can I buy the book?'
-    answer: "Volume 1 is out now on the Fluxline Store at store.fluxline.pro/book. It was released December 21, 2026, with Volumes 2 and 3 following through 2027."
+    answer: "Volume 1 is out now on the Fluxline Store at store.fluxline.pro/book. It was released December 21, 2026. Volume 2 will be available in summer 2027 and Volume 3 in winter 2027."
   - question: 'Is AI writing the book?'
     answer: "No. Portions are AI-assisted, nothing is written solely by AI, and every line and figure is reviewed by me. The book's front matter says this too."
   - question: 'What did the system automate?'

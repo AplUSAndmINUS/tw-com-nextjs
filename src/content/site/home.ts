@@ -82,7 +82,7 @@ export const HOME = {
     ),
     preorderBody: existing(
       'home.hook.preorderBody',
-      'The Resonance Core Framework: Volume 1 • Part I: The Self — Inner Alignment is out now. Volumes 2 and 3 follow through 2027.',
+      'The Resonance Core Framework: Volume 1 • Part I: The Self — Inner Alignment is out now. Volume 2 will be available in summer 2027 and Volume 3 in winter 2027.',
       'Home pre-order callout'
     ),
     preview: existing(

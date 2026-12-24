@@ -26,7 +26,7 @@ seoKeywords:
   - 'identity alignment framework'
   - 'Minimally Viable DRIVE'
   - 'Data-Driven Decision-Making'
-structuredSummary: 'Terence Waters explains The Resonance Core Framework™ (RCF), a framework drawn from his lived experience and grounded in neuroscience, psychology, philosophy, history, and biology. He calls it a self-action book: it asks readers to act on their identity through small actions called Minimally Viable DRIVEs (MVDs). The RCF spans three volumes. Volume 1 covers Part I, The Self (Inner Alignment), with the Core Values Embodied Awareness, Modular Precision, and Resilient Alignment, and the Part I Interlude on the Meta-Value Legacy Resonance. Volumes 2 and 3 follow through 2027.'
+structuredSummary: 'Terence Waters explains The Resonance Core Framework™ (RCF), a framework drawn from his lived experience and grounded in neuroscience, psychology, philosophy, history, and biology. He calls it a self-action book: it asks readers to act on their identity through small actions called Minimally Viable DRIVEs (MVDs). The RCF spans three volumes. Volume 1 covers Part I, The Self (Inner Alignment), with the Core Values Embodied Awareness, Modular Precision, and Resilient Alignment, and the Part I Interlude on the Meta-Value Legacy Resonance. Volume 2 will be available in summer 2027 and Volume 3 in winter 2027.'
 keyInsights:
   - 'The Resonance Core Framework™ grew out of patterns Terence noticed across his own life: humans are much more alike than different.'
   - 'The RCF is a self-action book. It asks you to act on your transformation, not just read about it.'

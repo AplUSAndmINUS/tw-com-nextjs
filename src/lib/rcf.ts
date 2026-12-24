@@ -93,7 +93,7 @@ export const RCF_NOTIFY_HREF =
 export const RCF_BOOK = {
   title: 'The Resonance Core Framework™',
   publisher: 'Fluxline Resonance Group',
-  publicationDate: 'Volume 1: released December 21, 2026; Volumes 2 and 3 in 2027',
+  publicationDate: 'Volume 1: released December 21, 2026; Volume 2 in summer 2027 and Volume 3 in winter 2027',
   preorders:
     'Available on the Fluxline Store (Volume 1 eBook $' +
     RCF_PRICES.ebook +

@@ -120,7 +120,7 @@ export default function ResonanceCoreFrameworkPage() {
           body={
             RCF_PREORDERS_OPEN
               ? 'A practical identity system for making change that holds, built on alignment rather than force. Volume 1 of the book is out now on the Fluxline Store.'
-              : 'A practical identity system for making change that holds, built on alignment rather than force. Volume 1 of the book was released December 21, 2026, with Volumes 2 and 3 following through 2027.'
+              : 'A practical identity system for making change that holds, built on alignment rather than force. Volume 1 of the book was released December 21, 2026, and Volume 2 will be available in summer 2027 and Volume 3 in winter 2027.'
           }
           primaryCta={
             RCF_PREORDERS_OPEN
