@@ -63,7 +63,7 @@ describe('RCF_PREORDERS_OPEN on /about-me (#288)', () => {
     expect(html).not.toContain('Out now');
     expect(html).not.toMatch(/pre-orders open/i);
     expect(html).not.toContain('store.fluxline.pro/book');
-    expect(html).toContain('Volume 1 releases December 21, 2026');
+    expect(html).toContain('Volume 1 was released December 21, 2026');
   });
 
   it('on: the quick link, badge and author fact come back', async () => {

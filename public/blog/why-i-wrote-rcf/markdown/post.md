@@ -1,6 +1,6 @@
 ---
 title: 'Why I Wrote The Resonance Core Framework™'
-excerpt: 'Terence Waters on the decade of applied work in systems design, identity coaching, and somatic practice that led to The Resonance Core Framework™. Volume 1 releases December 21, 2026.'
+excerpt: 'Terence Waters on the decade of applied work in systems design, identity coaching, and somatic practice that led to The Resonance Core Framework™. Volume 1 was released December 21, 2026.'
 author: 'Terence Waters'
 publishedDate: '2026-09-23'
 date: '2026-09-23'
@@ -11,7 +11,7 @@ tags:
   - 'author'
   - 'identity alignment'
 seoTitle: 'Why I Wrote The Resonance Core Framework™'
-seoDescription: 'Terence Waters on the decade of work in systems design, identity coaching, and somatic practice behind The Resonance Core Framework™. Volume 1 releases December 21, 2026.'
+seoDescription: 'Terence Waters on the decade of work in systems design, identity coaching, and somatic practice behind The Resonance Core Framework™. Volume 1 was released December 21, 2026.'
 seoKeywords:
   - 'Terence Waters author'
   - 'Resonance Core Framework book'
