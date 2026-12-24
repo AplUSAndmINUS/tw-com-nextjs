@@ -111,6 +111,20 @@ describe('book formats and prices (#399)', () => {
     ]);
     expect(rcf.RCF_BW_SOFTCOVER_INGRAM_HREF).toContain('shop.ingramspark.com/b/084');
 
+    const sched = getRcfBookSchema().workExample as Array<{
+      name: string;
+      sameAs?: string[];
+    }>;
+    expect(sched.find((e) => e.name.includes('(eBook)'))?.sameAs).toEqual([
+      rcf.RCF_EBOOK_APPLE_HREF,
+      rcf.RCF_EBOOK_NOOK_HREF,
+      rcf.RCF_EBOOK_KOBO_HREF,
+    ]);
+    expect(
+      sched.find((e) => e.name.includes('Audiobook, Amazon'))?.sameAs
+    ).toEqual([rcf.RCF_AUDIOBOOK_GOOGLE_PLAY_HREF]);
+    expect(JSON.stringify(sched)).not.toMatch(/play\.google\.com.*eBook/);
+
     const editions = getRcfBookSchema().workExample;
     const price = (format: string, name: string) =>
       editions.find((e) => e.bookFormat === format && e.name.includes(name))

@@ -71,6 +71,18 @@ export const RCF_PRINT_HREF = 'https://www.amazon.com/dp/B0HVGC27ZY';
 /** Color hardcover on Amazon (IngramSpark). */
 export const RCF_HARDCOVER_HREF = 'https://www.amazon.com/dp/B0HVGN29FL';
 
+/** Volume 1 eBook at other retailers (they set their own prices). Google Play has no eBook yet. */
+export const RCF_EBOOK_APPLE_HREF =
+  'https://books.apple.com/us/book/the-resonance-core-framework/id6847912905';
+export const RCF_EBOOK_NOOK_HREF =
+  'https://www.barnesandnoble.com/w/the-resonance-core-framework-terence-waters/1152253593?ean=9798994406335';
+export const RCF_EBOOK_KOBO_HREF =
+  'https://www.kobo.com/us/en/ebook/the-resonance-core-framework';
+
+/** Volume 1 audiobook on Google Play (the retailer sets its own price). */
+export const RCF_AUDIOBOOK_GOOGLE_PLAY_HREF =
+  'https://play.google.com/store/audiobooks/details/Terence_Waters_The_Resonance_Core_Framework?id=AQAAAECmISphnM';
+
 /** Volume 1 audiobook on Amazon. */
 export const RCF_AUDIOBOOK_AMAZON_HREF = 'https://www.amazon.com/dp/B0HWGKS154';
 
@@ -104,7 +116,7 @@ export const RCF_BOOK = {
     RCF_PRICES.kindle +
     '; EPUB $' +
     RCF_PRICES.epub +
-    ' at Apple Books, Kobo, Nook and Google Play',
+    ' at Apple Books, Kobo and Nook',
   formats: [
     'eBook',
     'Black-and-white softcover',
