@@ -10,6 +10,10 @@ import {
   RCF_HARDCOVER_BN_HREF,
   RCF_PRINT_HREF,
   RCF_AUDIOBOOK_AMAZON_HREF,
+  RCF_AUDIOBOOK_GOOGLE_PLAY_HREF,
+  RCF_EBOOK_APPLE_HREF,
+  RCF_EBOOK_NOOK_HREF,
+  RCF_EBOOK_KOBO_HREF,
   RCF_BW_SOFTCOVER_AMAZON_HREF,
   RCF_BW_SOFTCOVER_INGRAM_HREF,
   RCF_HARDCOVER_HREF,
@@ -380,7 +384,8 @@ function rcfEdition(
   name: string,
   url: string,
   price: string,
-  availabilityStarts?: string
+  availabilityStarts?: string,
+  sameAs?: string[]
 ) {
   const notYetAvailable =
     availabilityStarts !== undefined &&
@@ -389,15 +394,15 @@ function rcfEdition(
     '@type': 'Book',
     name: `The Resonance Core Framework™ (${name})`,
     bookFormat,
+    ...(sameAs ? { sameAs } : {}),
     offers: {
       '@type': 'Offer',
       url,
       price,
       priceCurrency: 'USD',
-      availability:
-        notYetAvailable
-          ? 'https://schema.org/PreOrder'
-          : 'https://schema.org/InStock',
+      availability: notYetAvailable
+        ? 'https://schema.org/PreOrder'
+        : 'https://schema.org/InStock',
       ...(availabilityStarts ? { availabilityStarts } : {}),
     },
   };
@@ -450,7 +455,9 @@ export function getRcfBookSchema() {
         'https://schema.org/EBook',
         'eBook',
         RCF_PREORDER_HREF,
-        RCF_PRICES.ebook
+        RCF_PRICES.ebook,
+        undefined,
+        [RCF_EBOOK_APPLE_HREF, RCF_EBOOK_NOOK_HREF, RCF_EBOOK_KOBO_HREF]
       ),
       rcfEdition(
         'https://schema.org/EBook',
@@ -494,7 +501,8 @@ export function getRcfBookSchema() {
         'Audiobook, Amazon',
         RCF_AUDIOBOOK_AMAZON_HREF,
         RCF_PRICES.audiobook,
-        RCF_AUDIOBOOK_DATE
+        RCF_AUDIOBOOK_DATE,
+        [RCF_AUDIOBOOK_GOOGLE_PLAY_HREF]
       ),
     ],
   };
