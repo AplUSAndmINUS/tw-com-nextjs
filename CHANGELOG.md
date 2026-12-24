@@ -8,6 +8,7 @@ All notable changes to terencewaters.com are recorded here. The format follows
 
 ### Changed
 
+- `llms.txt` and the book structured data say where Volume 1 is sold: the Fluxline Store first, the eBook also at Apple Books, Nook and Kobo (seller links as `sameAs`, no new prices), the audiobook on Amazon, Audible and Google Play. Google Play is no longer listed for the eBook, and `llms.txt` notes that other retailers set their own prices.
 - Volume 1 audiobook prices: $34.99 on Amazon and Audible, $24.99 on the Fluxline Store, each offer in the book structured data with its own link (was one offer at $29.99); `llms.txt` matches.
 - Every "Buy the Book" and "Buy My Book" button leads to the Fluxline Store's book page (`https://store.fluxline.pro/book`); the nav's "Buy My Book" button now uses the same `RCF_PREORDER_HREF` constant instead of the store's deals page. Volumes 2 and 3 are described as "Volume 2 will be available in summer 2027 and Volume 3 in winter 2027" in the home callout, RCF data, RCF page fallback, blog FAQs and `llms.txt`.
 - The Volume 1 black-and-white softcover is listed with its two sellers, each link with its own price: Amazon $34.99 (same listing page as the Kindle edition) and IngramSpark $29.99. Added to the RCF data, book structured data (two Paperback editions) and `llms.txt`.
