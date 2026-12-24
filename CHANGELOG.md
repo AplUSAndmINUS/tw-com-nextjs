@@ -12,6 +12,14 @@ Patch release: the remaining pre-order wording on the home, About, RCF page and 
 
 ### Changed
 
+- `llms.txt` question "when is the book coming?" now reads "where can I buy the book?", since Volume 1 is out.
+- `llms.txt` and the book structured data say where Volume 1 is sold: the Fluxline Store first, the eBook also at Apple Books, Nook and Kobo (seller links as `sameAs`, no new prices), the audiobook on Amazon, Audible and Google Play. Google Play is no longer listed for the eBook, and `llms.txt` notes that other retailers set their own prices.
+- Volume 1 audiobook prices: $34.99 on Amazon and Audible, $24.99 on the Fluxline Store, each offer in the book structured data with its own link (was one offer at $29.99); `llms.txt` matches.
+- Every "Buy the Book" and "Buy My Book" button leads to the Fluxline Store's book page (`https://store.fluxline.pro/book`); the nav's "Buy My Book" button now uses the same `RCF_PREORDER_HREF` constant instead of the store's deals page. Volumes 2 and 3 are described as "Volume 2 will be available in summer 2027 and Volume 3 in winter 2027" in the home callout, RCF data, RCF page fallback, blog FAQs and `llms.txt`.
+- The Volume 1 black-and-white softcover is listed with its two sellers, each link with its own price: Amazon $34.99 (same listing page as the Kindle edition) and IngramSpark $29.99. Added to the RCF data, book structured data (two Paperback editions) and `llms.txt`.
+- Blog posts, the RCF page and About Me fallback strings, and the RCF book data say Volume 1 was released December 21, 2026 (present tense) instead of pre-order or "releases" wording; `llms.txt` links the color hardcover to its Amazon listing. Post tags and keywords were left as they are.
+- The primary Volume 1 book call to action reads "Buy the Book Now" (home hero and callout, About Me link and book card, RCF page hero and button, footer, site-wide book bar, `llms.txt`). The book's structured data lists the editions as `InStock` (the audiobook once its December 21, 2026 start date passes), adds `datePublished`, and says Volume 1 is out now. Volumes 2 and 3 wording is unchanged.
+- Amazon links corrected: the color softcover now links to `/dp/B0HVGC27ZY` (the earlier link was the hardcover listing), the color hardcover schema offer links to its Amazon listing `/dp/B0HVGN29FL`, and the Volume 1 audiobook Amazon link is in the RCF data. `llms.txt` has the corrected softcover link.
 - Home, About, RCF page and footer copy say Volume 1 is out now and "Get the book" instead of pre-order wording, and the home callout reads "Out now".
 
 ## [2.5.1] - 2026-12-17
