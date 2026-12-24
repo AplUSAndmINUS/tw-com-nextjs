@@ -54,7 +54,7 @@ describe('Home page (#285)', () => {
 
   it('gives the hero card the pre-order and full-story buttons', () => {
     const links = Array.from(render().querySelectorAll('#hero a'));
-    const preorder = links.find((a) => text(a) === 'Get the book');
+    const preorder = links.find((a) => text(a) === 'Buy the Book Now');
     expect(preorder?.getAttribute('href')).toBe(RCF_PREORDER_HREF);
     expect(
       links.find((a) => text(a) === 'Read my full story')?.getAttribute('href')

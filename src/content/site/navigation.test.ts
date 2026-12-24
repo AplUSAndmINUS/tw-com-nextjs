@@ -58,7 +58,7 @@ describe('site navigation', () => {
   it('has "Book a Conversation" as the main button, plus "Buy My Book" to the store', () => {
     expect(SITE_NAV_CTA.label).toBe('Book a Conversation');
     expect(SITE_NAV_BUY_BOOK.label).toBe('Buy My Book');
-    expect(SITE_NAV_BUY_BOOK.href).toBe('https://store.fluxline.pro/deals');
+    expect(SITE_NAV_BUY_BOOK.href).toBe('https://store.fluxline.pro/book');
   });
 
   it('marks the current page, ignoring trailing slashes and hashes', () => {
