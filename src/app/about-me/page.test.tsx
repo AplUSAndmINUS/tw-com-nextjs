@@ -89,7 +89,7 @@ describe('/about-me (#288)', () => {
   it('puts five quick links on one row, pre-order highlighted', () => {
     const cards = Array.from($('#links nav').querySelectorAll('a'));
     expect(cards.map((a) => text(a))).toEqual([
-      ...(RCF_PREORDERS_OPEN ? ['Get my book!'] : []),
+      ...(RCF_PREORDERS_OPEN ? ['Buy the Book Now'] : []),
       'Book a Conversation',
       'Read my full story',
       'Listen to the podcast',
@@ -160,7 +160,7 @@ describe('/about-me (#288)', () => {
     const book = buttons($('#the-book'));
     if (RCF_PREORDERS_OPEN) {
       expect(book[0]).toEqual([
-        'Get the book',
+        'Buy the Book Now',
         RCF_PREORDER_HREF,
         'gold',
       ]);

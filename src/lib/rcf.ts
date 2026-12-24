@@ -41,6 +41,8 @@ export const RCF_PRICES = {
   seriesEbook: '44.99',
   epub: '19.99',
   kindle: '12.99',
+  bwSoftcoverAmazon: '34.99',
+  bwSoftcoverIngram: '29.99',
   colorSoftcover: '89.99',
   colorHardcover: '109.99',
   audiobook: '29.99',
@@ -52,6 +54,15 @@ export const RCF_AUDIOBOOK_DATE_LABEL = 'December 21, 2026';
 
 /** Kindle edition of Volume 1 on Amazon ($12.99). */
 export const RCF_KINDLE_HREF = 'https://www.amazon.com/dp/B0HVDX7BK4';
+
+/**
+ * Black-and-white softcover, two sellers (owner): Amazon at $34.99, on the
+ * same listing page as the Kindle edition and the audiobook, and IngramSpark
+ * at $29.99. Each link goes with its own price only.
+ */
+export const RCF_BW_SOFTCOVER_AMAZON_HREF = RCF_KINDLE_HREF;
+export const RCF_BW_SOFTCOVER_INGRAM_HREF =
+  'https://shop.ingramspark.com/b/084?params=qzOmzNNWFHXXdS7A71F09WVjfHbZ1HPTDniiVILH9OF';
 
 /** Color softcover on Amazon (IngramSpark). */
 export const RCF_PRINT_HREF = 'https://www.amazon.com/dp/B0HVGC27ZY';
@@ -69,7 +80,7 @@ export const RCF_HARDCOVER_BN_HREF =
   'https://www.barnesandnoble.com/w/resonance-core-framework/1152253593?ean=9798994406311';
 
 /**
- * The expected release, for the pre-order bar (owner, 2026-12-11; the store's bar must match). Used
+ * The Volume 1 release, for the book bar (owner, 2026-12-11; the store's bar must match). Used
  * only by the site-wide pre-order bar, which mirrors the store's bar; other
  * copy uses the Volume 1 release line.
  */
@@ -82,7 +93,7 @@ export const RCF_NOTIFY_HREF =
 export const RCF_BOOK = {
   title: 'The Resonance Core Framework™',
   publisher: 'Fluxline Resonance Group',
-  publicationDate: 'Volume 1: December 21, 2026; Volumes 2 and 3 through 2027',
+  publicationDate: 'Volume 1: released December 21, 2026; Volume 2 in summer 2027 and Volume 3 in winter 2027',
   preorders:
     'Available on the Fluxline Store (Volume 1 eBook $' +
     RCF_PRICES.ebook +
@@ -95,6 +106,7 @@ export const RCF_BOOK = {
     ' at Apple Books, Kobo, Nook and Google Play',
   formats: [
     'eBook',
+    'Black-and-white softcover',
     'Color softcover',
     'Color hardcover',
     `Audiobook (${RCF_AUDIOBOOK_DATE_LABEL})`,
@@ -104,12 +116,12 @@ export const RCF_BOOK = {
 };
 
 /**
- * Canonical RCF paragraph, TW variant ("written by…", Volume 1 releases December 21, 2026).
+ * Canonical RCF paragraph, TW variant ("written by…", Volume 1 released December 21, 2026).
  * It opens the Overview on /resonance-core-framework, so it points to the Core
  * Concepts section instead of naming concepts before they are glossed.
  */
 export const RCF_CANONICAL_PARAGRAPH =
-  'The Resonance Core Framework™ is a structured identity system built on the principle that sustainable change requires alignment, not force. Written by Terence Waters and developed through Fluxline Resonance Group, the RCF maps three dimensions of identity (inner signal, outward expression, and systemic impact) and provides named conceptual tools, each defined in one sentence under Core Concepts below. It is the foundation of The Resonant Identity podcast and of the book, whose Volume 1 releases December 21, 2026.';
+  'The Resonance Core Framework™ is a structured identity system built on the principle that sustainable change requires alignment, not force. Written by Terence Waters and developed through Fluxline Resonance Group, the RCF maps three dimensions of identity (inner signal, outward expression, and systemic impact) and provides named conceptual tools, each defined in one sentence under Core Concepts below. It is the foundation of The Resonant Identity podcast and of the book, whose Volume 1 was released December 21, 2026.';
 
 /**
  * Homepage book section body (TW-1.3). Kept to about three lines on purpose:

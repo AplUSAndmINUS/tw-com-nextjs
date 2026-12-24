@@ -71,7 +71,7 @@ export function PreorderBar({ belowFixedHeader = false }: PreorderBarProps) {
           rel='noopener'
           className={styles.link}
         >
-          Go to My Store <span aria-hidden='true'>↗</span>
+          Buy the Book Now <span aria-hidden='true'>↗</span>
           <NewTabHint />
         </a>
       </p>
