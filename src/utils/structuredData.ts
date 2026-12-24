@@ -9,6 +9,7 @@ import {
   RCF_PRICES,
   RCF_HARDCOVER_BN_HREF,
   RCF_PRINT_HREF,
+  RCF_AUDIOBOOK_AMAZON_HREF,
   RCF_BW_SOFTCOVER_AMAZON_HREF,
   RCF_BW_SOFTCOVER_INGRAM_HREF,
   RCF_HARDCOVER_HREF,
@@ -483,8 +484,15 @@ export function getRcfBookSchema() {
       ),
       rcfEdition(
         'https://schema.org/AudiobookFormat',
-        'Audiobook',
+        'Audiobook, Fluxline Store',
         RCF_PREORDER_HREF,
+        RCF_PRICES.audiobookStore,
+        RCF_AUDIOBOOK_DATE
+      ),
+      rcfEdition(
+        'https://schema.org/AudiobookFormat',
+        'Audiobook, Amazon',
+        RCF_AUDIOBOOK_AMAZON_HREF,
         RCF_PRICES.audiobook,
         RCF_AUDIOBOOK_DATE
       ),

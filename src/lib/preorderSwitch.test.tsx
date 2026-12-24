@@ -119,9 +119,12 @@ describe('book formats and prices (#399)', () => {
     expect(price('https://schema.org/EBook', 'Kindle')).toBe('12.99');
     expect(price('https://schema.org/Paperback', 'Color softcover')).toBe('89.99');
     expect(price('https://schema.org/Hardcover', 'hardcover')).toBe('109.99');
-    expect(price('https://schema.org/AudiobookFormat', 'Audiobook')).toBe(
-      '29.99'
+    expect(price('https://schema.org/AudiobookFormat', 'Audiobook, Amazon')).toBe(
+      '34.99'
     );
+    expect(
+      price('https://schema.org/AudiobookFormat', 'Audiobook, Fluxline Store')
+    ).toBe('24.99');
   });
 
   async function availability(open: boolean, now: string) {
@@ -130,7 +133,7 @@ describe('book formats and prices (#399)', () => {
     const { getRcfBookSchema } = await withSwitch(open);
     const byName = (n: string) =>
       getRcfBookSchema().workExample.find((e) => e.name.includes(n))!.offers;
-    return { kindle: byName('Kindle'), audio: byName('Audiobook') };
+    return { kindle: byName('Kindle'), audio: byName('Audiobook, Amazon') };
   }
 
   afterEach(() => vi.useRealTimers());
