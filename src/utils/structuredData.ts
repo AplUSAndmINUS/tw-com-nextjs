@@ -368,10 +368,9 @@ export function getPortfolioSchema(portfolio: ContentItem, slug: string) {
 }
 
 /**
- * One purchasable edition of the RCF book (Volume 1). Stays "PreOrder" while
- * RCF_PREORDERS_OPEN is on; when the switch is turned off at release it flips
- * to "InStock", except an edition whose start date is still in the future
- * (checked at build time; this is a static export).
+ * One purchasable edition of the RCF book (Volume 1). "InStock" now that Volume 1 is out, except an edition whose start date is still
+ * in the future, which stays "PreOrder" (checked at build time; this is a
+ * static export).
  */
 function rcfEdition(
   bookFormat: string,
@@ -393,7 +392,7 @@ function rcfEdition(
       price,
       priceCurrency: 'USD',
       availability:
-        RCF_PREORDERS_OPEN || notYetAvailable
+        notYetAvailable
           ? 'https://schema.org/PreOrder'
           : 'https://schema.org/InStock',
       ...(availabilityStarts ? { availabilityStarts } : {}),
@@ -425,7 +424,7 @@ export function getRcfBookSchema() {
       name: 'Fluxline Resonance Group, LLC',
       url: 'https://www.fluxline.pro',
     },
-    description: `A 31-chapter book and identity system exploring Behavioral Gravity, Identity Coherence, the Window of Choice, and The Decision Integrity Index (The DII): a structured approach to alignment between who you are and how you live. Volume 1 releases December 21, 2026${RCF_PREORDERS_OPEN ? ', with pre-orders open on the Fluxline Store' : ''}.`,
+    description: `A 31-chapter book and identity system exploring Behavioral Gravity, Identity Coherence, the Window of Choice, and The Decision Integrity Index (The DII): a structured approach to alignment between who you are and how you live. Volume 1 is out now${RCF_PREORDERS_OPEN ? ' on the Fluxline Store' : ''} (released December 21, 2026).`,
     genre: 'Self-improvement, Identity Psychology, Personal Development',
     keywords: [
       'Resonance Core Framework',
@@ -442,7 +441,7 @@ export function getRcfBookSchema() {
       'decision-making framework',
     ],
     inLanguage: 'en',
-    // Add datePublished once the book is out (Volume 1 releases December 21, 2026).
+    datePublished: '2026-12-21',
     workExample: [
       rcfEdition(
         'https://schema.org/EBook',

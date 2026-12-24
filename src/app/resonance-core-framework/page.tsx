@@ -125,7 +125,7 @@ export default function ResonanceCoreFrameworkPage() {
           primaryCta={
             RCF_PREORDERS_OPEN
               ? {
-                  label: 'Get the book',
+                  label: 'Buy the Book Now',
                   href: RCF_PREORDER_HREF,
                   variant: 'gold',
                   newTab: true,
@@ -314,7 +314,7 @@ export default function ResonanceCoreFrameworkPage() {
                       target='_blank'
                       rel='noopener'
                     >
-                      Get the Book ↗
+                      Buy the Book Now ↗
                     </TwButton>
                   )}
                   <TwButton

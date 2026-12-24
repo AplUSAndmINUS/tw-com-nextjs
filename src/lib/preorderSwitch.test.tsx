@@ -28,20 +28,20 @@ describe('RCF_PREORDERS_OPEN (#273)', () => {
   it('off: no footer store link, and the book description makes no pre-order claim', async () => {
     const { FooterContent, getRcfBookSchema } = await withSwitch(false);
     const html = renderToStaticMarkup(<FooterContent />);
-    expect(html).not.toContain('Get the Book');
+    expect(html).not.toContain('Buy the Book Now');
     expect(html).not.toContain('store.fluxline.pro/book');
     const description = getRcfBookSchema().description;
-    expect(description).toMatch(/Volume 1 releases December 21, 2026\.$/);
+    expect(description).toMatch(/Volume 1 is out now \(released December 21, 2026\)\.$/);
     expect(description).not.toMatch(/pre-?order/i);
   });
 
   it('on: the footer store link and the pre-order line in the book description come back', async () => {
     const { FooterContent, getRcfBookSchema } = await withSwitch(true);
     const html = renderToStaticMarkup(<FooterContent />);
-    expect(html).toContain('Get the Book');
+    expect(html).toContain('Buy the Book Now');
     expect(html).toContain('https://store.fluxline.pro/book');
     expect(getRcfBookSchema().description).toMatch(
-      /Volume 1 releases December 21, 2026, with pre-orders open on the Fluxline Store\.$/
+      /Volume 1 is out now on the Fluxline Store \(released December 21, 2026\)\.$/
     );
   });
 });
@@ -59,7 +59,7 @@ describe('RCF_PREORDERS_OPEN on /about-me (#288)', () => {
 
   it('off: no pre-order quick link, badge, button, fact or store link', async () => {
     const html = await aboutMeHtml(false);
-    expect(html).not.toContain('Get my book!');
+    expect(html).not.toContain('Buy the Book Now');
     expect(html).not.toContain('Out now');
     expect(html).not.toMatch(/pre-orders open/i);
     expect(html).not.toContain('store.fluxline.pro/book');
@@ -68,7 +68,7 @@ describe('RCF_PREORDERS_OPEN on /about-me (#288)', () => {
 
   it('on: the quick link, badge and author fact come back', async () => {
     const html = await aboutMeHtml(true);
-    expect(html).toContain('Get my book!');
+    expect(html).toContain('Buy the Book Now');
     expect(html).toContain('Out now');
     expect(html).toContain(
       'Volume 1 is out now'
@@ -116,11 +116,17 @@ describe('book formats and prices (#399)', () => {
 
   afterEach(() => vi.useRealTimers());
 
-  it('switch on: every edition is a pre-order', async () => {
+  it('switch on before Dec 21: books in stock, audiobook still a pre-order', async () => {
     const { kindle, audio } = await availability(true, '2026-12-15');
-    expect(kindle.availability).toBe('https://schema.org/PreOrder');
+    expect(kindle.availability).toBe('https://schema.org/InStock');
     expect(audio.availability).toBe('https://schema.org/PreOrder');
     expect(audio.availabilityStarts).toBe('2026-12-21');
+  });
+
+  it('switch on from Dec 21: every edition is in stock', async () => {
+    const { kindle, audio } = await availability(true, '2026-12-22');
+    expect(kindle.availability).toBe('https://schema.org/InStock');
+    expect(audio.availability).toBe('https://schema.org/InStock');
   });
 
   it('switch off before Dec 21: books in stock, audiobook still a pre-order', async () => {

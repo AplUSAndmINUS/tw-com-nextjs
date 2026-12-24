@@ -34,7 +34,7 @@ export const HOME = {
     ),
     preorder: existing(
       'home.hero.preorder',
-      'Get the book',
+      'Buy the Book Now',
       'Existing book button label'
     ),
     readStory: existing(
