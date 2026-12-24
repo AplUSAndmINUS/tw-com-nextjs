@@ -45,7 +45,8 @@ export const RCF_PRICES = {
   bwSoftcoverIngram: '29.99',
   colorSoftcover: '89.99',
   colorHardcover: '109.99',
-  audiobook: '29.99',
+  audiobook: '34.99', // Amazon / Audible
+  audiobookStore: '24.99', // Fluxline Store
 } as const;
 
 /** Volume 1 audiobook release (ISO date) and its display form. */
