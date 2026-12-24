@@ -17,6 +17,7 @@
  */
 
 import { approved, existing } from './copy';
+import { RCF_PREORDER_HREF } from '@/lib/rcf';
 import { BOOK_A_CONVERSATION } from './booking';
 
 export const ROUTES = {
@@ -99,10 +100,10 @@ export const SITE_NAV_LINKS: SiteNavLink[] = [
   },
 ];
 
-/** Pre-order button (owner, Dec 14): "Buy My Book", to the store's deals page. */
+/** Pre-order button (owner, Dec 14): "Buy My Book", to the store's book page (RCF_PREORDER_HREF). */
 export const SITE_NAV_BUY_BOOK = {
   label: approved('nav.buyBook', 'Buy My Book', 'Owner, 2026-12-14'),
-  href: 'https://store.fluxline.pro/deals',
+  href: RCF_PREORDER_HREF,
   external: true,
 };
 

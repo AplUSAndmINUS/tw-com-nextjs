@@ -9,6 +9,14 @@ import {
   RCF_PRICES,
   RCF_HARDCOVER_BN_HREF,
   RCF_PRINT_HREF,
+  RCF_AUDIOBOOK_AMAZON_HREF,
+  RCF_AUDIOBOOK_GOOGLE_PLAY_HREF,
+  RCF_EBOOK_APPLE_HREF,
+  RCF_EBOOK_NOOK_HREF,
+  RCF_EBOOK_KOBO_HREF,
+  RCF_BW_SOFTCOVER_AMAZON_HREF,
+  RCF_BW_SOFTCOVER_INGRAM_HREF,
+  RCF_HARDCOVER_HREF,
   rcfConceptHref,
 } from '@/lib/rcf';
 
@@ -367,17 +375,17 @@ export function getPortfolioSchema(portfolio: ContentItem, slug: string) {
 }
 
 /**
- * One purchasable edition of the RCF book (Volume 1). Stays "PreOrder" while
- * RCF_PREORDERS_OPEN is on; when the switch is turned off at release it flips
- * to "InStock", except an edition whose start date is still in the future
- * (checked at build time; this is a static export).
+ * One purchasable edition of the RCF book (Volume 1). "InStock" now that Volume 1 is out, except an edition whose start date is still
+ * in the future, which stays "PreOrder" (checked at build time; this is a
+ * static export).
  */
 function rcfEdition(
   bookFormat: string,
   name: string,
   url: string,
   price: string,
-  availabilityStarts?: string
+  availabilityStarts?: string,
+  sameAs?: string[]
 ) {
   const notYetAvailable =
     availabilityStarts !== undefined &&
@@ -386,15 +394,15 @@ function rcfEdition(
     '@type': 'Book',
     name: `The Resonance Core Framework™ (${name})`,
     bookFormat,
+    ...(sameAs ? { sameAs } : {}),
     offers: {
       '@type': 'Offer',
       url,
       price,
       priceCurrency: 'USD',
-      availability:
-        RCF_PREORDERS_OPEN || notYetAvailable
-          ? 'https://schema.org/PreOrder'
-          : 'https://schema.org/InStock',
+      availability: notYetAvailable
+        ? 'https://schema.org/PreOrder'
+        : 'https://schema.org/InStock',
       ...(availabilityStarts ? { availabilityStarts } : {}),
     },
   };
@@ -424,7 +432,7 @@ export function getRcfBookSchema() {
       name: 'Fluxline Resonance Group, LLC',
       url: 'https://www.fluxline.pro',
     },
-    description: `A 31-chapter book and identity system exploring Behavioral Gravity, Identity Coherence, the Window of Choice, and The Decision Integrity Index (The DII): a structured approach to alignment between who you are and how you live. Volume 1 releases December 21, 2026${RCF_PREORDERS_OPEN ? ', with pre-orders open on the Fluxline Store' : ''}.`,
+    description: `A 31-chapter book and identity system exploring Behavioral Gravity, Identity Coherence, the Window of Choice, and The Decision Integrity Index (The DII): a structured approach to alignment between who you are and how you live. Volume 1 is out now${RCF_PREORDERS_OPEN ? ' on the Fluxline Store' : ''} (released December 21, 2026).`,
     genre: 'Self-improvement, Identity Psychology, Personal Development',
     keywords: [
       'Resonance Core Framework',
@@ -441,19 +449,33 @@ export function getRcfBookSchema() {
       'decision-making framework',
     ],
     inLanguage: 'en',
-    // Add datePublished once the book is out (Volume 1 releases December 21, 2026).
+    datePublished: '2026-12-21',
     workExample: [
       rcfEdition(
         'https://schema.org/EBook',
         'eBook',
         RCF_PREORDER_HREF,
-        RCF_PRICES.ebook
+        RCF_PRICES.ebook,
+        undefined,
+        [RCF_EBOOK_APPLE_HREF, RCF_EBOOK_NOOK_HREF, RCF_EBOOK_KOBO_HREF]
       ),
       rcfEdition(
         'https://schema.org/EBook',
         'Kindle',
         RCF_KINDLE_HREF,
         RCF_PRICES.kindle
+      ),
+      rcfEdition(
+        'https://schema.org/Paperback',
+        'Black-and-white softcover, Amazon',
+        RCF_BW_SOFTCOVER_AMAZON_HREF,
+        RCF_PRICES.bwSoftcoverAmazon
+      ),
+      rcfEdition(
+        'https://schema.org/Paperback',
+        'Black-and-white softcover, IngramSpark',
+        RCF_BW_SOFTCOVER_INGRAM_HREF,
+        RCF_PRICES.bwSoftcoverIngram
       ),
       rcfEdition(
         'https://schema.org/Paperback',
@@ -464,15 +486,23 @@ export function getRcfBookSchema() {
       rcfEdition(
         'https://schema.org/Hardcover',
         'Color hardcover',
-        RCF_HARDCOVER_BN_HREF,
+        RCF_HARDCOVER_HREF,
         RCF_PRICES.colorHardcover
       ),
       rcfEdition(
         'https://schema.org/AudiobookFormat',
-        'Audiobook',
+        'Audiobook, Fluxline Store',
         RCF_PREORDER_HREF,
-        RCF_PRICES.audiobook,
+        RCF_PRICES.audiobookStore,
         RCF_AUDIOBOOK_DATE
+      ),
+      rcfEdition(
+        'https://schema.org/AudiobookFormat',
+        'Audiobook, Amazon',
+        RCF_AUDIOBOOK_AMAZON_HREF,
+        RCF_PRICES.audiobook,
+        RCF_AUDIOBOOK_DATE,
+        [RCF_AUDIOBOOK_GOOGLE_PLAY_HREF]
       ),
     ],
   };

@@ -1,6 +1,6 @@
 ---
 title: 'What Is The Resonance Core Framework™?'
-excerpt: "The preorders are open and the podcast is live, so it's time I explained what The Resonance Core Framework™ actually is: a self-action book series that helps you build the life you want from who you are, one small action at a time."
+excerpt: "The book is out and the podcast is live, so it's time I explained what The Resonance Core Framework™ actually is: a self-action book series that helps you build the life you want from who you are, one small action at a time."
 author: 'Terence Waters'
 publishedDate: '2026-12-08'
 date: '2026-12-08'
@@ -26,7 +26,7 @@ seoKeywords:
   - 'identity alignment framework'
   - 'Minimally Viable DRIVE'
   - 'Data-Driven Decision-Making'
-structuredSummary: 'Terence Waters explains The Resonance Core Framework™ (RCF), a framework drawn from his lived experience and grounded in neuroscience, psychology, philosophy, history, and biology. He calls it a self-action book: it asks readers to act on their identity through small actions called Minimally Viable DRIVEs (MVDs). The RCF spans three volumes. Volume 1 covers Part I, The Self (Inner Alignment), with the Core Values Embodied Awareness, Modular Precision, and Resilient Alignment, and the Part I Interlude on the Meta-Value Legacy Resonance. Volumes 2 and 3 follow through 2027.'
+structuredSummary: 'Terence Waters explains The Resonance Core Framework™ (RCF), a framework drawn from his lived experience and grounded in neuroscience, psychology, philosophy, history, and biology. He calls it a self-action book: it asks readers to act on their identity through small actions called Minimally Viable DRIVEs (MVDs). The RCF spans three volumes. Volume 1 covers Part I, The Self (Inner Alignment), with the Core Values Embodied Awareness, Modular Precision, and Resilient Alignment, and the Part I Interlude on the Meta-Value Legacy Resonance. Volume 2 will be available in summer 2027 and Volume 3 in winter 2027.'
 keyInsights:
   - 'The Resonance Core Framework™ grew out of patterns Terence noticed across his own life: humans are much more alike than different.'
   - 'The RCF is a self-action book. It asks you to act on your transformation, not just read about it.'
@@ -42,18 +42,18 @@ faq:
     answer: 'Three. Volume 1 covers Part I: The Self and the Part I Interlude: Legacy Resonance. Volumes 2 and 3 follow through 2027.'
   - question: 'Which Core Values does Part I teach?'
     answer: 'Embodied Awareness, Modular Precision, and Resilient Alignment.'
-  - question: 'Where can I preorder the book?'
-    answer: 'Preorders are open on the Fluxline Store.'
+  - question: 'Where can I buy the book?'
+    answer: 'Volume 1 is out now on the Fluxline Store.'
 ---
 
-So hey, you've seen my promos. The preorder. The milestone of me _finally_ becoming a published author! And I hope that you want to get started in helping me realize my dream of becoming a self-published, well-to-do author and entrepreneur.
+So hey, you've seen my promos. The launch. The milestone of me _finally_ becoming a published author! And I hope that you want to get started in helping me realize my dream of becoming a self-published, well-to-do author and entrepreneur.
 
 > To you, _**thank you so much for the support!**_ Truly.
 
 And then today, I got to thinking:
 
 I've launched Volume 1 of my book in all mediums.  
-I've set up preorders, promotions, and even a podcast around The RCF.  
+I've set up the book launch, promotions, and even a podcast around The RCF.  
 And yet I realized today that _even I_ didn't know what The RCF was going to be,
 let alone that it was going to turn into three volumes!
 
@@ -217,7 +217,7 @@ _**Together.**_
 
 - [Book a conversation!](/book)
 - [More about The Resonance Core Framework](https://fluxline.pro/resonance-core-framework)
-- [Preorder the book!](https://store.fluxline.pro/book)
+- [Buy the Book Now](https://store.fluxline.pro/book)
 - [Listen to The Resonant Identity Podcast](https://theresonantidentity.com/start-here)
 
 _Header image created with Microsoft Copilot._
