@@ -84,7 +84,11 @@ describe('book formats and prices (#399)', () => {
     expect(RCF_BOOK.preorders).toContain('$14.99');
     expect(RCF_BOOK.preorders).not.toContain('34.99');
     expect(RCF_BOOK.formats).toEqual(
-      expect.arrayContaining(['Color softcover', 'Color hardcover'])
+      expect.arrayContaining([
+        'Black-and-white softcover',
+        'Color softcover',
+        'Color hardcover',
+      ])
     );
     expect(RCF_KINDLE_HREF).toBe('https://www.amazon.com/dp/B0HVDX7BK4');
     const rcf = await import('@/lib/rcf');
@@ -92,13 +96,28 @@ describe('book formats and prices (#399)', () => {
     expect(rcf.RCF_HARDCOVER_HREF).toBe('https://www.amazon.com/dp/B0HVGN29FL');
     expect(rcf.RCF_AUDIOBOOK_AMAZON_HREF).toBe('https://www.amazon.com/dp/B0HWGKS154');
 
+    const bw = getRcfBookSchema().workExample.filter((e) =>
+      e.name.includes('Black-and-white softcover')
+    );
+    expect(
+      bw.map((e) => [e.bookFormat, e.offers.url, e.offers.price])
+    ).toEqual([
+      ['https://schema.org/Paperback', 'https://www.amazon.com/dp/B0HVDX7BK4', '34.99'],
+      [
+        'https://schema.org/Paperback',
+        rcf.RCF_BW_SOFTCOVER_INGRAM_HREF,
+        '29.99',
+      ],
+    ]);
+    expect(rcf.RCF_BW_SOFTCOVER_INGRAM_HREF).toContain('shop.ingramspark.com/b/084');
+
     const editions = getRcfBookSchema().workExample;
     const price = (format: string, name: string) =>
       editions.find((e) => e.bookFormat === format && e.name.includes(name))
         ?.offers.price;
     expect(price('https://schema.org/EBook', 'eBook')).toBe('14.99');
     expect(price('https://schema.org/EBook', 'Kindle')).toBe('12.99');
-    expect(price('https://schema.org/Paperback', 'softcover')).toBe('89.99');
+    expect(price('https://schema.org/Paperback', 'Color softcover')).toBe('89.99');
     expect(price('https://schema.org/Hardcover', 'hardcover')).toBe('109.99');
     expect(price('https://schema.org/AudiobookFormat', 'Audiobook')).toBe(
       '29.99'

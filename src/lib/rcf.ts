@@ -41,6 +41,8 @@ export const RCF_PRICES = {
   seriesEbook: '44.99',
   epub: '19.99',
   kindle: '12.99',
+  bwSoftcoverAmazon: '34.99',
+  bwSoftcoverIngram: '29.99',
   colorSoftcover: '89.99',
   colorHardcover: '109.99',
   audiobook: '29.99',
@@ -52,6 +54,15 @@ export const RCF_AUDIOBOOK_DATE_LABEL = 'December 21, 2026';
 
 /** Kindle edition of Volume 1 on Amazon ($12.99). */
 export const RCF_KINDLE_HREF = 'https://www.amazon.com/dp/B0HVDX7BK4';
+
+/**
+ * Black-and-white softcover, two sellers (owner): Amazon at $34.99, on the
+ * same listing page as the Kindle edition and the audiobook, and IngramSpark
+ * at $29.99. Each link goes with its own price only.
+ */
+export const RCF_BW_SOFTCOVER_AMAZON_HREF = RCF_KINDLE_HREF;
+export const RCF_BW_SOFTCOVER_INGRAM_HREF =
+  'https://shop.ingramspark.com/b/084?params=qzOmzNNWFHXXdS7A71F09WVjfHbZ1HPTDniiVILH9OF';
 
 /** Color softcover on Amazon (IngramSpark). */
 export const RCF_PRINT_HREF = 'https://www.amazon.com/dp/B0HVGC27ZY';
@@ -95,6 +106,7 @@ export const RCF_BOOK = {
     ' at Apple Books, Kobo, Nook and Google Play',
   formats: [
     'eBook',
+    'Black-and-white softcover',
     'Color softcover',
     'Color hardcover',
     `Audiobook (${RCF_AUDIOBOOK_DATE_LABEL})`,

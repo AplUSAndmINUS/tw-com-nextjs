@@ -9,6 +9,8 @@ import {
   RCF_PRICES,
   RCF_HARDCOVER_BN_HREF,
   RCF_PRINT_HREF,
+  RCF_BW_SOFTCOVER_AMAZON_HREF,
+  RCF_BW_SOFTCOVER_INGRAM_HREF,
   RCF_HARDCOVER_HREF,
   rcfConceptHref,
 } from '@/lib/rcf';
@@ -454,6 +456,18 @@ export function getRcfBookSchema() {
         'Kindle',
         RCF_KINDLE_HREF,
         RCF_PRICES.kindle
+      ),
+      rcfEdition(
+        'https://schema.org/Paperback',
+        'Black-and-white softcover, Amazon',
+        RCF_BW_SOFTCOVER_AMAZON_HREF,
+        RCF_PRICES.bwSoftcoverAmazon
+      ),
+      rcfEdition(
+        'https://schema.org/Paperback',
+        'Black-and-white softcover, IngramSpark',
+        RCF_BW_SOFTCOVER_INGRAM_HREF,
+        RCF_PRICES.bwSoftcoverIngram
       ),
       rcfEdition(
         'https://schema.org/Paperback',
