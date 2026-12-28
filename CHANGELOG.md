@@ -6,13 +6,26 @@ All notable changes to terencewaters.com are recorded here. The format follows
 
 ## [Unreleased]
 
-## [2.6.0] - 2026-12-24
+## [2.6.1] - 2026-12-24
 
-Minor release: the site says Volume 1 is out now, every Buy the Book button goes to the Fluxline Store, retailer and print links and prices are current, and llms.txt matches. Tag: `v2_6_0.PROD`.
+Patch release: the Resonance Core Framework page drops the leftover Be Notified at Launch button. Tag: `v2_6_1.PROD`.
 
 ### Changed
 
 - Resonance Core Framework page: removed the leftover "Be Notified at Launch" button next to "Buy the Book Now"; Volume 1 is out, so the only book button there is Buy the Book Now, which goes to store.fluxline.pro/book.
+
+### Added
+
+### Changed
+
+### Removed
+
+## [2.6.0] - 2026-12-24
+
+Patch release: the site says Volume 1 is out now, every Buy the Book button goes to the Fluxline Store, retailer and print links and prices are current, and llms.txt matches. Tag: `v2_6_0.PROD`.
+
+### Changed
+
 - `llms.txt` question "when is the book coming?" now reads "where can I buy the book?", since Volume 1 is out.
 - `llms.txt` and the book structured data say where Volume 1 is sold: the Fluxline Store first, the eBook also at Apple Books, Nook and Kobo (seller links as `sameAs`, no new prices), the audiobook on Amazon, Audible and Google Play. Google Play is no longer listed for the eBook, and `llms.txt` notes that other retailers set their own prices.
 - Volume 1 audiobook prices: $34.99 on Amazon and Audible, $24.99 on the Fluxline Store, each offer in the book structured data with its own link (was one offer at $29.99); `llms.txt` matches.
