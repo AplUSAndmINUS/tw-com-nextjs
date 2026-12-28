@@ -317,14 +317,6 @@ export default function ResonanceCoreFrameworkPage() {
                       Buy the Book Now ↗
                     </TwButton>
                   )}
-                  <TwButton
-                    variant='outline'
-                    href={RCF_NOTIFY_HREF}
-                    target='_blank'
-                    rel='noopener'
-                  >
-                    Be Notified at Launch ↗
-                  </TwButton>
                 </div>
               </TwReveal>
             </div>
