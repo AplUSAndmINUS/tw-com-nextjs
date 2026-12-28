@@ -6,7 +6,7 @@ All notable changes to terencewaters.com are recorded here. The format follows
 
 ## [Unreleased]
 
-## [2.6.1] - 2026-12-24
+## [2.6.1] - 2026-12-28
 
 Patch release: the Resonance Core Framework page drops the leftover Be Notified at Launch button. Tag: `v2_6_1.PROD`.
 
@@ -14,15 +14,9 @@ Patch release: the Resonance Core Framework page drops the leftover Be Notified 
 
 - Resonance Core Framework page: removed the leftover "Be Notified at Launch" button next to "Buy the Book Now"; Volume 1 is out, so the only book button there is Buy the Book Now, which goes to store.fluxline.pro/book.
 
-### Added
-
-### Changed
-
-### Removed
-
 ## [2.6.0] - 2026-12-24
 
-Patch release: the site says Volume 1 is out now, every Buy the Book button goes to the Fluxline Store, retailer and print links and prices are current, and llms.txt matches. Tag: `v2_6_0.PROD`.
+Minor release: the site says Volume 1 is out now, every Buy the Book button goes to the Fluxline Store, retailer and print links and prices are current, and llms.txt matches. Tag: `v2_6_0.PROD`.
 
 ### Changed
 
